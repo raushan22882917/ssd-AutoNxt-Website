@@ -41,7 +41,7 @@ const getFirstSentence = (text: string) => {
 };
 
 export default function IndustryDetail({ params }: { params: { slug: string } }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const slug = params?.slug ?? "biomass";
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
 
   const industryDetailPageSchemas = [
     getOrgSchema(),
-    getWebPageSchema(`/industry/${slug}`, `${industry.title} — Electric Tractor Applications | AutoNxt`, industry.desc),
+    getWebPageSchema(`/industry/${slug}`, `${industry.title} — Electric Tractor Applications | AutoNxt`, industry.desc, "WebPage", "https://www.autonxt.in/#organization", lang),
     breadcrumbSchema
   ];
 

@@ -29,7 +29,7 @@ import {
 import { BlurDivider } from "@/components/ui/blur-divider";
 
 export default function Dealer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const dp = t.dealerPage;
 
   const [loading, setLoading] = useState(false);
@@ -95,7 +95,10 @@ export default function Dealer() {
     getWebPageSchema(
       "/dealer",
       dp.metaTitle,
-      dp.metaDescription
+      dp.metaDescription,
+      "WebPage",
+      "https://www.autonxt.in/#organization",
+      lang
     ),
     getBreadcrumbSchema("/dealer", [
       { name: t.nav.home, path: "/" },

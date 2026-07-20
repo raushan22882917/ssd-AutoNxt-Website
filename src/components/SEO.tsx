@@ -180,8 +180,10 @@ export default function SEO({
       document.head.appendChild(link);
     });
 
-    // 6. Update OpenGraph type
+    // 6. Update OpenGraph type and locale
     setMetaProperty("og:type", type);
+    const ogLocale = lang === "hi" ? "hi_IN" : lang === "mr" ? "mr_IN" : lang === "te" ? "te_IN" : "en_IN";
+    setMetaProperty("og:locale", ogLocale);
 
     // 7. Update OpenGraph & Twitter Image
     const defaultImage = `${siteOrigin}/opengraph.jpg`;

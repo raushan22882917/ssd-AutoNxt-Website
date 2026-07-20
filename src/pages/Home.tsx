@@ -213,10 +213,9 @@ export default function Home() {
   const homeSchemas = [
     getOrgSchema(),
     getWebSiteSchema(),
-    getWebPageSchema("/", t.home.metaTitle, t.home.heroDesc, "WebPage", "https://www.autonxt.in/#organization"),
+    getWebPageSchema("/", t.home.metaTitle, t.home.heroDesc, "WebPage", "https://www.autonxt.in/#organization", lang),
     getLocalBusinessSchema(),
-    getFAQSchema(t.home.faqs || []),
-    getBreadcrumbSchema("/", [{ name: t.nav.home, path: "/" }]),
+    getFAQSchema(t.home.faqs || [], lang),
     getPersonSchema("Kaustubh Dhonde", "Founder & CEO", undefined, ["https://www.linkedin.com/in/kaustubh-dhonde"]),
     getPersonSchema("Pankaj Goyal", "Co-Founder & COO", undefined, ["https://www.linkedin.com/in/pankaj-goyal"])
   ];
@@ -407,11 +406,11 @@ export default function Home() {
                     })}
                   </div>
 
-                  <Link href={`/product/${p.slug}`}>
-                    <Button size="sm" variant="outline" className="w-full h-8 sm:h-9 text-xs sm:text-sm mt-0.5 sm:mt-1 group-hover:border-primary group-hover:text-primary transition-colors">
+                  <Button asChild size="sm" variant="outline" className="w-full h-8 sm:h-9 text-xs sm:text-sm mt-0.5 sm:mt-1 group-hover:border-primary group-hover:text-primary transition-colors">
+                    <Link href={`/product/${p.slug}`} aria-label={`${t.home.viewDetails} - ${p.name}`}>
                       {t.home.viewDetails} <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 ml-1 sm:ml-1.5" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </motion.div>
             ))}
@@ -498,7 +497,7 @@ export default function Home() {
                   whileHover={{ scale: 1.04, y: -8, transition: { type: "spring", stiffness: 300, damping: 22 } }}
                   data-testid={`card-industry-${i}`}
                 >
-                  <Link href={`/industry/${sol.slug}`} className="block h-full">
+                  <Link href={`/industry/${sol.slug}`} className="block h-full" aria-label={`${sol.title} - ${sol.short}`}>
                     <Card className={`bg-card border border-border ${styleMeta.border} hover:shadow-xl transition-all duration-300 h-full overflow-hidden cursor-pointer`}>
                       {/* Photo header */}
                       <div className="relative w-full aspect-[8/5] overflow-hidden">

@@ -472,9 +472,12 @@ export default function Gallery() {
     }))
   };
 
+  const galleryMetaTitle = t.gallery.metaTitle || "AutoNxt Electric Tractors Gallery | Photos & Videos";
+  const galleryMetaDesc = t.gallery.metaDescription || t.gallery.desc;
+
   const gallerySchemas = [
     getOrgSchema(),
-    getWebPageSchema("/gallery", "AutoNxt Electric Tractors Gallery | Photos & Videos", "Browse images and videos of AutoNxt electric tractors at work in agriculture, fields, and industrial operations.", "CollectionPage"),
+    getWebPageSchema("/gallery", galleryMetaTitle, galleryMetaDesc, "CollectionPage", "https://www.autonxt.in/#organization", lang),
     getBreadcrumbSchema("/gallery", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.gallery || "Gallery", path: "/gallery" }
@@ -485,8 +488,8 @@ export default function Gallery() {
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO
-        title="AutoNxt Electric Tractors Gallery | Photos & Videos"
-        description="Browse images and videos of AutoNxt electric tractors at work in agriculture, fields, and industrial operations."
+        title={galleryMetaTitle}
+        description={galleryMetaDesc}
         url="/gallery"
         schema={gallerySchemas}
       />

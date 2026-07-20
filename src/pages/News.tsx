@@ -17,7 +17,7 @@ import { ArticleSlider } from "@/components/ui/article-slider";
 import { BlurDivider } from "@/components/ui/blur-divider";
 
 export default function News() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const [imageErrors, setImageErrors] = useState<{ [key: number]: boolean }>({});
 
@@ -127,14 +127,18 @@ export default function News() {
         post.image,
         post.title.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9\-]/g, ""),
         post.author,
-        post.externalUrl
+        post.externalUrl,
+        lang
       )
     }))
   };
 
+  const newsMetaTitle = t.news.metaTitle || "AutoNxt News & Press Releases | Electric Tractor Updates";
+  const newsMetaDesc = t.news.metaDescription || t.news.desc;
+
   const newsSchemas = [
     getOrgSchema(),
-    getWebPageSchema("/news", "AutoNxt News & Press Releases | Electric Tractor Updates", t.news.desc, "WebPage", "https://www.autonxt.in/news#article-list"),
+    getWebPageSchema("/news", newsMetaTitle, newsMetaDesc, "WebPage", "https://www.autonxt.in/news#article-list", lang),
     getBreadcrumbSchema("/news", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.news || "News", path: "/news" }
@@ -145,8 +149,8 @@ export default function News() {
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO 
-        title="AutoNxt News & Press Releases | Electric Tractor Updates" 
-        description={t.news.desc} 
+        title={newsMetaTitle} 
+        description={newsMetaDesc} 
         url="/news"
         schema={newsSchemas}
       />

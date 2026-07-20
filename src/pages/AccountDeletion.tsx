@@ -6,21 +6,39 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import AppAffiliationBanner from "@/components/legal/AppAffiliationBanner";
 
+import {
+  getOrgSchema,
+  getWebPageSchema,
+  getBreadcrumbSchema
+} from "@/lib/schema";
+
 export default function AccountDeletion() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const texts = t.accountDeletionPage.texts;
   const sections = t.accountDeletionPage.sections;
   const steps = t.accountDeletionPage.steps;
   const deletedItems = t.accountDeletionPage.deletedItems;
   const retainedItems = t.accountDeletionPage.retainedItems;
 
+  const accountDelMetaTitle = (t.accountDeletionPage as any).metaTitle || "Account & Data Deletion — AUTONXT-Attendance | AutoNxt";
+
+  const deletionSchemas = [
+    getOrgSchema(),
+    getWebPageSchema("/account-deletion", accountDelMetaTitle, texts.metaDescription, "WebPage", "https://www.autonxt.in/#organization", lang),
+    getBreadcrumbSchema("/account-deletion", [
+      { name: t.nav.home || "Home", path: "/" },
+      { name: texts.pageTitle || "Account Deletion", path: "/account-deletion" }
+    ])
+  ];
+
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO
-        title="Account & Data Deletion — AUTONXT-Attendance | AutoNxt"
+        title={accountDelMetaTitle}
         description={texts.metaDescription}
         url="/account-deletion"
         robots="noindex, nofollow"
+        schema={deletionSchemas}
       />
 
       <section className="bg-background relative overflow-hidden pt-28 pb-16">

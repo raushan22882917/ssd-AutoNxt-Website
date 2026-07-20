@@ -10,24 +10,27 @@ import {
 } from "@/lib/schema";
 
 export default function Terms() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const sections = t.termsPage.sections;
   const texts = t.termsPage.texts;
 
+  const termsMetaTitle = (t.termsPage as any).metaTitle || "Terms and Conditions | AutoNxt";
+  const termsMetaDesc = (t.termsPage as any).metaDescription || "AutoNxt Automation Terms and Conditions of use.";
+
   const termsSchemas = [
     getOrgSchema(),
-    getWebPageSchema("/terms", "Terms and Conditions | AutoNxt", "AutoNxt Automation Terms and Conditions of use."),
+    getWebPageSchema("/terms", termsMetaTitle, termsMetaDesc, "WebPage", "https://www.autonxt.in/#organization", lang),
     getBreadcrumbSchema("/terms", [
       { name: t.nav.home || "Home", path: "/" },
-      { name: "Terms & Conditions", path: "/terms" }
+      { name: texts.termsTitle || "Terms & Conditions", path: "/terms" }
     ])
   ];
 
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO 
-        title="Terms and Conditions | AutoNxt" 
-        description="AutoNxt Automation Terms and Conditions of use." 
+        title={termsMetaTitle} 
+        description={termsMetaDesc} 
         url="/terms"
         schema={termsSchemas}
       />

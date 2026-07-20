@@ -289,6 +289,8 @@ export const en = {
   },
   // Gallery
   gallery: {
+    metaTitle: "AutoNxt Electric Tractors Gallery | Photos & Videos",
+    metaDescription: "Browse images and videos of AutoNxt electric tractors at work in agriculture, fields, and industrial operations.",
     sectionHeading: "Browse Gallery Categories",
     title: "See AutoNxt in",
     titleHighlight: "Action.",
@@ -311,6 +313,8 @@ export const en = {
   },
   // About
   about: {
+    metaTitle: "About AutoNxt | Electric Tractor & Automation Pioneers",
+    metaDescription: "Learn about AutoNxt Automation, India's leading electric tractor pioneer. Discover our mission, founders, team, and cutting-edge autonomous technology.",
     tag: "About AutoNxt",
     heroTitle: "We believe technology can",
     heroHighlight: "revolutionize",
@@ -384,6 +388,8 @@ export const en = {
   },
   // News
   news: {
+    metaTitle: "AutoNxt News & Press Releases | Electric Tractor Updates",
+    metaDescription: "Stay up to date with the latest news, announcements, and media coverage from AutoNxt Automation.",
     tag: "News & Press",
     title: "AutoNxt in the",
     titleHighlight: "Headlines.",
@@ -408,6 +414,8 @@ export const en = {
   },
   // Blog
   blog: {
+    metaTitle: "Field Stories & Farming Blog | AutoNxt Electric Tractors",
+    metaDescription: "Stories, deep-dives, and perspectives from the AutoNxt team on electric tractors, sustainable agriculture, and the future of farming in India.",
     tag: "AutoNxt Blog",
     title: "Insights on",
     titleHighlight: "Farming's Future.",
@@ -429,6 +437,8 @@ export const en = {
   },
   // EV Blog
   evBlog: {
+    metaTitle: "Electric Vehicle Insights & Tech Blog | AutoNxt",
+    metaDescription: "Deep technical insights, market analysis, policy breakdowns, and future forecasts on electric vehicles in Indian and global agriculture.",
     tag: "EV Knowledge Hub",
     title: "Everything Electric.",
     titleHighlight: "Everything Agriculture.",
@@ -443,6 +453,8 @@ export const en = {
     evRevolution: "EV Revolution",
   },
   productPage: {
+    metaTitle: "AutoNxt Electric Tractors Lineup | High-Performance EV Tractors",
+    metaDescription: "Discover AutoNxt's lineup of electric tractors built for farming and heavy industrial haulage with ultra-low operating costs and smart AI features.",
     badge: "Electric Lineup 2025",
     title: "Electric",
     titleHighlight: "Tractors.",
@@ -564,6 +576,8 @@ export const en = {
     }
   },
   bookPage: {
+    metaTitle: "Book a Demo & Contact AutoNxt | Electric Tractors",
+    metaDescription: "Book a test drive or pre-book your AutoNxt electric tractor. Join the switch to sustainable, smart agriculture today.",
     tag: "Contact Autonxt",
     title: "Let’s Build The ",
     titleHighlight: "Future.",
@@ -854,6 +868,8 @@ export const en = {
   },
   // Industry Page
   industryPage: {
+    metaTitle: "Electric Tractors by Industry | AutoNxt Automation",
+    metaDescription: "Explore AutoNxt electric utility vehicles across different sectors: agriculture, construction, airports, biomass, metal, and defense.",
     texts: {
       indSol: "Industrial Solutions",
       heroTitlePre: "Powering India's Most ",
@@ -1269,6 +1285,8 @@ export const en = {
   },
   // Contribution Page
   contributionPage: {
+    metaTitle: "Environmental & ESG Contribution | AutoNxt Electric Tractors",
+    metaDescription: "Discover the ESG impact, carbon footprint reduction, and environmental contributions of AutoNxt electric tractors.",
     texts: {
       contribBadge: "Our Contribution",
       heroTitlePre: "Built for ",
@@ -1339,6 +1357,7 @@ export const en = {
   },
   // Privacy Page
   privacyPage: {
+    metaTitle: "Privacy Policy — AUTONXT-Attendance | AutoNxt",
     texts: {
       legalBadge: "Legal",
       policyTitle: "Privacy Policy — AUTONXT-Attendance",
@@ -1462,6 +1481,8 @@ Google Play developer: autonxtdeveloper`,
   },
   // Terms Page
   termsPage: {
+    metaTitle: "Terms and Conditions | AutoNxt",
+    metaDescription: "AutoNxt Automation Terms and Conditions of use.",
     texts: {
       legalBadge: "Legal",
       termsTitle: "Terms & Conditions",
@@ -1518,6 +1539,7 @@ Google Play developer: autonxtdeveloper`,
     ]
   },
   accountDeletionPage: {
+    metaTitle: "Account & Data Deletion — AUTONXT-Attendance | AutoNxt",
     texts: {
       legalBadge: "User Data",
       pageTitle: "Account & Data Deletion — AUTONXT-Attendance",

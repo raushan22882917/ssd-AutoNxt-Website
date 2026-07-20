@@ -28,6 +28,7 @@ export const getOrgSchema = () => ({
   "@type": "Organization",
   "@id": `${SITE_ORIGIN}/#organization`,
   "name": "AutoNXT Automation",
+  "alternateName": ["AutoNxt", "AutoNxt Automation", "AutoNxt Electric Tractors"],
   "legalName": "AutoNxt Automation Pvt. Ltd.",
   "url": SITE_ORIGIN,
   "logo": {
@@ -171,11 +172,20 @@ export const getWebPageSchema = (
   name: string,
   description: string,
   type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" = "WebPage",
-  mainEntityId?: string
+  mainEntityId?: string,
+  lang: string = "en",
+  image?: string,
+  dateModified?: string
 ) => {
   const url = relativePath.startsWith("http")
     ? relativePath
     : `${SITE_ORIGIN}${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}`;
+  const fullImage = image
+    ? (image.startsWith("http") ? image : `${SITE_ORIGIN}${image.startsWith("/") ? image : `/${image}`}`)
+    : undefined;
+
+  const isoDate = dateModified || new Date().toISOString().split("T")[0];
+
   return {
     "@type": type,
     "@id": `${url}#webpage`,
@@ -188,10 +198,19 @@ export const getWebPageSchema = (
     "publisher": {
       "@id": `${SITE_ORIGIN}/#organization`
     },
-    "inLanguage": "en-IN",
-    "breadcrumb": {
-      "@id": `${url}#breadcrumb`
-    },
+    "inLanguage": `${lang}-IN`,
+    "dateModified": isoDate,
+    ...(fullImage ? {
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": `${url}#primaryimage`,
+        "url": fullImage
+      },
+      "image": {
+        "@id": `${url}#primaryimage`
+      }
+    } : {}),
+    ...(relativePath !== "/" && relativePath !== "" ? { "breadcrumb": { "@id": `${url}#breadcrumb` } } : {}),
     ...(mainEntityId ? { "mainEntity": { "@id": mainEntityId } } : {})
   };
 };
@@ -227,8 +246,9 @@ export const getBreadcrumbSchema = (relativePath: string, crumbs: BreadcrumbLink
 };
 
 // 7. FAQPage Schema
-export const getFAQSchema = (faqs: Array<{ q: string; a: string }>) => ({
+export const getFAQSchema = (faqs: Array<{ q: string; a: string }>, lang: string = "en") => ({
   "@type": "FAQPage",
+  "inLanguage": `${lang}-IN`,
   "mainEntity": (faqs || []).map((faq) => ({
     "@type": "Question",
     "name": faq.q,
@@ -253,7 +273,8 @@ export const getProductSchema = (
   specs: ProductSpec[],
   sku?: string,
   category = "Electric Tractor",
-  model?: string
+  model?: string,
+  lang: string = "en"
 ) => {
   const url = `${SITE_ORIGIN}/product/${slug}`;
   let finalImage: any = image;
@@ -280,6 +301,7 @@ export const getProductSchema = (
     "image": finalImage,
     "description": desc,
     "url": url,
+    "inLanguage": `${lang}-IN`,
     "brand": {
       "@id": `${SITE_ORIGIN}/#brand`
     },
@@ -323,7 +345,8 @@ export const getArticleSchema = (
   image: string,
   articleSlug: string,
   authorName?: string,
-  externalUrl?: string
+  externalUrl?: string,
+  lang: string = "en"
 ) => {
   const url = externalUrl || `${SITE_ORIGIN}${pageRelativePath.startsWith("/") ? pageRelativePath : `/${pageRelativePath}`}`;
   const fullImage = image
@@ -358,7 +381,7 @@ export const getArticleSchema = (
     "publisher": {
       "@id": `${SITE_ORIGIN}/#organization`
     },
-    "inLanguage": "en-IN",
+    "inLanguage": `${lang}-IN`,
     "url": url
   };
 };

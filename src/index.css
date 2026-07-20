@@ -109,7 +109,7 @@
 
   /* MUTED — Light gray */
   --muted: 220 14% 93%;
-  --muted-foreground: 220 10% 45%;
+  --muted-foreground: 220 15% 32%;
 
   /* ACCENT — Metallic Blue */
   --accent: 214 65% 32%;
@@ -191,7 +191,7 @@
   --secondary-foreground: 0 0% 100%;
 
   --muted: 220 15% 18%;
-  --muted-foreground: 220 10% 60%;
+  --muted-foreground: 220 12% 75%;
 
   --accent: 214 65% 45%;
   --accent-foreground: 0 0% 100%;

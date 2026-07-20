@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 export default function Industry() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [isDesktop, setIsDesktop] = useState(false);
   useEffect(() => {
     const checkIsDesktop = () => setIsDesktop(window.innerWidth >= 1024);
@@ -43,9 +43,12 @@ export default function Industry() {
 
   const texts = t.industryPage.texts;
 
+  const indMetaTitle = (t.industryPage as any).metaTitle || "Electric Tractors by Industry | AutoNxt Automation";
+  const indMetaDesc = (t.industryPage as any).metaDescription || "Explore AutoNxt electric utility vehicles across different sectors: agriculture, construction, airports, biomass, metal, and defense.";
+
   const industrySchemas = [
     getOrgSchema(),
-    getWebPageSchema("/industry", "Electric Tractors by Industry | AutoNxt Automation", "Explore AutoNxt electric utility vehicles across different sectors: agriculture, construction, airports, biomass, metal, and defense."),
+    getWebPageSchema("/industry", indMetaTitle, indMetaDesc, "WebPage", "https://www.autonxt.in/#organization", lang),
     getBreadcrumbSchema("/industry", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.industry || "Industry", path: "/industry" }
@@ -55,8 +58,8 @@ export default function Industry() {
   return (
     <div className="w-full min-h-screen">
       <SEO 
-        title="Electric Tractors by Industry | AutoNxt Automation" 
-        description="Explore AutoNxt electric utility vehicles across different sectors: agriculture, construction, airports, biomass, metal, and defense." 
+        title={indMetaTitle} 
+        description={indMetaDesc} 
         url="/industry"
         schema={industrySchemas}
       />

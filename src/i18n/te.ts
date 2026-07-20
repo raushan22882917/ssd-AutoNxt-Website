@@ -307,6 +307,8 @@ export const te: typeof en = {
   },
   // Gallery
   gallery: {
+    metaTitle: "AutoNxt ఎలక్ట్రిక్ ట్రాక్టర్ల గ్యాలరీ | ఫోటోలు & వీడియోలు",
+    metaDescription: "వ్యవసాయం మరియు పారిశ్రామిక పనుల్లో AutoNxt ఎలక్ట్రిక్ ట్రాక్టర్ల ఫోటోలు మరియు వీడియోలను చూడండి.",
     sectionHeading: "గ్యాలరీ వర్గాలను బ్రౌజ్ చేయండి",
     title: "ఆటోనెక్స్ట్‌ను చూడండి",
     titleHighlight: "యాక్షన్‌లో.",
@@ -329,6 +331,8 @@ export const te: typeof en = {
   },
   // About
   about: {
+    metaTitle: "AutoNxt గురించి | ఎలక్ట్రిక్ ట్రాక్టర్ & ఆటోమేషన్ రంగాగ్రగాములు",
+    metaDescription: "AutoNxt Automation గురించి తెలుసుకోండి. మా లక్యం, వ్యవస్థాపకులు, టీమ్ మరియు అత్యాధునిక సాంకేతికత వివరాలు చూడండి.",
     tag: "ఆటోనెక్స్ట్ గురించి",
     heroTitle: "సాంకేతికత వ్యవసాయం చేసే విధానంలో",
     heroHighlight: "విప్లవాత్మక మార్పులు",
@@ -402,6 +406,8 @@ export const te: typeof en = {
   },
   // News
   news: {
+    metaTitle: "AutoNxt వార్తలు & ప్రెస్ రిలీజ్‌లు | ఎలక్ట్రిక్ ట్రాక్టర్ అప్‌డేట్‌లు",
+    metaDescription: "AutoNxt Automation నుండి తాజా వార్తలు, ప్రకటనలు మరియు మీడియా కవరేజ్‌తో సమాచారంతో ఉండండి.",
     tag: "వార్తలు & ప్రెస్",
     title: "వార్తలలో",
     titleHighlight: "ఆటోనెక్స్ట్.",
@@ -409,7 +415,7 @@ export const te: typeof en = {
     featured: "ప్రధాన కథనం",
     allNews: "అన్ని వార్తలు",
     ctaTitle: "మీడియా విచారణలు",
-    ctaDesc: "ప్రెస్ కిట్‌లు, ఇంటర్వ్యూలు మరియు భాగస్వామ్య ప్రకటనల కోసం, ఆటోనెక్స్ట్ కమ్యూనికేషన్స్ బృందాన్ని సంప్రదించండి.",
+    ctaDesc: "ప్రెస్ కిట్‌లు, ఇంటర్వ్యూలు మరియు భాగస్వామ్య ప్రకటనల కోసం, ఆటోనెక్స్ట్ కम్యూనికేషన్స్ బృందాన్ని సంప్రదించండి.",
     contactPress: "ప్రెస్ బృందాన్ని సంప్రదించండి",
     searchPlaceholder: "వార్తలు వెతకండి...",
     allCategories: "అన్ని వర్గాలు",
@@ -426,6 +432,8 @@ export const te: typeof en = {
   },
   // Blog
   blog: {
+    metaTitle: "ఫీల్డ్ స్టోరీలు & ఫార్మింగ్ బ్లాగ్ | AutoNxt ఎలక్ట్రిక్ ట్రాక్టర్లు",
+    metaDescription: "ఎలక్ట్రిక్ ట్రాక్టర్లు, సుస్థిర వ్యవసాయం మరియు భారతదేశంలో వ్యవసాయ భవిష్యత్తుపై AutoNxt వ్యాసాలు.",
     tag: "ఆటోనెక్స్ట్ బ్లాగ్",
     title: "వ్యవసాయ భవిష్యత్తుపై",
     titleHighlight: "అవగాహన.",
@@ -447,6 +455,8 @@ export const te: typeof en = {
   },
   // EV Blog
   evBlog: {
+    metaTitle: "ఎలక్ట్రిక్ వాహన సమాచారం & టెక్ బ్లాగ్ | AutoNxt",
+    metaDescription: "భారతీయ మరియు ప్రపంచ వ్యవసాయంలో ఎలక్ట్రిక్ వాహనాలపై సాంకేతిక విశ్లేషణ మరియు మార్కెట్ అంచనాలు.",
     tag: "EV నాలెడ్జ్ హబ్",
     title: "అంతా ఎలక్ట్రిక్.",
     titleHighlight: "అంతా వ్యవసాయం.",
@@ -461,6 +471,8 @@ export const te: typeof en = {
     evRevolution: "EV విప్లవం",
   },
   productPage: {
+    metaTitle: "AutoNxt ఎలక్ట్రిక్ ట్రాక్టర్ల లైనప్ | హై-పెర్ఫార్మెన్స్ EV ట్రాక్టర్లు",
+    metaDescription: "వ్యవసాయం మరియు పారిశ్రామిక రవాణా కోసం తయారు చేసిన AutoNxt ఎలక్ట్రిక్ ట్రాక్టర్ల లైనప్‌ను కనుగొనండి.",
     badge: "ఎలక్ట్రిక్ శ్రేణి 2025",
     title: "ఎలక్ట్రిక్",
     titleHighlight: "ట్రాక్టర్లు.",
@@ -582,6 +594,8 @@ export const te: typeof en = {
     }
   },
   bookPage: {
+    metaTitle: "డెమోను బుక్ చేయండి & AutoNxt ని సంప్రదించండి | ఎలక్ట్రిక్ ట్రాక్టర్లు",
+    metaDescription: "AutoNxt ఎలక్ట్రిక్ ట్రాక్టర్ టెస్ట్ డ్రైవ్ లేదా ప్రి-బుకింగ్ చేసుకోండి. సుస్థిరమైన స్మార్ట్ వ్యవసాయంలోకి మారండి.",
     tag: "ఆటోనెక్స్ట్‌ను సంప్రదించండి",
     title: "భవిష్యత్తును ",
     titleHighlight: "నిర్మిద్దాం.",
@@ -861,6 +875,8 @@ export const te: typeof en = {
   },
   // Industry Page
   industryPage: {
+    metaTitle: "పరిశ్రమ ఆధారంగా ఎలక్ట్రిక్ ట్రాక్టర్లు | AutoNxt",
+    metaDescription: "వివిధ రంగాలలో AutoNxt ఎలక్ట్రిక్ వాహనాలను అన్వేషించండి: వ్యవసాయం, నిర్మాణం, విమానాశ్రయాలు, బయోమాస్, లోహం మరియు రక్షణ.",
     texts: {
       indSol: "పారిశ్రామిక పరిష్కారాలు",
       heroTitlePre: "భారతదేశపు అత్యంత ",
@@ -1276,6 +1292,8 @@ export const te: typeof en = {
   },
   // Contribution Page
   contributionPage: {
+    metaTitle: "పర్యావరణం & ESG సహకారం | AutoNxt ఎలక్ట్రిక్ ట్రాక్టర్లు",
+    metaDescription: "AutoNxt ఎలక్ట్రిక్ ట్రాక్టర్ల ESG ప్రభావం, కార్బన్ ఉద్గారాల తగ్గింపు మరియు పర్యావరణ సహకారాన్ని కనుగొనండి.",
     texts: {
       contribBadge: "మా సహకారం",
       heroTitlePre: "భారత్ కోసం ",
@@ -1345,6 +1363,7 @@ export const te: typeof en = {
   },
   // Privacy Page
   privacyPage: {
+    metaTitle: "గోప్యతా విధానం — AUTONXT-Attendance | AutoNxt",
     texts: {
       legalBadge: "చట్టపరమైనది",
       policyTitle: "గోప్యతా విధానం — AUTONXT-Attendance",
@@ -1401,6 +1420,8 @@ export const te: typeof en = {
   },
   // Terms Page
   termsPage: {
+    metaTitle: "నిబంధనలు మరియు షరతులు | AutoNxt",
+    metaDescription: "AutoNxt Automation నిబంధనలు మరియు ఉపయోగ నిబంధనలు.",
     texts: {
       legalBadge: "చట్టపరమైనది",
       termsTitle: "నిబంధనలు & షరతులు",
@@ -1457,6 +1478,7 @@ export const te: typeof en = {
     ]
   },
   accountDeletionPage: {
+    metaTitle: "ఖాతా & డేటా తొలగింపు — AUTONXT-Attendance | AutoNxt",
     texts: {
       legalBadge: "వినియోగదారు డేటా",
       pageTitle: "ఖాతా & డేటా తొలగింపు — AUTONXT-Attendance",

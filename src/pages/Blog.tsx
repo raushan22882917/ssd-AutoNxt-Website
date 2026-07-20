@@ -42,7 +42,7 @@ const topAccents = [
 ];
 
 export default function Blog() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const handleReadArticle = (url: string) => {
     window.open(url, "_blank", "noopener,noreferrer");
@@ -127,14 +127,18 @@ export default function Blog() {
         post.image,
         post.title.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9\-]/g, ""),
         post.author,
-        post.externalUrl
+        post.externalUrl,
+        lang
       )
     }))
   };
 
+  const blogMetaTitle = t.blog.metaTitle || "Field Stories & Farming Blog | AutoNxt Electric Tractors";
+  const blogMetaDesc = t.blog.metaDescription || t.blog.desc;
+
   const blogSchemas = [
     getOrgSchema(),
-    getWebPageSchema("/blog", "Field Stories & Farming Blog | AutoNxt Electric Tractors", t.blog.desc, "WebPage", "https://www.autonxt.in/blog#article-list"),
+    getWebPageSchema("/blog", blogMetaTitle, blogMetaDesc, "WebPage", "https://www.autonxt.in/blog#article-list", lang),
     getBreadcrumbSchema("/blog", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.blog || "Blog", path: "/blog" }
@@ -145,8 +149,8 @@ export default function Blog() {
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO 
-        title="Field Stories & Farming Blog | AutoNxt Electric Tractors" 
-        description={t.blog.desc} 
+        title={blogMetaTitle} 
+        description={blogMetaDesc} 
         url="/blog"
         schema={blogSchemas}
       />

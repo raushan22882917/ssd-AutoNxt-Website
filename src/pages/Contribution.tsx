@@ -36,9 +36,12 @@ export default function Contribution() {
   }));
 
 
+  const contribMetaTitle = (t.contributionPage as any).metaTitle || "Environmental & ESG Contribution | AutoNxt Electric Tractors";
+  const contribMetaDesc = (t.contributionPage as any).metaDescription || "Discover the ESG impact, carbon footprint reduction, and environmental contributions of AutoNxt electric tractors.";
+
   const contributionSchemas = [
     getOrgSchema(),
-    getWebPageSchema("/contribution", "Environmental & ESG Contribution | AutoNxt Electric Tractors", "Discover the ESG impact, carbon footprint reduction, and environmental contributions of AutoNxt electric tractors."),
+    getWebPageSchema("/contribution", contribMetaTitle, contribMetaDesc, "WebPage", "https://www.autonxt.in/#organization", lang),
     getBreadcrumbSchema("/contribution", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.contribution || "Contribution", path: "/contribution" }
@@ -48,8 +51,8 @@ export default function Contribution() {
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO 
-        title="Environmental & ESG Contribution | AutoNxt Electric Tractors" 
-        description="Discover the ESG impact, carbon footprint reduction, and environmental contributions of AutoNxt electric tractors." 
+        title={contribMetaTitle} 
+        description={contribMetaDesc} 
         url="/contribution"
         schema={contributionSchemas}
       />

@@ -40,7 +40,7 @@ export default function AttachmentDetail({
 }: {
   params: { slug: string };
 }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const [load3D, setLoad3D] = useState(false);
 
@@ -178,7 +178,9 @@ export default function AttachmentDetail({
     assets.image,
     att.specs.map((spec: any) => ({ label: spec.label, value: spec.value })),
     undefined,
-    "Tractor Attachment"
+    "Tractor Attachment",
+    undefined,
+    lang
   );
 
   const breadcrumbSchema = getBreadcrumbSchema(`/product/attachment/${slug}`, [
@@ -190,7 +192,7 @@ export default function AttachmentDetail({
   const attachmentPageSchemas = [
     getOrgSchema(),
     getWebSiteSchema(),
-    getWebPageSchema(`/product/attachment/${slug}`, `${att.name} — Tractor Attachment | AutoNxt`, att.desc, "WebPage", `https://www.autonxt.in/product/attachment/${slug}#product`),
+    getWebPageSchema(`/product/attachment/${slug}`, `${att.name} — Tractor Attachment | AutoNxt`, att.desc, "WebPage", `https://www.autonxt.in/product/attachment/${slug}#product`, lang),
     productSchema,
     breadcrumbSchema
   ];

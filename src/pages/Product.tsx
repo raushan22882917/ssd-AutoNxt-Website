@@ -198,9 +198,12 @@ export default function Product() {
     { id: "attachments", label: t.productPage.filterTabs.attachments },
   ];
 
+  const prodMetaTitle = t.productPage.metaTitle || "AutoNxt Electric Tractors Lineup | High-Performance EV Tractors";
+  const prodMetaDesc = t.productPage.metaDescription || t.productPage.desc;
+
   const productPageSchemas = [
     getOrgSchema(),
-    getWebPageSchema("/product", "AutoNxt Electric Tractors Lineup | High-Performance EV Tractors", t.productPage.desc),
+    getWebPageSchema("/product", prodMetaTitle, prodMetaDesc, "WebPage", "https://www.autonxt.in/#organization", lang),
     getBreadcrumbSchema("/product", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.product || "Products", path: "/product" }
@@ -210,8 +213,8 @@ export default function Product() {
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO 
-        title="AutoNxt Electric Tractors Lineup | High-Performance EV Tractors" 
-        description={t.productPage.desc} 
+        title={prodMetaTitle} 
+        description={prodMetaDesc} 
         url="/product"
         schema={productPageSchemas}
       />

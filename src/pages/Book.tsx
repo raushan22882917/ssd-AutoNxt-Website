@@ -25,7 +25,7 @@ import {
 } from "@/lib/schema";
 
 export default function ContactPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -145,9 +145,12 @@ export default function ContactPage() {
     }
   };
 
+  const bookMetaTitle = t.bookPage.metaTitle || "Book a Demo & Contact AutoNxt | Electric Tractors";
+  const bookMetaDesc = t.bookPage.metaDescription || t.bookPage.desc;
+
   const bookSchemas = [
     getOrgSchema(),
-    getWebPageSchema("/book", "Book a Demo & Contact AutoNxt | Electric Tractors", "Book a test drive or pre-book your AutoNxt electric tractor. Join the switch to sustainable, smart agriculture today.", "ContactPage", "https://www.autonxt.in/#localbusiness"),
+    getWebPageSchema("/book", bookMetaTitle, bookMetaDesc, "ContactPage", "https://www.autonxt.in/#localbusiness", lang),
     getBreadcrumbSchema("/book", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.bookNow || "Book Now", path: "/book" }
@@ -157,8 +160,8 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-white overflow-hidden">
       <SEO 
-        title="Book a Demo & Contact AutoNxt | Electric Tractors" 
-        description="Book a test drive or pre-book your AutoNxt electric tractor. Join the switch to sustainable, smart agriculture today." 
+        title={bookMetaTitle} 
+        description={bookMetaDesc} 
         url="/book"
         schema={bookSchemas}
       />

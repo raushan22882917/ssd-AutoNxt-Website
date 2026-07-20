@@ -11,24 +11,27 @@ import {
 import AppAffiliationBanner from "@/components/legal/AppAffiliationBanner";
 
 export default function Privacy() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const sections = t.privacyPage.sections;
   const texts = t.privacyPage.texts;
 
+  const privacyMetaTitle = (t.privacyPage as any).metaTitle || "Privacy Policy — AUTONXT-Attendance | AutoNxt";
+  const privacyMetaDesc = texts.metaDescription;
+
   const privacySchemas = [
     getOrgSchema(),
-    getWebPageSchema("/privacy", "Privacy Policy — AUTONXT-Attendance | AutoNxt", texts.metaDescription),
+    getWebPageSchema("/privacy", privacyMetaTitle, privacyMetaDesc, "WebPage", "https://www.autonxt.in/#organization", lang),
     getBreadcrumbSchema("/privacy", [
       { name: t.nav.home || "Home", path: "/" },
-      { name: "Privacy Policy", path: "/privacy" }
+      { name: texts.policyTitle || "Privacy Policy", path: "/privacy" }
     ])
   ];
 
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO
-        title="Privacy Policy — AUTONXT-Attendance | AutoNxt"
-        description={texts.metaDescription}
+        title={privacyMetaTitle}
+        description={privacyMetaDesc}
         url="/privacy"
         schema={privacySchemas}
       />

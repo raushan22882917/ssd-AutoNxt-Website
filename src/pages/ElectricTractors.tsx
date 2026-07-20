@@ -1042,8 +1042,8 @@ export default function ElectricTractors() {
   const pageSchemas = [
     getOrgSchema(),
     getWebSiteSchema(),
-    getWebPageSchema("/electric-tractors", content.metaTitle, content.metaDesc, "WebPage", "https://www.autonxt.in/electric-tractors#product-list"),
-    getFAQSchema(content.faqs || []),
+    getWebPageSchema("/electric-tractors", content.metaTitle, content.metaDesc, "WebPage", "https://www.autonxt.in/electric-tractors#product-list", lang),
+    getFAQSchema(content.faqs || [], lang),
     getBreadcrumbSchema("/electric-tractors", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.product || "Products", path: "/electric-tractors" }
@@ -1062,7 +1062,11 @@ export default function ElectricTractors() {
           model.name,
           model.desc,
           model.image,
-          model.specs.map((spec: any) => ({ label: spec.label, value: spec.value }))
+          model.specs.map((spec: any) => ({ label: spec.label, value: spec.value })),
+          undefined,
+          undefined,
+          undefined,
+          lang
         )
       }))
     }

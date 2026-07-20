@@ -19,7 +19,7 @@ const DEPT_COLORS: Record<string, string> = {
 };
 
 export default function Careers() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const texts = t.careersPage.texts;
   const roles = t.careersPage.roles;
 
@@ -29,20 +29,23 @@ export default function Careers() {
     icon: perkIcons[i] || Zap,
   }));
 
+  const metaTitle = (texts as any).metaTitle || "Careers at AutoNxt | Join the Electric Tractor Revolution";
+  const metaDesc = (texts as any).metaDescription || "Join the revolution at AutoNxt Automation. Explore career opportunities in building smart electric mobility and sustainable agriculture technology.";
+
   const careerSchemas = [
     getOrgSchema(),
-    getWebPageSchema("/careers", "Careers at AutoNxt | Join the Electric Tractor Revolution", "Join the revolution at AutoNxt Automation. Explore career opportunities in building smart electric mobility and sustainable agriculture technology."),
+    getWebPageSchema("/careers", metaTitle, metaDesc, "WebPage", "https://www.autonxt.in/#organization", lang),
     getBreadcrumbSchema("/careers", [
       { name: t.nav.home, path: "/" },
-      { name: "Careers", path: "/careers" }
+      { name: texts.heroTitle1 || "Careers", path: "/careers" }
     ])
   ];
 
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO 
-        title="Careers at AutoNxt | Join the Electric Tractor Revolution" 
-        description="Join the revolution at AutoNxt Automation. Explore career opportunities in building smart electric mobility and sustainable agriculture technology." 
+        title={metaTitle} 
+        description={metaDesc} 
         url="/careers"
         schema={careerSchemas}
       />

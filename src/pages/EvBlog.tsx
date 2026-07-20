@@ -85,7 +85,7 @@ const topAccents = [
 ];
 
 export default function EvBlog() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const handleReadArticle = (url: string) => {
     window.open(url, "_blank", "noopener,noreferrer");
@@ -188,14 +188,18 @@ export default function EvBlog() {
         post.image,
         post.title.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9\-]/g, ""),
         post.author,
-        post.externalUrl
+        post.externalUrl,
+        lang
       )
     }))
   };
 
+  const evMetaTitle = t.evBlog.metaTitle || "Electric Vehicle Insights & Tech Blog | AutoNxt";
+  const evMetaDesc = t.evBlog.metaDescription || t.evBlog.desc;
+
   const evBlogSchemas = [
     getOrgSchema(),
-    getWebPageSchema("/ev-blog", "Electric Vehicle Insights & Tech Blog | AutoNxt", t.evBlog.desc, "WebPage", "https://www.autonxt.in/ev-blog#article-list"),
+    getWebPageSchema("/ev-blog", evMetaTitle, evMetaDesc, "WebPage", "https://www.autonxt.in/ev-blog#article-list", lang),
     getBreadcrumbSchema("/ev-blog", [
       { name: t.nav.home, path: "/" },
       { name: t.nav.evBlog || "EV Blog", path: "/ev-blog" }
@@ -206,8 +210,8 @@ export default function EvBlog() {
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO 
-        title="Electric Vehicle Insights & Tech Blog | AutoNxt" 
-        description={t.evBlog.desc} 
+        title={evMetaTitle} 
+        description={evMetaDesc} 
         url="/ev-blog"
         schema={evBlogSchemas}
       />

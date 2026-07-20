@@ -288,6 +288,8 @@ export const mr: typeof en = {
     }
   },
   gallery: {
+    metaTitle: "AutoNxt इलेक्ट्रिक ट्रॅक्टर्स गॅलरी | फोटो आणि व्हिडिओ",
+    metaDescription: "शेती आणि औद्योगिक कामांमध्ये वापरल्या जाणाऱ्या AutoNxt इलेक्ट्रिक ट्रॅक्टर्सची चित्रे आणि व्हिडिओ पाहा.",
     sectionHeading: "गॅलरी कॅटेगरी ब्राउझ करा",
     title: "ऑटोनेक्स्टला",
     titleHighlight: "कृतीत पाहा।",
@@ -309,6 +311,8 @@ export const mr: typeof en = {
     youtubeDesc: "उत्पादन व्हिडिओ, फार्म डेमो, उद्योग वापर आणि कंपनी अपडेट्ससाठी ऑटोनेक्स्ट YouTube चॅनेल सबस्क्राईब करा.",
   },
   about: {
+    metaTitle: "AutoNxt बद्दल | इलेक्ट्रिक ट्रॅक्टर आणि ऑटोमेशनचे प्रणेते",
+    metaDescription: "AutoNxt बद्दल जाणून घ्या. आमचे ध्येय, संस्थापक, कार्यसंघ आणि अत्याधुनिक स्वायत्त तंत्रज्ञान पाहा.",
     tag: "ऑटोनेक्स्टबद्दल",
     heroTitle: "आम्हाला विश्वास आहे की तंत्रज्ञान",
     heroHighlight: "क्रांती",
@@ -379,6 +383,8 @@ export const mr: typeof en = {
     desc: "ऑटोनेक्स्ट X45H2 इलेक्ट्रिक ट्रॅक्टर प्रत्यक्ष अनुभवा। आपला तपशील भरा आणि आमची टीम संपर्क करेल।",
   },
   news: {
+    metaTitle: "AutoNxt बातम्या आणि वृत्त | इलेक्ट्रिक ट्रॅक्टर अपडेट्स",
+    metaDescription: "ऑटोनेक्स्ट ऑटोमेशन कडील ताज्या बातम्या, घोषणा आणि मीडिया वृत्तांत पाहा.",
     tag: "बातम्या आणि प्रेस",
     title: "ऑटोनेक्स्ट",
     titleHighlight: "मथळ्यांमध्ये।",
@@ -402,6 +408,8 @@ export const mr: typeof en = {
     latestUpdates: "नवीनतम अपडेट्स",
   },
   blog: {
+    metaTitle: "फील्ड स्टोरीज आणि फार्मिंग ब्लॉग | AutoNxt इलेक्ट्रिक ट्रॅक्टर्स",
+    metaDescription: "इलेक्ट्रिक ट्रॅक्टर्स, शाश्वत शेती आणि भारतातील शेतीच्या भविष्यावर ऑटोनेक्स्ट टीमचे लेख.",
     tag: "ऑटोनेक्स्ट ब्लॉग",
     title: "शेतीच्या भविष्यावर",
     titleHighlight: "अंतर्दृष्टी।",
@@ -422,6 +430,8 @@ export const mr: typeof en = {
     authorLabel: "लेखक",
   },
   evBlog: {
+    metaTitle: "इलेक्ट्रिक वाहन माहिती आणि तंत्रज्ञान ब्लॉग | AutoNxt",
+    metaDescription: "भारतीय आणि जागतिक कृषीतील इलेक्ट्रिक वाहनांवर सखोल तांत्रिक माहिती, बाजार विश्लेषण आणि धोरण आढावा.",
     tag: "ईव्ही ज्ञान केंद्र",
     title: "सर्व काही इलेक्ट्रिक।",
     titleHighlight: "सर्व काही शेती।",
@@ -436,6 +446,8 @@ export const mr: typeof en = {
     evRevolution: "ईव्ही क्रांती",
   },
   productPage: {
+    metaTitle: "AutoNxt इलेक्ट्रिक ट्रॅक्टर्स श्रेणी | उच्च क्षमतेचे ई-ट्रॅक्टर्स",
+    metaDescription: "शेती आणि औद्योगिक वाहतुकीसाठी बनवलेले AutoNxt चे इलेक्ट्रिक ट्रॅक्टर्स पाहा.",
     badge: "इलेक्ट्रिक लाइनअप २०२५",
     title: "इलेक्ट्रिक",
     titleHighlight: "ट्रॅक्टर्स.",
@@ -557,6 +569,8 @@ export const mr: typeof en = {
     }
   },
   bookPage: {
+    metaTitle: "डेमो बुक करा आणि AutoNxt शी संपर्क साधा | इलेक्ट्रिक ट्रॅक्टर्स",
+    metaDescription: "AutoNxt इलेक्ट्रिक ट्रॅक्टरची टेस्ट ड्राईव्ह बुक करा. आजच शाश्वत, हुशार शेतीकडे पाऊल टाका.",
     tag: "ऑटोनेक्स्टशी संपर्क साधा",
     title: "चला बनवूया ",
     titleHighlight: "भविष्य.",
@@ -839,6 +853,8 @@ export const mr: typeof en = {
     }
   },
   industryPage: {
+    metaTitle: "उद्योगानुसार इलेक्ट्रिक ट्रॅक्टर्स | AutoNxt",
+    metaDescription: "विविध क्षेत्रांमधील AutoNxt इलेक्ट्रिक वाहने पाहा: शेती, बांधकाम, विमानतळ, बायोमास, धातू आणि संरक्षण.",
     texts: {
       indSol: "औद्योगिक सोल्यूशन्स",
       heroTitlePre: "भारतातील सर्वात कठीण उद्योगांना ",
@@ -1251,6 +1267,8 @@ export const mr: typeof en = {
     ]
   },
   contributionPage: {
+    metaTitle: "पर्यावरण आणि ESG योगदान | AutoNxt इलेक्ट्रिक ट्रॅक्टर्स",
+    metaDescription: "AutoNxt इलेक्ट्रिक ट्रॅक्टर्सचे ESG प्रभाव, कार्बन फूटप्रिंट घट आणि पर्यावरणीय योगदान जाणून घ्या.",
     texts: {
       contribBadge: "आमचे योगदान",
       heroTitlePre: "भारतासाठी ",
@@ -1319,6 +1337,7 @@ export const mr: typeof en = {
     websiteValue: "autonxt.in",
   },
   privacyPage: {
+    metaTitle: "गोपनीयता धोरण — AUTONXT-Attendance | AutoNxt",
     texts: {
       legalBadge: "कायदेशीर",
       policyTitle: "गोपनीयता धोरण — AUTONXT-Attendance",
@@ -1374,6 +1393,8 @@ export const mr: typeof en = {
     ]
   },
   termsPage: {
+    metaTitle: "नियम आणि अटी | AutoNxt",
+    metaDescription: "ऑटोनेक्स्ट ऑटोमेशन वापरण्याचे नियम आणि अटी.",
     texts: {
       legalBadge: "कायदेशीर",
       termsTitle: "नियम आणि अटी",
@@ -1430,6 +1451,7 @@ export const mr: typeof en = {
     ]
   },
   accountDeletionPage: {
+    metaTitle: "खाते आणि डेटा हटवणे — AUTONXT-Attendance | AutoNxt",
     texts: {
       legalBadge: "वापरकर्ता डेटा",
       pageTitle: "खाते आणि डेटा हटवणे — AUTONXT-Attendance",

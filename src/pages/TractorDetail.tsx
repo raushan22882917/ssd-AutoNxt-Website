@@ -437,7 +437,11 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
       tractor.name,
       tractor.desc,
       productImages,
-      tractor.specs.map((spec: any) => ({ label: spec.label, value: spec.value }))
+      tractor.specs.map((spec: any) => ({ label: spec.label, value: spec.value })),
+      undefined,
+      "Electric Tractor",
+      undefined,
+      lang
     ),
     "category": "Electric Tractor"
   };
@@ -451,7 +455,7 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
   const tractorPageSchemas = [
     getOrgSchema(),
     getWebSiteSchema(),
-    getWebPageSchema(`/product/${slug}`, `${tractor.name} — ${tractor.type} Specifications & Demo`, tractor.desc, "WebPage", `https://www.autonxt.in/product/${slug}#product`),
+    getWebPageSchema(`/product/${slug}`, `${tractor.name} — ${tractor.type} Specifications & Demo`, tractor.desc, "WebPage", `https://www.autonxt.in/product/${slug}#product`, lang),
     productSchema,
     breadcrumbSchema
   ];

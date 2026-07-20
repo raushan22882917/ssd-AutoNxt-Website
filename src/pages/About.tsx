@@ -102,7 +102,7 @@ function activeIndexForProgress(progress: number, fractions: number[]) {
 }
 
 export default function About() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const journeyPathRef = useRef<SVGPathElement>(null)
   const journeyHoverLockRef = useRef<number | null>(null)
   const journeyMilestoneFractionsRef = useRef<number[]>([0, 0.17, 0.33, 0.5, 0.67, 0.83])
@@ -194,10 +194,13 @@ export default function About() {
     border: valueBorders[i],
   }))
 
+  const aboutMetaTitle = t.about.metaTitle || "About AutoNxt | Electric Tractor & Automation Pioneers";
+  const aboutMetaDesc = t.about.metaDescription || t.about.heroDesc;
+
   const aboutSchemas = [
     getOrgSchema(),
     getWebSiteSchema(),
-    getWebPageSchema("/about", "About AutoNxt | Electric Tractor & Automation Pioneers", t.about.heroDesc, "AboutPage", "https://www.autonxt.in/#organization"),
+    getWebPageSchema("/about", aboutMetaTitle, aboutMetaDesc, "AboutPage", "https://www.autonxt.in/#organization", lang),
     getLocalBusinessSchema(),
     getBreadcrumbSchema("/about", [
       { name: t.nav.home, path: "/" },
@@ -210,8 +213,8 @@ export default function About() {
   return (
     <div className="w-full min-h-screen bg-background">
       <SEO 
-        title="About AutoNxt | Electric Tractor & Automation Pioneers" 
-        description={t.about.heroDesc} 
+        title={aboutMetaTitle} 
+        description={aboutMetaDesc} 
         url="/about"
         schema={aboutSchemas}
       />
