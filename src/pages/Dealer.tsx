@@ -1,0 +1,483 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Send,
+  Loader2,
+  CheckCircle,
+  AlertCircle,
+  User,
+  Mail,
+  Phone,
+  Building2,
+  MapPin,
+  Briefcase,
+  MessageSquare,
+  Map,
+  Shield,
+  GraduationCap,
+  Megaphone,
+  TrendingUp,
+} from "lucide-react";
+import { submitBooking } from "../api/bookings";
+import { useLang } from "@/contexts/LanguageContext";
+import SEO from "@/components/SEO";
+import {
+  getOrgSchema,
+  getWebPageSchema,
+  getBreadcrumbSchema,
+} from "@/lib/schema";
+import { BlurDivider } from "@/components/ui/blur-divider";
+
+export default function Dealer() {
+  const { t } = useLang();
+  const dp = t.dealerPage;
+
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    city: "",
+    state: "",
+    experience: "",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    try {
+      await submitBooking({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        subject: `[Dealer Inquiry] ${formData.company} — ${formData.city}, ${formData.state}`,
+        message: `Company: ${formData.company}\nCity: ${formData.city}\nState: ${formData.state}\nExperience: ${formData.experience}\n\n${formData.message}`,
+        preferredDate: "",
+        location: `${formData.city}, ${formData.state}`,
+        type: "DEALER",
+      });
+      setSuccess(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        city: "",
+        state: "",
+        experience: "",
+        message: "",
+      });
+    } catch {
+      setError(dp.form.errorMessage);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const benefitIcons = [Shield, GraduationCap, Megaphone, TrendingUp];
+
+  const dealerSchemas = [
+    getOrgSchema(),
+    getWebPageSchema(
+      "/dealer",
+      dp.metaTitle,
+      dp.metaDescription
+    ),
+    getBreadcrumbSchema("/dealer", [
+      { name: t.nav.home, path: "/" },
+      { name: t.nav.dealer || "Become a Dealer", path: "/dealer" },
+    ]),
+  ];
+
+  return (
+    <div className="w-full min-h-screen bg-background">
+      <SEO
+        title={dp.metaTitle}
+        description={dp.metaDescription}
+        url="/dealer"
+        image="/images/hero/image1.webp"
+        schema={dealerSchemas}
+      />
+
+      {/* ── HERO ── */}
+      <section className="bg-background relative overflow-hidden pt-28 pb-20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,hsl(0,72%,40%,0.10),transparent_55%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_40%,hsl(214,65%,32%,0.07),transparent_50%)] pointer-events-none" />
+        <div
+          className="absolute inset-0 opacity-[0.02] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(hsl(0,0%,0%) 1px,transparent 1px),linear-gradient(90deg,hsl(0,0%,0%) 1px,transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
+        <div className="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="text-left lg:pr-6">
+              <motion.div
+                className="inline-flex items-center gap-2 bg-primary/15 border border-primary/25 rounded-full px-4 py-1.5 mb-6"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                <span className="text-primary text-xs font-bold uppercase tracking-widest">
+                  {dp.badge}
+                </span>
+              </motion.div>
+              <motion.h1
+                className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-[1.06]"
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 }}
+              >
+                {dp.title}{" "}
+                <span className="text-primary">{dp.titleHighlight}</span>
+              </motion.h1>
+              <motion.p
+                className="text-muted-foreground text-lg leading-relaxed"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.18 }}
+              >
+                {dp.subtitle}
+              </motion.p>
+            </div>
+
+            <motion.div
+              className="flex justify-center lg:justify-end w-full"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.25, duration: 0.6 }}
+            >
+              <div className="relative group w-full max-w-[480px]">
+                <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-2xl group-hover:bg-primary/20 transition-colors duration-500" />
+                <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl p-1 transform group-hover:scale-[1.02] transition-all duration-500">
+                  <img
+                    src="/images/dealer_partnership.jpg"
+                    alt="AutoNxt Dealer Partnership"
+                    className="w-full h-auto object-cover rounded-2xl"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <BlurDivider />
+
+      {/* ── DEALER SECTION (SPLIT LAYOUT) ── */}
+      <section className="py-20 bg-background relative">
+        <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+          {/* Centered Section Header */}
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <motion.div
+              className="flex items-center justify-center gap-3 mb-4"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+            >
+              <div className="h-px w-10 bg-primary rounded-full" />
+              <p className="text-primary font-bold text-sm uppercase tracking-widest">
+                {dp.badge}
+              </p>
+              <div className="h-px w-10 bg-primary rounded-full" />
+            </motion.div>
+            <motion.h2
+              className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              {dp.benefits.title}
+            </motion.h2>
+            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+              {dp.benefits.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            {/* Left Column: 4 Advantages */}
+            <div className="lg:col-span-5 space-y-5">
+              {dp.benefits.items.map((item, idx) => {
+                const Icon = benefitIcons[idx] || Shield;
+                return (
+                  <motion.div
+                    key={idx}
+                    className="group flex gap-4 bg-card rounded-2xl border border-border p-6 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.08 }}
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/15 transition-colors">
+                      <Icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-foreground mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Right Column: Application Form Container */}
+            <div className="lg:col-span-7">
+              <div className="bg-card rounded-3xl border border-border p-8 md:p-10 shadow-md">
+                <div className="mb-8">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">
+                    {dp.form.title}
+                  </h2>
+                  <p className="text-muted-foreground text-sm">
+                    {dp.form.subtitle}
+                  </p>
+                </div>
+
+                {success ? (
+                  <motion.div
+                    className="text-center py-8"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                  >
+                    <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle className="w-8 h-8 text-green-500" />
+                    </div>
+                    <h3 className="font-display text-2xl font-bold text-foreground mb-3">
+                      {dp.form.successTitle}
+                    </h3>
+                    <p className="text-muted-foreground text-sm max-w-md mx-auto mb-8 leading-relaxed">
+                      {dp.form.successMessage}
+                    </p>
+                    <button
+                      onClick={() => setSuccess(false)}
+                      className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-3 rounded-xl transition-colors cursor-pointer"
+                    >
+                      {dp.form.submitAnother}
+                    </button>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Name & Email row */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="dealer-name" className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2">
+                          <User className="w-4 h-4 text-primary" />
+                          <span>
+                            {dp.form.name}
+                            <span className="text-red-600 ml-1">*</span>
+                          </span>
+                        </label>
+                        <input
+                          type="text"
+                          name="name"
+                          id="dealer-name"
+                          required
+                          value={formData.name}
+                          onChange={handleChange}
+                          placeholder={dp.form.namePlaceholder}
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="dealer-email" className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2">
+                          <Mail className="w-4 h-4 text-primary" />
+                          <span>
+                            {dp.form.email}
+                            <span className="text-red-600 ml-1">*</span>
+                          </span>
+                        </label>
+                        <input
+                          type="email"
+                          name="email"
+                          id="dealer-email"
+                          required
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder={dp.form.emailPlaceholder}
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Phone & Company row */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="dealer-phone" className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2">
+                          <Phone className="w-4 h-4 text-primary" />
+                          <span>
+                            {dp.form.phone}
+                            <span className="text-red-600 ml-1">*</span>
+                          </span>
+                        </label>
+                        <input
+                          type="tel"
+                          name="phone"
+                          id="dealer-phone"
+                          required
+                          value={formData.phone}
+                          onChange={handleChange}
+                          placeholder={dp.form.phonePlaceholder}
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="dealer-company" className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2">
+                          <Building2 className="w-4 h-4 text-primary" />
+                          <span>
+                            {dp.form.company}
+                            <span className="text-red-600 ml-1">*</span>
+                          </span>
+                        </label>
+                        <input
+                          type="text"
+                          name="company"
+                          id="dealer-company"
+                          required
+                          value={formData.company}
+                          onChange={handleChange}
+                          placeholder={dp.form.companyPlaceholder}
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    {/* City & State row */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="dealer-city" className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2">
+                          <MapPin className="w-4 h-4 text-primary" />
+                          <span>
+                            {dp.form.city}
+                            <span className="text-red-600 ml-1">*</span>
+                          </span>
+                        </label>
+                        <input
+                          type="text"
+                          name="city"
+                          id="dealer-city"
+                          required
+                          value={formData.city}
+                          onChange={handleChange}
+                          placeholder={dp.form.cityPlaceholder}
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="dealer-state" className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2">
+                          <Map className="w-4 h-4 text-primary" />
+                          <span>
+                            {dp.form.state}
+                            <span className="text-red-600 ml-1">*</span>
+                          </span>
+                        </label>
+                        <select
+                          name="state"
+                          id="dealer-state"
+                          required
+                          value={formData.state}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all appearance-none cursor-pointer"
+                        >
+                          <option value="" disabled>
+                            {dp.form.statePlaceholder}
+                          </option>
+                          {dp.states.map((s) => (
+                            <option key={s} value={s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Experience */}
+                    <div>
+                      <label htmlFor="dealer-experience" className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2">
+                        <Briefcase className="w-4 h-4 text-primary" />
+                        {dp.form.experience}
+                      </label>
+                      <input
+                        type="text"
+                        name="experience"
+                        id="dealer-experience"
+                        value={formData.experience}
+                        onChange={handleChange}
+                        placeholder={dp.form.experiencePlaceholder}
+                        className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all"
+                      />
+                    </div>
+
+                    {/* Message */}
+                    <div>
+                      <label htmlFor="dealer-message" className="flex items-center gap-2 text-sm font-semibold text-foreground mb-2">
+                        <MessageSquare className="w-4 h-4 text-primary" />
+                        {dp.form.message}
+                      </label>
+                      <textarea
+                        name="message"
+                        id="dealer-message"
+                        rows={4}
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder={dp.form.messagePlaceholder}
+                        className="w-full px-4 py-3 rounded-xl bg-muted/30 border border-border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all resize-none"
+                      />
+                    </div>
+
+                    {/* Error */}
+                    {error && (
+                      <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/20 rounded-xl p-4">
+                        <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                        <p className="text-red-400 text-sm">{error}</p>
+                      </div>
+                    )}
+
+                    {/* Submit */}
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 disabled:opacity-60 text-white font-bold py-3.5 rounded-xl transition-all duration-200 cursor-pointer text-sm"
+                    >
+                      {loading ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          {dp.form.submitting}
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" />
+                          {dp.form.submit}
+                        </>
+                      )}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
