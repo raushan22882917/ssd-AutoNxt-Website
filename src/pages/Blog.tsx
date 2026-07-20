@@ -223,7 +223,7 @@ export default function Blog() {
                 <div className="grid grid-cols-3 gap-2 h-full lg:h-[420px] w-full">
                   <div className="col-span-2 row-span-2 rounded-xl lg:rounded-tl-2xl overflow-hidden relative group">
                     <div className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
-                      style={{ backgroundImage: `url(${ARTICLES[0]?.image || "/images/blog/future-of-farming.webp"})` }} />
+                      style={{ backgroundImage: "url(/images/products/c-series/tractorInground.webp)" }} />
                     <div className="hidden lg:flex absolute inset-0 flex-col justify-end p-6 bg-gradient-to-t from-background/80 via-transparent to-transparent">
                       <BookOpen className="w-10 h-10 text-primary mb-3" />
                       <h2 className="text-foreground font-bold text-2xl leading-tight">
@@ -233,11 +233,11 @@ export default function Blog() {
                   </div>
                   <div className="rounded-tr-xl lg:rounded-tr-2xl overflow-hidden relative group">
                     <div className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
-                      style={{ backgroundImage: `url(${ARTICLES[1]?.image || "/images/blog/game-changing-electric-tractor.webp"})` }} />
+                      style={{ backgroundImage: "url(/images/products/x45h2/x45h2withironringrim.webp)" }} />
                   </div>
                   <div className="overflow-hidden relative rounded-br-xl lg:rounded-none group">
                     <div className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
-                      style={{ backgroundImage: `url(${ARTICLES[2]?.image || "/images/blog/technology-behind-autonxt.webp"})` }} />
+                      style={{ backgroundImage: "url(/images/x45h2Image2.webp)" }} />
                   </div>
                 </div>
                 {/* Top gradient — blends image top edge into background */}

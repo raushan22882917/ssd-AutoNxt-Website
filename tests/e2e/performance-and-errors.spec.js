@@ -13,7 +13,7 @@ const ALL_ROUTES = [
   '/',
   '/product',
   '/product/x45h2',
-  '/product/x27h2',
+  '/product/h55c2',
   '/product/attachment/bucket',
   '/product/attachment/catcher',
   '/product/attachment/loader',

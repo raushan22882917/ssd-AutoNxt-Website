@@ -110,7 +110,7 @@ export const hi: typeof en = {
       },
       {
         q: "भारतीय खेतों के लिए कौन सा इलेक्ट्रिक ट्रैक्टर सबसे अच्छा है?",
-        a: "यह खेत के आकार पर निर्भर करता है: कॉम्पैक्ट X27H2 (25HP) बागों के लिए सबसे अच्छा है; X45C2 (45HP) मध्यम-से-भारी व्यावसायिक खेती के लिए आदर्श है; और प्रमुख X45H2 (45HP) भारी जुताई और औद्योगिक ढुलाई के लिए बनाया गया है।"
+        a: "यह खेत के आकार पर निर्भर करता है: भारी काम और औद्योगिक उपयोग के लिए H55C2 (55HP) सबसे अच्छा है; मध्यम-से-भारी व्यावसायिक खेती के लिए X45C2 (45HP) आदर्श है; और भारी जुताई तथा औद्योगिक ढुलाई के लिए X45H2 (45HP) बनाया गया है।"
       }
     ],
     techTag: "स्वामित्व वाली तकनीक",
@@ -524,7 +524,7 @@ export const hi: typeof en = {
           charging: "AC फास्ट 13.2 kW / DC फास्ट 40kW ड्यूल गन"
         }
       },
-      x30c2: {
+      x45c2: {
         badge: "उच्च दक्षता",
         type: "45HP प्रीमियम ट्रैक्टर",
         desc: "वाटर-कूल्ड PMSM मोटर, स्मार्ट टेलीमैटिक्स और फास्ट चार्जिंग के साथ व्यावसायिक खेती के लिए उच्च दक्षता वाला 45HP इलेक्ट्रिक ट्रैक्टर।",
@@ -787,7 +787,7 @@ export const hi: typeof en = {
           "भारत में निर्मित — ठाणे, महाराष्ट्र",
         ],
       },
-      x30c2: {
+      x45c2: {
         name: "AutoNxt X45C2",
         type: "45HP इलेक्ट्रिक ट्रैक्टर",
         badge: "उच्च दक्षता",
@@ -1754,7 +1754,7 @@ export const hi: typeof en = {
         author: "द इंडिया वायर नेटवर्क",
         date: "अगस्त 2025",
         readTime: "4 मिनट पढ़ें",
-        image: "/images/blog/revolutionizing-indian-agriculture.webp",
+        image: "/images/x45h2Image2.webp",
         summary: "ऑटोनेक्स्ट ऑटोमेशन के संस्थापक और सीईओ कौस्तभ धोंडे और सह-संस्थापक और सीओओ पंकज गोयल के साथ एक विशेष साक्षात्कार में जानें कि कैसे उनकी कंपनी भारत में इलेक्ट्रिक ट्रैक्टर क्रांति का नेतृत्व कर रही है — किसानों की डीजल पर निर्भरता कम करने से लेकर स्मार्ट संचालन के लिए AI, IoT और टेलीमैटिक्स को एकीकृत करने तक।",
         externalUrl: "https://theindiawire.com/india/revolutionizing-indian-agriculture-autonxts-electric-tractors-bring-intelligence-sustainability-and-profitability-to-farmers/",
         featured: true
@@ -1765,7 +1765,7 @@ export const hi: typeof en = {
         author: "इनसाइडर्स टॉक",
         date: "दिसंबर 2024",
         readTime: "6 मिनट पढ़ें",
-        image: "/images/blog/indias-first-self-driving-tractor.webp",
+        image: "/images/videos/driverless-tractor-thumbnail.webp",
         summary: "ऑटोनेक्स्ट स्वायत्त खेती तकनीक विकसित करने में सबसे आगे है, जिसने भारत का पहला सेल्फ-ड्राइविंग ट्रैक्टर बनाया है। यह विकास किसानों को बढ़ी हुई दक्षता, कम श्रम लागत और खेती के संचालन में बेहतर सटीकता प्रदान करता है।",
         externalUrl: "https://insiderstalk.in/building-indias-first-ever-self-driving-tractor/",
         featured: false

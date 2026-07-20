@@ -289,7 +289,7 @@ export default function EvBlog() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       loading="eager"
                       decoding="sync"
-                      fetchPriority="high"
+                      {...{ fetchpriority: "high" }}
                     />
                     <div className="hidden lg:block absolute bottom-6 left-6 z-20">
                       <div className="bg-background/90 backdrop-blur-md rounded-2xl p-4 border border-border shadow-xl">

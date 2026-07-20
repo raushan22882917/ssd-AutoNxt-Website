@@ -17,23 +17,23 @@ function cleanSchema(obj: any): any {
   if (obj === null || obj === undefined) {
     return undefined;
   }
-  
+
   if (typeof obj === "string") {
     return obj.trim() === "" ? undefined : obj;
   }
-  
+
   if (Array.isArray(obj)) {
     const cleanedArray = obj
       .map(item => cleanSchema(item))
       .filter(item => item !== undefined);
     return cleanedArray.length === 0 ? undefined : cleanedArray;
   }
-  
+
   if (typeof obj === "object") {
     if (obj instanceof Date) {
       return obj;
     }
-    
+
     const cleanedObj: Record<string, any> = {};
     let hasKeys = false;
     for (const key in obj) {
@@ -47,7 +47,7 @@ function cleanSchema(obj: any): any {
     }
     return hasKeys ? cleanedObj : undefined;
   }
-  
+
   return obj;
 }
 
@@ -90,8 +90,8 @@ export default function SEO({
 
   useEffect(() => {
     // 1. Update the document title
-    const fullTitle = (title.endsWith("AutoNxt Automation") || title.endsWith("AutoNXT") || title.endsWith("AutoNxt")) 
-      ? title 
+    const fullTitle = (title.endsWith("AutoNxt Automation") || title.endsWith("AutoNXT") || title.endsWith("AutoNxt"))
+      ? title
       : `${title} | AutoNxt Automation`;
     document.title = fullTitle;
 
@@ -134,7 +134,7 @@ export default function SEO({
 
     // 5. Update Canonical Tag & OpenGraph URL
     const siteOrigin = "https://www.autonxt.in";
-    let basePath = url 
+    let basePath = url
       ? (url.startsWith("http") ? new URL(url).pathname : url)
       : window.location.pathname;
 

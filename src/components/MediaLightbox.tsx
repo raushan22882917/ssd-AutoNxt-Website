@@ -221,7 +221,7 @@ export default function MediaLightbox({ items, initialIndex = 0, onClose, hideCa
               src={currentItem.src}
               alt={currentItem.alt}
               // @ts-ignore: fetchPriority matches modern browsers in React
-              fetchPriority="high"
+              fetchpriority="high"
               className="max-w-full max-h-full object-contain rounded-2xl shadow-2xl"
             />
           )}

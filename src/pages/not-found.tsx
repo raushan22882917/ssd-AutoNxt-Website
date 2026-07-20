@@ -12,7 +12,7 @@ export default function NotFound() {
     {
       icon: Zap,
       label: "Electric Tractors",
-      desc: "X45H2, X27H2 & X45C2",
+      desc: "X45H2, H55C2 & X45C2",
       href: "/electric-tractors",
       id: "btn-404-electric-tractors"
     },

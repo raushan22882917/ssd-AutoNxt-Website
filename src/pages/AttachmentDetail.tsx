@@ -164,8 +164,8 @@ export default function AttachmentDetail({
     heroImage: assets.glb ?? "",
     compatibility: [
       "AutoNxt X45H2",
-      "AutoNxt X30C2",
-      "AutoNxt X27H2",
+      "AutoNxt X45C2",
+      "AutoNxt H55C2",
     ],
     specs,
     features,

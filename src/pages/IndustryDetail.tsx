@@ -157,7 +157,7 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
                   alt={industry.title} 
                   width={600}
                   height={380}
-                  fetchPriority="high"
+                  {...{ fetchpriority: "high" }}
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -86,7 +86,7 @@ interface BookingFormData {
   notes: string;
 }
 
-const TRACTOR_MODELS = ["X45H2", "X30C2", "X27H2"] as const;
+const TRACTOR_MODELS = ["X45H2", "X45C2", "H55C2"] as const;
 
 const CALL_NOW_DELAY_SECONDS = 10;
 
@@ -1372,7 +1372,7 @@ export default function StaticChatBot() {
                 >
                   {TRACTOR_MODELS.map((m) => (
                     <option key={m} value={m}>
-                      {m === "X30C2" ? "X45C2 / X45C4" : m === "X27H2" ? (siteLang === "en" ? "H55C2" : "X27H2") : m}
+                      {m === "X45C2" ? "X45C2 / X45C4" : m}
                     </option>
                   ))}
                 </select>
@@ -1472,7 +1472,7 @@ export default function StaticChatBot() {
                   >
                     {TRACTOR_MODELS.map((m) => (
                       <option key={m} value={m}>
-                        {m === "X30C2" ? "X45C2 / X45C4" : m === "X27H2" ? (siteLang === "en" ? "H55C2" : "X27H2") : m}
+                        {m === "X45C2" ? "X45C2 / X45C4" : m}
                       </option>
                     ))}
                   </select>

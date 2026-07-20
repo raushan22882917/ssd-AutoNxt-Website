@@ -929,12 +929,12 @@ export default function ElectricTractors() {
       dieselMaint: 50,
       electricMaint: 10,
     },
-    x30c2: {
-      name: lang === "en" ? "AutoNxt X45C2 (45 HP Equivalent)" : "AutoNxt X30C2 (30 HP Equivalent)",
-      dieselConsumption: lang === "en" ? 3.5 : 2.5,
-      electricConsumption: lang === "en" ? 5.5 : 4.0,
-      dieselMaint: lang === "en" ? 50 : 40,
-      electricMaint: lang === "en" ? 10 : 8,
+    x45c2: {
+      name: "AutoNxt X45C2 (45 HP Equivalent)",
+      dieselConsumption: 3.5,
+      electricConsumption: 5.5,
+      dieselMaint: 50,
+      electricMaint: 10,
     },
     h55c2: {
       name: "AutoNxt H55C2 (55 HP Equivalent)",
@@ -975,10 +975,10 @@ export default function ElectricTractors() {
       slug: "x45c2",
       name: "AutoNxt X45C2",
       fullName: "AutoNxt X45C2 Commercial Tractor",
-      badge: t.tractorDetailPage?.tractors?.x30c2?.badge || "High Efficiency",
+      badge: t.tractorDetailPage?.tractors?.x45c2?.badge || "High Efficiency",
       badgeColor: "bg-emerald-700 text-white",
       image: "/images/3dtractorplaceholder.webp",
-      desc: t.tractorDetailPage?.tractors?.x30c2?.desc,
+      desc: t.tractorDetailPage?.tractors?.x45c2?.desc,
       specs: [
         { label: content.labelPower || "Power", value: "32 kW (45HP Equiv)" },
         { label: content.labelBattery || "Battery Capacity", value: ">38.4 kWh" },
@@ -1108,7 +1108,7 @@ export default function ElectricTractors() {
             src="/images/hero/image2.webp" 
             alt="AutoNxt Electric Tractors" 
             className="w-full h-full object-cover object-center rounded-2xl sm:rounded-none"
-            fetchPriority="high"
+            {...{ fetchpriority: "high" }}
             decoding="async"
           />
         </div>
@@ -1520,7 +1520,7 @@ export default function ElectricTractors() {
                     onChange={(val) => setSelectedModel(val)}
                     options={[
                       { value: "x45h2", label: modelPresets.x45h2.name },
-                      { value: "x30c2", label: modelPresets.x30c2.name },
+                      { value: "x45c2", label: modelPresets.x45c2.name },
                       { value: "h55c2", label: modelPresets.h55c2.name },
                     ]}
                     className="w-full"

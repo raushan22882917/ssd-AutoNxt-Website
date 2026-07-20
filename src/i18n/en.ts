@@ -531,7 +531,7 @@ export const en = {
           charging: "AC Fast 13.2 kW / DC Fast 40kW DUAL Gun"
         }
       },
-      x30c2: {
+      x45c2: {
         badge: "High Efficiency",
         type: "45HP Commercial Electric Tractor",
         desc: "High-efficiency 45HP electric tractor for commercial farming with water-cooled PMSM motor, 60 km range, smart telematics, and onboard fast charging.",
@@ -795,7 +795,7 @@ export const en = {
           "Made in India — Thane, Maharashtra",
         ],
       },
-      x30c2: {
+      x45c2: {
         name: "AutoNxt X45C2",
         type: "45HP Electric Tractor",
         badge: "High Efficiency",
@@ -1844,7 +1844,7 @@ Google Play developer: autonxtdeveloper`,
         author: "The India Wire Network",
         date: "August 2025",
         readTime: "4 min read",
-        image: "/images/blog/revolutionizing-indian-agriculture.webp",
+        image: "/images/x45h2Image2.webp",
         summary: "In an exclusive interview with Kaustabh Dhonde, Founder and CEO of AutoNxt Automation, and Pankaj Goyal, Co-founder and COO, share how their company is pioneering the electric tractor revolution in India — from cutting farmers' diesel dependence to integrating AI, IoT, and telematics for smarter operations.",
         externalUrl: "https://theindiawire.com/india/revolutionizing-indian-agriculture-autonxts-electric-tractors-bring-intelligence-sustainability-and-profitability-to-farmers/",
         featured: true
@@ -1855,7 +1855,7 @@ Google Play developer: autonxtdeveloper`,
         author: "Insiders Talk",
         date: "December 2024",
         readTime: "6 min read",
-        image: "/images/blog/indias-first-self-driving-tractor.webp",
+        image: "/images/videos/driverless-tractor-thumbnail.webp",
         summary: "AutoNxt is at the forefront of developing autonomous farming technology, creating India's first self-driving tractor. The development offers farmers increased efficiency, reduced labor costs, and improved precision in farming operations.",
         externalUrl: "https://insiderstalk.in/building-indias-first-ever-self-driving-tractor/",
         featured: false

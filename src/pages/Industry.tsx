@@ -127,7 +127,7 @@ export default function Industry() {
                   <div className="col-span-2 row-span-2 rounded-xl lg:rounded-tl-2xl overflow-hidden relative">
                     <img
                       src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=700&h=500&fit=crop&q=80&auto=format"
-                      alt="Biomass operations" width={700} height={500} fetchPriority="high"
+                      alt="Biomass operations" width={700} height={500} {...{ fetchpriority: "high" }}
                       className="w-full h-full object-cover"
                     />
                   </div>

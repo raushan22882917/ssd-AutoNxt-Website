@@ -22,6 +22,7 @@ import {
 
 const batteryImg = "/images/product-battery.webp";
 const motorImg = "/images/product-autonomous.webp";
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 const X45H2_FULL_SPECS = [
   { label: "Model", value: "X45H2" },
@@ -159,9 +160,9 @@ const translate = (text: string, lang: string) => {
 };
 
 const getHighlightsData = (slug: string, lang: string = "en") => {
-  const isX27 = slug === "h55c2";
-  const isX30 = slug === "x30c2" || slug === "x45c2";
-  if (isX27) {
+  const isH55C2 = slug === "h55c2";
+  const isX45C2 = slug === "x45c2";
+  if (isH55C2) {
     return [
       { label: "Power Equivalent", value: "55 HP", desc: "45 kW PMSM Motor" },
       { label: "Top Speed", value: "35 km/h", desc: "1.9 - 35 km/h Range" },
@@ -170,7 +171,7 @@ const getHighlightsData = (slug: string, lang: string = "en") => {
       { label: "Warranty", value: "5 Yrs / 1500", desc: "Battery Warranty" },
       { label: "Max Payload", value: "18 Tons", desc: "Heavy Haulage Ready" }
     ];
-  } else if (isX30) {
+  } else if (isX45C2) {
     return [
       { label: "Power Equivalent", value: "45 HP", desc: "32 kW High-Torque PMSM" },
       { label: "Top Speed", value: "35 km/h", desc: "1.9 - 35 km/h Range" },
@@ -193,15 +194,15 @@ const getHighlightsData = (slug: string, lang: string = "en") => {
 };
 
 const getFAQsData = (slug: string, lang: string = "en") => {
-  const isX27 = slug === "h55c2";
-  const isX30 = slug === "x30c2" || slug === "x45c2";
-  const modelName = isX27 
+  const isH55C2 = slug === "h55c2";
+  const isX45C2 = slug === "x45c2";
+  const modelName = isH55C2
     ? "H55C2"
-    : isX30 
+    : isX45C2
       ? "X45C2"
       : "X45H2";
 
-  if (isX27) {
+  if (isH55C2) {
     return [
       {
         question: `How long does the AutoNxt ${modelName} run on a single charge?`,
@@ -224,7 +225,7 @@ const getFAQsData = (slug: string, lang: string = "en") => {
         answer: `The ${modelName} includes a 3-year standard motor warranty (+2 years extended), 5 years / 1500 charging-discharge cycles battery warranty (whichever is earlier), 2-year Carraro transmission warranty, and 1-year vehicle warranty (excluding clutch and consumables).`
       }
     ];
-  } else if (isX30) {
+  } else if (isX45C2) {
     return [
       {
         question: `How long does the AutoNxt ${modelName} run on a single charge?`,
@@ -275,12 +276,12 @@ const getFAQsData = (slug: string, lang: string = "en") => {
 };
 
 const getGroupedSpecs = (slug: string) => {
-  const isX45 = slug === "x45h2";
-  const isX27 = slug === "h55c2" || slug === "x27h2";
-  const isX30 = slug === "x45c2" || slug === "x30c2";
-  
-  const rawSpecs = isX27 ? H55C2_FULL_SPECS : isX30 ? X45C2_FULL_SPECS : X45H2_FULL_SPECS;
-  
+  const isX45H2 = slug === "x45h2";
+  const isH55C2 = slug === "h55c2";
+  const isX45C2 = slug === "x45c2";
+
+  const rawSpecs = isH55C2 ? H55C2_FULL_SPECS : isX45C2 ? X45C2_FULL_SPECS : X45H2_FULL_SPECS;
+
   const performanceLabels = ["Fuel Type", "Power", "Motor Power", "Motor Type", "Max Torque", "Rated RPM", "Steering Type", "Drive", "Speed Range", "Engine Cooling", "Motor Cooling System", "Top Speed"];
   const batteryLabels = ["Battery Capacity", "Battery Capacity (LFP)", "Battery Pack Capacity", "(Lithium Ferro Phosphate) LFP", "Charger", "Charger (AC)", "DC Fast Charger", "Charging Time", "Range"];
   const dimensionsLabels = ["Wheel Base mm", "Wheel Base", "Tractor Weight ( GVW )", "Tractor Weight (GVW)", "Turning Radius", "Ground Clearance", "Payload", "Hydraulics Lifting Capacity (kg)", "Hydraulics Lifting Capacity", "Hydraulic Pump Flow", "Hydraulics Control", "Brakes", "Clutch", "PTO Power", "PTO Speed", "PTO Type", "PTO Shaft", "Front Tire Size", "Rear Tire Size", "Front Tyre Size", "Rear Tyre Size", "Canopy"];
@@ -315,13 +316,21 @@ const TractorViewer3D = lazy(() => import("@/components/TractorViewer3D"));
 const FEATURE_ICONS_MAP: Record<string, React.ElementType[]> = {
   x45h2: [Wifi, Zap],
   h55c2: [Gauge],
-  x30c2: [Thermometer, Wifi],
   x45c2: [Thermometer, Wifi]
 };
 
 export default function TractorDetail({ params }: { params: { slug: string } }) {
   const { t, lang } = useLang();
   const slug = params?.slug ?? "x45h2";
+
+  const validSlugs = ["x45h2", "h55c2", "x45c2"];
+  if (!validSlugs.includes(slug)) {
+    return (
+      <Suspense fallback={null}>
+        <NotFound />
+      </Suspense>
+    );
+  }
 
   const [load3D, setLoad3D] = useState(false);
   const [activeSpecGroup, setActiveSpecGroup] = useState(0);
@@ -362,8 +371,8 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
     };
   }, [load3D]);
 
-  // Map h55c2 slug directly to translation keys, and x45c2 to x30c2 keys
-  const tractorKey = slug === "x45c2" ? "x30c2" : (slug as "x45h2" | "h55c2" | "x30c2");
+  // Map slug directly to translation keys
+  const tractorKey = slug as "x45h2" | "h55c2" | "x45c2";
   const tractorFromT = t.tractorDetailPage.tractors[tractorKey] || t.tractorDetailPage.tractors.x45h2;
   const texts = t.tractorDetailPage.texts;
 
@@ -393,7 +402,7 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
     "/images/products/x45h2/doubletrolleysideangleview.webp",
     "/images/products/x45h2/sideviewdoubletrolleyzoomed.webp",
     "/images/products/x45h2/x45h2withironringrim.webp"
-  ] : (slug === "h55c2" || slug === "x27h2" || slug === "x45c2") ? [
+  ] : (slug === "h55c2" || slug === "x45c2") ? [
     "/images/products/c-series/tractorImage.webp",
     "/images/products/c-series/doubletrolleysideview.webp",
     "/images/products/c-series/image2.webp",
@@ -462,9 +471,9 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
 
   return (
     <div className="w-full min-h-screen bg-background">
-      <SEO 
-        title={`${tractor.name} — ${tractor.type} Specifications & Demo`} 
-        description={tractor.desc} 
+      <SEO
+        title={`${tractor.name} — ${tractor.type} Specifications & Demo`}
+        description={tractor.desc}
         url={`/product/${slug}`}
         schema={tractorPageSchemas}
         image={tractor.image}
@@ -504,7 +513,7 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
               <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-3 leading-tight">{tractor.name}</h1>
               <p className="text-primary font-semibold text-lg mb-5">{tractor.tagline}</p>
               <p className="text-muted-foreground text-base leading-relaxed mb-6 max-w-lg">{tractor.desc}</p>
-              
+
               {/* Change 1: Buying Reason Chips */}
               <div className="grid grid-cols-2 gap-3 mb-8 max-w-lg text-left">
                 <div className="flex items-center gap-2 text-foreground font-semibold text-xs bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-xl">
@@ -629,11 +638,10 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
                   <button
                     key={gi}
                     onClick={() => setActiveSpecGroup(gi)}
-                    className={`flex-1 min-w-[120px] px-4 py-3.5 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-all ${
-                      isActive
+                    className={`flex-1 min-w-[120px] px-4 py-3.5 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-all ${isActive
                         ? "border-primary text-primary bg-card"
                         : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/10"
-                    }`}
+                      }`}
                   >
                     <IconComponent className="w-4 h-4 shrink-0" />
                     <span>{translate(group.title, lang)}</span>
@@ -641,7 +649,7 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
                 );
               })}
             </div>
-            
+
             {/* Active Group Content */}
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
@@ -850,28 +858,28 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
             <div className="absolute top-0 right-0 p-8 opacity-5 text-primary pointer-events-none">
               <BookOpen className="w-48 h-48" />
             </div>
-            
+
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
               {tractorKey === "h55c2" ? (
                 translate("Why Choose the AutoNxt H55C2 Electric Tractor?", lang)
-              ) : tractorKey === "x30c2" ? (
+              ) : tractorKey === "x45c2" ? (
                 translate("Why Choose the AutoNxt X45C2 Electric Tractor?", lang)
               ) : (
                 translate("Why Choose the AutoNxt X45H2 Electric Tractor?", lang)
               )}
             </h2>
-            
+
             <div className="prose prose-neutral max-w-none text-muted-foreground text-sm space-y-4 leading-relaxed">
               <p>
                 {tractorKey === "h55c2" ? (
                   translate("The AutoNxt H55C2 is AutoNxt's most powerful zero-emission electric tractor, built for large-scale agriculture and heavy industrial operations. With a 45 kW PMSM motor, 66 kWh liquid-cooled LFP battery, and Carraro constant mesh transmission, it delivers 410 NM of peak torque and an 80 km range under rated load. Designed to replace the heaviest diesel tractors while eliminating fuel costs and reducing maintenance by up to 90%.", lang)
-                ) : tractorKey === "x30c2" ? (
+                ) : tractorKey === "x45c2" ? (
                   translate("The AutoNxt X45C2 is designed for high-efficiency commercial farming and industrial haulage. With a 32 kW PMSM motor, >38.4 kWh LFP04 Prismatic battery, and Carraro constant mesh transmission, it delivers 223 NM of peak torque and a 60 km range on rated load. Dual charging support — onboard 6.6 kW AC slow and optional 13.2 kW AC fast off-board — enables continuous commercial operation.", lang)
                 ) : (
                   translate("The AutoNxt X45H2 is a revolution in heavy-duty agricultural machinery. As India's premier high-performance electric tractor, it is specifically engineered to replace heavy 45 HP diesel tractors while reducing operational costs by up to 80%. Designed for progressive farmers, municipal corporations, and heavy industrial applications, the X45H2 features a powerful 32 kW PMSM motor and a liquid-cooled LFP battery pack that delivers consistent, high-torque output for tilling, ploughing, and haulage.", lang)
                 )}
               </p>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 text-left">
                 <div>
                   <h3 className="text-foreground font-bold text-sm mb-2">{translate("Designed For Solutions", lang)}</h3>
@@ -907,9 +915,9 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
               </div>
             ) : (
               <Button asChild size="lg" className="bg-primary text-white hover:bg-primary/90 font-semibold">
-                <a 
-                  href={slug === "h55c2" || slug === "x27h2" ? "/brochures/H55C2 Brochure.pdf" : "/brochures/X45C2 Brochure.pdf"} 
-                  download={slug === "h55c2" || slug === "x27h2" ? "H55C2 Brochure.pdf" : "X45C2 Brochure.pdf"}
+                <a
+                  href={slug === "h55c2" ? "/brochures/H55C2 Brochure.pdf" : "/brochures/X45C2 Brochure.pdf"}
+                  download={slug === "h55c2" ? "H55C2 Brochure.pdf" : "X45C2 Brochure.pdf"}
                   className="inline-flex items-center"
                 >
                   {translate("Download PDF", lang)}
@@ -984,7 +992,7 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
             <p className="text-muted-foreground text-sm mt-2">
               {tractorKey === "h55c2" ? (
                 translate("Get answers to the most common questions about the H55C2.", lang)
-              ) : tractorKey === "x30c2" ? (
+              ) : tractorKey === "x45c2" ? (
                 translate("Get answers to the most common questions about the X45C2.", lang)
               ) : (
                 translate("Get answers to the most common questions about the X45H2.", lang)
@@ -997,8 +1005,8 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
               return (
                 <div key={i} className="border border-border rounded-xl bg-card overflow-hidden transition-all">
                   <button
-                     onClick={() => setFaqOpenIndex(isOpen ? null : i)}
-                     className="w-full px-6 py-4 flex items-center justify-between gap-4 font-bold text-foreground text-sm text-left hover:bg-muted/10 transition-colors"
+                    onClick={() => setFaqOpenIndex(isOpen ? null : i)}
+                    className="w-full px-6 py-4 flex items-center justify-between gap-4 font-bold text-foreground text-sm text-left hover:bg-muted/10 transition-colors"
                   >
                     <span>{translate(faq.question, lang)}</span>
                     <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />

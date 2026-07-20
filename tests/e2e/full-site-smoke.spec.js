@@ -12,7 +12,7 @@ const PAGES = [
   { name: 'Home',                     path: '/' },
   { name: 'Product Listing',          path: '/product' },
   { name: 'Product X45H2 Detail',     path: '/product/x45h2' },
-  { name: 'Product X27H2 Detail',     path: '/product/x27h2' },
+  { name: 'Product H55C2 Detail',     path: '/product/h55c2' },
   { name: 'Attachment Bucket',        path: '/product/attachment/bucket' },
   { name: 'Attachment Catcher',       path: '/product/attachment/catcher' },
   { name: 'Attachment Loader',        path: '/product/attachment/loader' },

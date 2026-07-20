@@ -66,7 +66,7 @@ export default function Footer() {
               {t.common.slogan}
             </p>
             <div className="flex gap-2.5">
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="AutoNxt on X (Twitter)" className="w-8 h-8 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors" data-testid="link-social-0">
+              <a href="https://x.com/auto_nxt" target="_blank" rel="noopener noreferrer" aria-label="AutoNxt on X (Twitter)" className="w-8 h-8 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors" data-testid="link-social-0">
                 <Twitter className="w-3.5 h-3.5 text-white" />
               </a>
               <a href="https://www.linkedin.com/company/autonxt-automation" target="_blank" rel="noopener noreferrer" aria-label="AutoNxt on LinkedIn" className="w-8 h-8 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors" data-testid="link-social-1">
@@ -75,7 +75,7 @@ export default function Footer() {
               <a href="https://www.youtube.com/@autonxtautomation8368" target="_blank" rel="noopener noreferrer" aria-label="AutoNxt on YouTube" className="w-8 h-8 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors" data-testid="link-social-2">
                 <Youtube className="w-3.5 h-3.5 text-white" />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="AutoNxt on Instagram" className="w-8 h-8 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors" data-testid="link-social-3">
+              <a href="https://www.instagram.com/autonxt_automation/" target="_blank" rel="noopener noreferrer" aria-label="AutoNxt on Instagram" className="w-8 h-8 rounded-full bg-white/10 hover:bg-primary flex items-center justify-center transition-colors" data-testid="link-social-3">
                 <Instagram className="w-3.5 h-3.5 text-white" />
               </a>
             </div>

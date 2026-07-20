@@ -549,7 +549,7 @@ export const te: typeof en = {
           charging: "AC ఫాస్ట్ 13.2 kW / DC ఫాస్ట్ 40kW డ్యూయల్ గన్"
         }
       },
-      x30c2: {
+      x45c2: {
         badge: "అధిక సామర్థ్యం",
         type: "45HP వాణిజ్య ఎలక్ట్రిక్ ట్రాక్టర్",
         desc: "వాటర్-కూల్డ్ PMSM మోటార్, 60 కిమీ రేంజ్, స్మార్ట్ టెలిమాటిక్స్ మరియు ఆన్‌బోర్డ్ ఫాస్ట్ ఛార్జింగ్‌తో వాణిజ్య వ్యవసాయానికి అధిక-సామర్థ్యంగల 45HP ఎలక్ట్రిక్ ట్రాక్టర్.",
@@ -804,7 +804,7 @@ export const te: typeof en = {
           "భారతదేశంలో తయారైంది — థానే, మహారాష్ట్ర",
         ],
       },
-      x30c2: {
+      x45c2: {
         name: "AutoNxt X45C2",
         type: "45HP ఎలక్ట్రిక్ ట్రాక్టర్",
         badge: "అధిక సామర్థ్యం",
@@ -1808,7 +1808,7 @@ export const te: typeof en = {
         author: "ది ఇండియా వైర్ నెట్‌వర్క్",
         date: "ఆగస్టు 2025",
         readTime: "4 నిమిషాల పఠనం",
-        image: "/images/blog/revolutionizing-indian-agriculture.webp",
+        image: "/images/x45h2Image2.webp",
         summary: "ఆటోనెక్స్ట్ ఆటోమేషన్ వ్యవస్థాపకుడు మరియు CEO కౌస్తబ్ ధోండే, మరియు కో-ఫౌండర్ మరియు COO పంకజ్ గోయల్‌తో జరిగిన ప్రత్యేక ముఖాముఖిలో, వారి సంస్థ భారతదేశంలో ఎలక్ట్రిక్ ట్రాక్టర్ విప్లవానికి ఎలా నాయకత్వం వహిస్తుందో తెలుసుకోండి.",
         externalUrl: "https://theindiawire.com/india/revolutionizing-indian-agriculture-autonxts-electric-tractors-bring-intelligence-sustainability-and-profitability-to-farmers/",
         featured: true
@@ -1819,7 +1819,7 @@ export const te: typeof en = {
         author: "ఇన్‌సైడర్స్ టాక్",
         date: "డిసెంబర్ 2024",
         readTime: "6 నిమిషాల పఠనం",
-        image: "/images/blog/indias-first-self-driving-tractor.webp",
+        image: "/images/videos/driverless-tractor-thumbnail.webp",
         summary: "ఆటోనెక్స్ట్ స్వయంప్రతిపత్తి గల వ్యవసాయ సాంకేతిక పరిజ్ఞానాన్ని అభివృద్ధి చేయడంలో ముందంజలో ఉంది, భారతదేశపు మొట్టమొదటి సెల్ఫ్-డ్రైవింగ్ ట్రాక్టర్‌ను సృష్టిస్తోంది.",
         externalUrl: "https://insiderstalk.in/building-indias-first-ever-self-driving-tractor/",
         featured: false

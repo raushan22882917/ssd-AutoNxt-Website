@@ -41,11 +41,11 @@ test.describe('E2E – Product Discovery Journey', () => {
     await page.locator('a[href="/product"]').first().click();
     await expect(page).toHaveURL(/\/product$/);
 
-    // View X27H2 (second card)
+    // View H55C2 (second card)
     await page.getByRole('link', { name: /view details/i }).nth(1).click();
-    await expect(page).toHaveURL(/x27h2/i);
+    await expect(page).toHaveURL(/h55c2/i);
     // Use first() — both h1 and h2 contain the model name
-    await expect(page.getByRole('heading', { name: /AutoNxt X27H2/i }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /AutoNxt H55C2/i }).first()).toBeVisible();
   });
 
   // ------------------------------------------------------------------

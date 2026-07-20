@@ -85,11 +85,11 @@ test.describe('Product Listing ↔ Detail – Integration Tests', () => {
     await expect(page.getByText(/Applications/i).first()).toBeVisible();
   });
 
-  test('INT-PROD-009 X27H2 detail page loads correctly', async ({ page }) => {
-    await page.goto('/product/x27h2');
-    await expect(page).toHaveURL(/x27h2/);
+  test('INT-PROD-009 H55C2 detail page loads correctly', async ({ page }) => {
+    await page.goto('/product/h55c2');
+    await expect(page).toHaveURL(/h55c2/);
     // Use first() — both h1 and h2 may contain the model name
-    await expect(page.getByRole('heading', { name: /AutoNxt X27H2/i }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /AutoNxt H55C2/i }).first()).toBeVisible();
   });
 
   // ------------------------------------------------------------------

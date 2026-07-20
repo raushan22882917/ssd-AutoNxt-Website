@@ -137,18 +137,18 @@ export default function Product() {
       slug: "x45c2",
       name: "X45C2",
       fullName: "AutoNxt X45C2",
-      type: t.productPage.tractorsList.x30c2.type,
-      badge: t.productPage.tractorsList.x30c2.badge,
+      type: t.productPage.tractorsList.x45c2.type,
+      badge: t.productPage.tractorsList.x45c2.badge,
       badgeGrad: "from-emerald-700 to-green-800",
       status: availableNowLabel,
       image: tractor3,
       glb: "/3dmodel/x45.glb",
-      description: t.productPage.tractorsList.x30c2.desc,
+      description: t.productPage.tractorsList.x45c2.desc,
       specs: [
-        { icon: Zap, label: t.productPage.specs.power, value: t.productPage.tractorsList.x30c2.specs.power },
-        { icon: BatteryCharging, label: t.productPage.specs.battery, value: t.productPage.tractorsList.x30c2.specs.battery },
-        { icon: Activity, label: t.productPage.specs.range, value: t.productPage.tractorsList.x30c2.specs.range },
-        { icon: Clock, label: t.productPage.specs.charging, value: t.productPage.tractorsList.x30c2.specs.charging },
+        { icon: Zap, label: t.productPage.specs.power, value: t.productPage.tractorsList.x45c2.specs.power },
+        { icon: BatteryCharging, label: t.productPage.specs.battery, value: t.productPage.tractorsList.x45c2.specs.battery },
+        { icon: Activity, label: t.productPage.specs.range, value: t.productPage.tractorsList.x45c2.specs.range },
+        { icon: Clock, label: t.productPage.specs.charging, value: t.productPage.tractorsList.x45c2.specs.charging },
       ],
       cardGrad: "from-zinc-950 via-emerald-950/30 to-zinc-950",
       accentColor: "text-emerald-600 dark:text-emerald-400",
@@ -212,9 +212,9 @@ export default function Product() {
 
   return (
     <div className="w-full min-h-screen bg-background">
-      <SEO 
-        title={prodMetaTitle} 
-        description={prodMetaDesc} 
+      <SEO
+        title={prodMetaTitle}
+        description={prodMetaDesc}
         url="/product"
         schema={productPageSchemas}
       />
@@ -248,8 +248,8 @@ export default function Product() {
               >
                 {t.productPage.desc}
               </motion.p>
-              
-              <motion.div 
+
+              <motion.div
                 className="flex flex-row gap-2 sm:gap-3 mt-6 w-full"
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -261,9 +261,9 @@ export default function Product() {
                   </Link>
                 </Button>
               </motion.div>
-              
+
               {/* Spec cards — horizontal row below description (visible only on desktop) */}
-              <motion.div 
+              <motion.div
                 className="hidden lg:flex flex-row gap-2 mt-8 w-full"
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -411,118 +411,118 @@ export default function Product() {
                       whileHover={{ scale: 1.02, y: -8, transition: { type: "spring", stiffness: 280, damping: 22 } }}
                     >
 
-                        {/* Top accent bar — matches Home page lineup cards */}
-                        <div className={`h-1 w-full bg-gradient-to-r ${tractor.badgeGrad}`} />
+                      {/* Top accent bar — matches Home page lineup cards */}
+                      <div className={`h-1 w-full bg-gradient-to-r ${tractor.badgeGrad}`} />
 
-                        {/* Image / 3D area */}
-                        <div
-                          className="relative flex items-center justify-center pt-8 pb-4 px-6 min-h-[192px] bg-muted/30"
-                          style={{ background: `radial-gradient(ellipse at 50% 100%, ${tractor.glowColor}, transparent 70%)` }}
+                      {/* Image / 3D area */}
+                      <div
+                        className="relative flex items-center justify-center pt-8 pb-4 px-6 min-h-[192px] bg-muted/30"
+                        style={{ background: `radial-gradient(ellipse at 50% 100%, ${tractor.glowColor}, transparent 70%)` }}
+                      >
+                        <span className={`absolute top-4 left-4 z-10 text-[10px] font-bold text-white px-2.5 py-1 rounded-full bg-gradient-to-r ${tractor.badgeGrad} shadow-sm`}>
+                          {tractor.badge}
+                        </span>
+                        {/* Available Now badge */}
+                        <span className="absolute top-4 right-4 z-10 flex items-center gap-1.5 text-[9px] font-bold text-white bg-emerald-600 rounded-full px-2.5 py-1 shadow-sm shadow-emerald-600/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                          {tractor.status}
+                        </span>
+
+                        {/* 3D toggle button */}
+                        <button
+                          onClick={() => toggle3D(tractor.slug)}
+                          className={`absolute bottom-4 right-4 z-10 flex items-center gap-1 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1.5 rounded-full border transition-all ${show3D[tractor.slug]
+                            ? "bg-primary/20 border-primary/40 text-primary"
+                            : "bg-muted border-border text-foreground/75 hover:text-foreground hover:bg-muted/80"
+                            }`}
                         >
-                          <span className={`absolute top-4 left-4 z-10 text-[10px] font-bold text-white px-2.5 py-1 rounded-full bg-gradient-to-r ${tractor.badgeGrad} shadow-sm`}>
-                            {tractor.badge}
-                          </span>
-                          {/* Available Now badge */}
-                          <span className="absolute top-4 right-4 z-10 flex items-center gap-1.5 text-[9px] font-bold text-white bg-emerald-600 rounded-full px-2.5 py-1 shadow-sm shadow-emerald-600/30">
-                            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                            {tractor.status}
-                          </span>
+                          {show3D[tractor.slug]
+                            ? <><ImageOff className="w-2.5 h-2.5" /> 2D</>
+                            : <><Box className="w-2.5 h-2.5" /> 3D</>
+                          }
+                        </button>
 
-                          {/* 3D toggle button */}
-                          <button
-                            onClick={() => toggle3D(tractor.slug)}
-                            className={`absolute bottom-4 right-4 z-10 flex items-center gap-1 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1.5 rounded-full border transition-all ${show3D[tractor.slug]
-                              ? "bg-primary/20 border-primary/40 text-primary"
-                              : "bg-muted border-border text-foreground/75 hover:text-foreground hover:bg-muted/80"
-                              }`}
-                          >
-                            {show3D[tractor.slug]
-                              ? <><ImageOff className="w-2.5 h-2.5" /> 2D</>
-                              : <><Box className="w-2.5 h-2.5" /> 3D</>
-                            }
-                          </button>
-
-                          {show3D[tractor.slug] ? (
-                            <Suspense fallback={
-                              <OptimizedImg src={tractor.image} alt={tractor.fullName} className="h-36 w-full object-contain" width={800} height={566} />
-                            }>
-                              <TractorViewer3D
-                                src={tractor.glb}
-                                fallbackSrc={tractor.image}
-                                className="w-full h-36"
-                                rotate
-                                showHint
-                              />
-                            </Suspense>
-                          ) : (
-                            <OptimizedImg
-                              src={tractor.image}
-                              alt={tractor.fullName}
-                              loading="lazy"
-                              decoding="async"
-                              className="h-36 w-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500"
-                              width={800} height={566}
+                        {show3D[tractor.slug] ? (
+                          <Suspense fallback={
+                            <OptimizedImg src={tractor.image} alt={`${tractor.fullName} — ${tractor.type}`} className="h-36 w-full object-contain" width={800} height={566} />
+                          }>
+                            <TractorViewer3D
+                              src={tractor.glb}
+                              fallbackSrc={tractor.image}
+                              className="w-full h-36"
+                              rotate
+                              showHint
                             />
-                          )}
+                          </Suspense>
+                        ) : (
+                          <OptimizedImg
+                            src={tractor.image}
+                            alt={`${tractor.fullName} — ${tractor.type}`}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-36 w-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500"
+                            width={800} height={566}
+                          />
+                        )}
+                      </div>
+
+                      {/* Content */}
+                      <div className="px-4 pb-4 space-y-4">
+                        <div>
+                          <p className={`text-[10px] font-bold ${tractor.accentColor} uppercase tracking-widest mb-1`}>{tractor.type}</p>
+                          <h3 className="font-display text-xl font-bold text-foreground group-hover:text-primary transition-colors">{tractor.fullName}</h3>
+                          <p className="text-muted-foreground text-xs mt-1.5 leading-relaxed line-clamp-2">{tractor.description}</p>
                         </div>
 
-                        {/* Content */}
-                        <div className="px-4 pb-4 space-y-4">
-                          <div>
-                            <p className={`text-[10px] font-bold ${tractor.accentColor} uppercase tracking-widest mb-1`}>{tractor.type}</p>
-                            <h3 className="font-display text-xl font-bold text-foreground group-hover:text-primary transition-colors">{tractor.fullName}</h3>
-                            <p className="text-muted-foreground text-xs mt-1.5 leading-relaxed line-clamp-2">{tractor.description}</p>
-                          </div>
-
-                          <div className="grid grid-cols-2 gap-2">
-                            {tractor.specs.map((s, si) => (
-                              <div key={si} className="bg-muted/50 border border-border/60 rounded-xl p-2 flex items-center gap-2">
-                                <s.icon className={`w-3 h-3 ${tractor.accentColor} shrink-0`} />
-                                <div>
-                                  <p className="text-muted-foreground text-[8px] uppercase tracking-wide font-medium leading-none">{s.label}</p>
-                                  <p className="text-foreground font-bold text-[11px] mt-0.5 leading-none">{s.value}</p>
-                                </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {tractor.specs.map((s, si) => (
+                            <div key={si} className="bg-muted/50 border border-border/60 rounded-xl p-2 flex items-center gap-2">
+                              <s.icon className={`w-3 h-3 ${tractor.accentColor} shrink-0`} />
+                              <div>
+                                <p className="text-muted-foreground text-[8px] uppercase tracking-wide font-medium leading-none">{s.label}</p>
+                                <p className="text-foreground font-bold text-[11px] mt-0.5 leading-none">{s.value}</p>
                               </div>
-                            ))}
-                          </div>
+                            </div>
+                          ))}
+                        </div>
 
-                          <div className="space-y-2 pt-1">
-                            <Button asChild size="sm" variant="outline" className="w-full group-hover:border-primary group-hover:text-primary text-xs font-semibold h-9">
-                              <Link href={`/product/${tractor.slug}`}>
-                                {lang === "hi" ? `एक्सप्लोर करें ${tractor.name}` : lang === "mr" ? `एक्सप्लोर करा ${tractor.name}` : lang === "te" ? `ఎక్స్‌ప్లోర్ ${tractor.name}` : `Explore ${tractor.name}`} <ArrowRight className="ml-1 w-3 h-3" />
+                        <div className="space-y-2 pt-1">
+                          <Button asChild size="sm" variant="outline" className="w-full group-hover:border-primary group-hover:text-primary text-xs font-semibold h-9">
+                            <Link href={`/product/${tractor.slug}`}>
+                              {lang === "hi" ? `एक्सप्लोर करें ${tractor.name}` : lang === "mr" ? `एक्सप्लोर करा ${tractor.name}` : lang === "te" ? `ఎక్స్‌ప్లోర్ ${tractor.name}` : `Explore ${tractor.name}`} <ArrowRight className="ml-1 w-3 h-3" />
+                            </Link>
+                          </Button>
+                          <div className="flex gap-2">
+                            <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-white text-[11px] font-semibold h-9 flex-1">
+                              <Link href="/book">
+                                {lang === "hi" ? "डेमो बुक करें" : lang === "mr" ? "डेमो बुक करा" : lang === "te" ? "డెమో బుక్ చేయండి" : "Book Demo"}
                               </Link>
                             </Button>
-                            <div className="flex gap-2">
-                              <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-white text-[11px] font-semibold h-9 flex-1">
-                                <Link href="/book">
-                                  {lang === "hi" ? "डेमो बुक करें" : lang === "mr" ? "डेमो बुक करा" : lang === "te" ? "డెమో బుక్ చేయండి" : "Book Demo"}
-                                </Link>
-                              </Button>
-                              <Button asChild size="sm" variant="secondary" className="text-[11px] font-semibold h-9 flex-1 bg-muted/60 hover:bg-muted text-foreground border border-border">
-                                <a 
-                                  href={
-                                    tractor.slug === "h55c2" ? "/brochures/H55C2 Brochure.pdf" :
+                            <Button asChild size="sm" variant="secondary" className="text-[11px] font-semibold h-9 flex-1 bg-muted/60 hover:bg-muted text-foreground border border-border">
+                              <a
+                                href={
+                                  tractor.slug === "h55c2" ? "/brochures/H55C2 Brochure.pdf" :
                                     tractor.slug === "x45c2" ? "/brochures/X45C2 Brochure.pdf" :
-                                    tractor.slug === "x45h2" ? "#" : 
-                                    `/brochures/${tractor.slug}-brochure.pdf`
-                                  }
-                                  download={
-                                    tractor.slug === "h55c2" ? "H55C2 Brochure.pdf" :
+                                      tractor.slug === "x45h2" ? "#" :
+                                        `/brochures/${tractor.slug}-brochure.pdf`
+                                }
+                                download={
+                                  tractor.slug === "h55c2" ? "H55C2 Brochure.pdf" :
                                     tractor.slug === "x45c2" ? "X45C2 Brochure.pdf" :
-                                    tractor.slug === "x45h2" ? undefined :
-                                    `${tractor.slug}-brochure.pdf`
-                                  }
-                                  onClick={tractor.slug === "x45h2" ? (e) => {
-                                    e.preventDefault();
-                                    alert(lang === "hi" ? "जल्द ही उपलब्ध" : lang === "mr" ? "लवकरच उपलब्ध" : lang === "te" ? "త్వరలో అందుబాటులో" : "Available Soon");
-                                  } : undefined}
-                                >
-                                  {lang === "hi" ? "ब्रोशर डाउनलोड" : lang === "mr" ? "माहितीपुस्तिका" : lang === "te" ? "బ్రోచర్" : "Brochure"}
-                                </a>
-                              </Button>
-                            </div>
+                                      tractor.slug === "x45h2" ? undefined :
+                                        `${tractor.slug}-brochure.pdf`
+                                }
+                                onClick={tractor.slug === "x45h2" ? (e) => {
+                                  e.preventDefault();
+                                  alert(lang === "hi" ? "जल्द ही उपलब्ध" : lang === "mr" ? "लवकरच उपलब्ध" : lang === "te" ? "త్వరలో అందుబాటులో" : "Available Soon");
+                                } : undefined}
+                              >
+                                {lang === "hi" ? "ब्रोशर डाउनलोड" : lang === "mr" ? "माहितीपुस्तिका" : lang === "te" ? "బ్రోచర్" : "Brochure"}
+                              </a>
+                            </Button>
                           </div>
                         </div>
+                      </div>
                     </motion.div>
                   ))}
                 </div>
@@ -741,7 +741,7 @@ export default function Product() {
         <div className="container mx-auto px-4 md:px-8 max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 text-left">
             {/* Link 1: Electric Tractors */}
-            <motion.div 
+            <motion.div
               className="p-6 bg-card border border-border rounded-2xl shadow-sm hover:shadow-xl hover:border-primary/30 transition-all duration-300 flex flex-col justify-between group"
               whileHover={{ y: -5 }}
               transition={{ duration: 0.2 }}
@@ -752,13 +752,13 @@ export default function Product() {
                   {lang === "hi" ? "इलेक्ट्रिक ट्रैक्टर" : lang === "mr" ? "इलेक्ट्रिक ट्रॅक्टर" : lang === "te" ? "ఎలక్ట్రిక్ ట్రాక్టర్లు" : "Electric Tractors"}
                 </h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  {lang === "hi" 
-                    ? "प्रमाणीकरण, रनटाइम और परिचालन लागत बचत सहित हमारे पूर्ण इलेक्ट्रिक ट्रैक्टरों का अन्वेषण करें।" 
-                    : lang === "mr" 
-                    ? "प्रमाणपत्रे, रनटाइम आणि ऑपरेटिंग खर्च बचतीसह आमचे संपूर्ण इलेक्ट्रिक ट्रॅक्टर तपासा."
-                    : lang === "te" 
-                    ? "ధృవపత్రాలు, రన్‌టైమ్ మరియు ఆపరేటింగ్ ఖర్చు పొదుపులతో సహా మా పూర్తి ఎలక్ట్రిక్ ట్రాక్టర్లను అన్వేషించండి."
-                    : "Explore our dedicated electric tractors platform, featuring certifications, runtime metrics, and cost savings."
+                  {lang === "hi"
+                    ? "प्रमाणीकरण, रनटाइम और परिचालन लागत बचत सहित हमारे पूर्ण इलेक्ट्रिक ट्रैक्टरों का अन्वेषण करें।"
+                    : lang === "mr"
+                      ? "प्रमाणपत्रे, रनटाइम आणि ऑपरेटिंग खर्च बचतीसह आमचे संपूर्ण इलेक्ट्रिक ट्रॅक्टर तपासा."
+                      : lang === "te"
+                        ? "ధృవపత్రాలు, రన్‌టైమ్ మరియు ఆపరేటింగ్ ఖర్చు పొదుపులతో సహా మా పూర్తి ఎలక్ట్రిక్ ట్రాక్టర్లను అన్వేషించండి."
+                        : "Explore our dedicated electric tractors platform, featuring certifications, runtime metrics, and cost savings."
                   }
                 </p>
               </div>
@@ -768,7 +768,7 @@ export default function Product() {
             </motion.div>
 
             {/* Link 2: Core Technology */}
-            <motion.div 
+            <motion.div
               className="p-6 bg-card border border-border rounded-2xl shadow-sm hover:shadow-xl hover:border-primary/30 transition-all duration-300 flex flex-col justify-between group"
               whileHover={{ y: -5 }}
               transition={{ duration: 0.2 }}
@@ -779,13 +779,13 @@ export default function Product() {
                   {lang === "hi" ? "मुख्य तकनीक" : lang === "mr" ? "मुख्य तंत्रज्ञान" : lang === "te" ? "కోర్ టెక్నాలజీ" : "Core Technology"}
                 </h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  {lang === "hi" 
-                    ? "लिक्विड-कूल्ड एलएफपी बैटरी और एनएक्सटी-ड्राइव इलेक्ट्रिक मोटर्स जैसी हमारी स्वदेशी तकनीक के बारे में जानें।" 
-                    : lang === "mr" 
-                    ? "लिक्विड-कूल्ड एलएफपी बॅटरी आणि एनएक्सटी-ड्राईव्ह इलेक्ट्रिक मोटर्स सारख्या आमच्या स्वदेशी तंत्रज्ञानाबद्दल जाणून घ्या."
-                    : lang === "te" 
-                    ? "లిక్విడ్-కూల్డ్ LFP బ్యాటరీలు మరియు NXT-డ్రైవ్ ఎలక్ట్రిక్ మోటార్ల వంటి మా స్వదేశీ సాంకేతికత గురించి తెలుసుకోండి."
-                    : "Discover our high-voltage engineering: liquid-cooled LFP battery packs and NXT-Drive PMSM motors."
+                  {lang === "hi"
+                    ? "लिक्विड-कूल्ड एलएफपी बैटरी और एनएक्सटी-ड्राइव इलेक्ट्रिक मोटर्स जैसी हमारी स्वदेशी तकनीक के बारे में जानें।"
+                    : lang === "mr"
+                      ? "लिक्विड-कूल्ड एलएफपी बॅटरी आणि एनएक्सटी-ड्राईव्ह इलेक्ट्रिक मोटर्स सारख्या आमच्या स्वदेशी तंत्रज्ञानाबद्दल जाणून घ्या."
+                      : lang === "te"
+                        ? "లిక్విడ్-కూల్డ్ LFP బ్యాటరీలు మరియు NXT-డ్రైవ్ ఎలక్ట్రిక్ మోటార్ల వంటి మా స్వదేశీ సాంకేతికత గురించి తెలుసుకోండి."
+                        : "Discover our high-voltage engineering: liquid-cooled LFP battery packs and NXT-Drive PMSM motors."
                   }
                 </p>
               </div>
@@ -795,7 +795,7 @@ export default function Product() {
             </motion.div>
 
             {/* Link 3: Industries served */}
-            <motion.div 
+            <motion.div
               className="p-6 bg-card border border-border rounded-2xl shadow-sm hover:shadow-xl hover:border-primary/30 transition-all duration-300 flex flex-col justify-between group"
               whileHover={{ y: -5 }}
               transition={{ duration: 0.2 }}
@@ -806,13 +806,13 @@ export default function Product() {
                   {lang === "hi" ? "औद्योगिक अनुप्रयोग" : lang === "mr" ? "औद्योगिक अनुप्रयोग" : lang === "te" ? "పారిశ్రామిక అప్లికేషన్లు" : "Industries Served"}
                 </h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  {lang === "hi" 
-                    ? "देखें कि हमारे ट्रैक्टर कृषि, हवाई अड्डों, निर्माण और भारी उद्योगों में दक्षता कैसे बढ़ाते हैं।" 
-                    : lang === "mr" 
-                    ? "आमचे ट्रॅक्टर कृषी, विमानतळ, बांधकाम आणि अवजड उद्योगांमध्ये कार्यक्षमता कशी वाढवतात ते पहा."
-                    : lang === "te" 
-                    ? "వ్యవసాయం, విమానాశ్రయాలు, నిర్మాణం మరియు భారీ పరిశ్రమలలో మా ట్రాక్టర్లు సామర్థ్యాన్ని ఎలా పెంచుతాయో చూడండి."
-                    : "See how AutoNxt tractors perform across agriculture, airport logistics, construction, and heavy machinery."
+                  {lang === "hi"
+                    ? "देखें कि हमारे ट्रैक्टर कृषि, हवाई अड्डों, निर्माण और भारी उद्योगों में दक्षता कैसे बढ़ाते हैं।"
+                    : lang === "mr"
+                      ? "आमचे ट्रॅक्टर कृषी, विमानतळ, बांधकाम आणि अवजड उद्योगांमध्ये कार्यक्षमता कशी वाढवतात ते पहा."
+                      : lang === "te"
+                        ? "వ్యవసాయం, విమానాశ్రయాలు, నిర్మాణం మరియు భారీ పరిశ్రమలలో మా ట్రాక్టర్లు సామర్థ్యాన్ని ఎలా పెంచుతాయో చూడండి."
+                        : "See how AutoNxt tractors perform across agriculture, airport logistics, construction, and heavy machinery."
                   }
                 </p>
               </div>
