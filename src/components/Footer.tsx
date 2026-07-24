@@ -57,7 +57,7 @@ export default function Footer() {
               <img src={logoImg} alt="Autonxt Logo" width={32} height={32} className="w-8 h-8 object-contain" />
               <div className="flex flex-col leading-tight">
                 <span className="font-display font-bold text-lg tracking-widest uppercase text-white">
-                  Auton<span className="text-red-400">xt</span>
+                  Auto<span className="text-red-400">nxt</span>
                 </span>
                 <span className="text-[9px] tracking-[0.25em] uppercase text-white/80 font-medium">Automation</span>
               </div>
