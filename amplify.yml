@@ -22,194 +22,214 @@ frontend:
           value: "public, max-age=31536000, immutable"
 
 customRedirects:
-  # 301 Permanent Redirects for Legacy / Old URLs
-  # (Includes both trailing-slash and non-trailing-slash sources to match CloudFront S3 redirects)
-  - source: "/solutions/defence/"
-    target: "/industry/defence/"
-    status: "301"
+  # 301 Permanent Redirects for Legacy / Old URLs (Wildcard <*> matches with slash, without slash, and subpaths)
   - source: "/solutions/defence"
     target: "/industry/defence/"
     status: "301"
-
-  - source: "/solutions/cement/"
-    target: "/industry/cement/"
+  - source: "/solutions/defence/"
+    target: "/industry/defence/"
     status: "301"
+  - source: "/solutions/defence/<*>"
+    target: "/industry/defence/"
+    status: "301"
+
   - source: "/solutions/cement"
     target: "/industry/cement/"
     status: "301"
-
-  - source: "/solutions/airport/"
-    target: "/industry/airport/"
+  - source: "/solutions/cement/"
+    target: "/industry/cement/"
     status: "301"
+  - source: "/solutions/cement/<*>"
+    target: "/industry/cement/"
+    status: "301"
+
   - source: "/solutions/airport"
     target: "/industry/airport/"
     status: "301"
-
-  - source: "/solutions/metal/"
-    target: "/industry/metal/"
+  - source: "/solutions/airport/"
+    target: "/industry/airport/"
     status: "301"
+  - source: "/solutions/airport/<*>"
+    target: "/industry/airport/"
+    status: "301"
+
   - source: "/solutions/metal"
     target: "/industry/metal/"
     status: "301"
-
-  - source: "/solutions/construction/"
-    target: "/industry/construction/"
+  - source: "/solutions/metal/"
+    target: "/industry/metal/"
     status: "301"
+  - source: "/solutions/metal/<*>"
+    target: "/industry/metal/"
+    status: "301"
+
   - source: "/solutions/construction"
     target: "/industry/construction/"
     status: "301"
-
-  - source: "/solutions/biomass/"
-    target: "/industry/biomass/"
+  - source: "/solutions/construction/"
+    target: "/industry/construction/"
     status: "301"
+  - source: "/solutions/construction/<*>"
+    target: "/industry/construction/"
+    status: "301"
+
   - source: "/solutions/biomass"
     target: "/industry/biomass/"
     status: "301"
-
-  - source: "/solutions/"
-    target: "/industry/"
+  - source: "/solutions/biomass/"
+    target: "/industry/biomass/"
     status: "301"
+  - source: "/solutions/biomass/<*>"
+    target: "/industry/biomass/"
+    status: "301"
+
   - source: "/solutions"
     target: "/industry/"
     status: "301"
-
-  - source: "/products/18-feet-catcher/"
-    target: "/product/attachment/catcher/"
+  - source: "/solutions/"
+    target: "/industry/"
     status: "301"
+  - source: "/solutions/<*>"
+    target: "/industry/"
+    status: "301"
+
   - source: "/products/18-feet-catcher"
     target: "/product/attachment/catcher/"
     status: "301"
-
-  - source: "/products/18-feet-graber-bucket/"
-    target: "/product/attachment/bucket/"
+  - source: "/products/18-feet-catcher/"
+    target: "/product/attachment/catcher/"
     status: "301"
+
   - source: "/products/18-feet-graber-bucket"
     target: "/product/attachment/bucket/"
     status: "301"
-
-  - source: "/products/18-feet-loader-bucket/"
-    target: "/product/attachment/loader/"
+  - source: "/products/18-feet-graber-bucket/"
+    target: "/product/attachment/bucket/"
     status: "301"
+
   - source: "/products/18-feet-loader-bucket"
     target: "/product/attachment/loader/"
     status: "301"
-
-  - source: "/products/X25H2/"
-    target: "/product/x45h2/"
+  - source: "/products/18-feet-loader-bucket/"
+    target: "/product/attachment/loader/"
     status: "301"
+
   - source: "/products/X25H2"
     target: "/product/x45h2/"
     status: "301"
-
-  - source: "/products/x25h2/"
+  - source: "/products/X25H2/"
     target: "/product/x45h2/"
     status: "301"
+
   - source: "/products/x25h2"
     target: "/product/x45h2/"
     status: "301"
-
-  - source: "/products/"
-    target: "/product/"
+  - source: "/products/x25h2/"
+    target: "/product/x45h2/"
     status: "301"
+
   - source: "/products"
     target: "/product/"
     status: "301"
-
-  - source: "/tractors/x45h2/"
-    target: "/product/x45h2/"
+  - source: "/products/"
+    target: "/product/"
     status: "301"
+
   - source: "/tractors/x45h2"
     target: "/product/x45h2/"
     status: "301"
-
-  - source: "/tractors/x25h2/"
+  - source: "/tractors/x45h2/"
     target: "/product/x45h2/"
     status: "301"
+
   - source: "/tractors/x25h2"
     target: "/product/x45h2/"
     status: "301"
-
-  - source: "/tractors/x60h2/"
-    target: "/product/h55c2/"
+  - source: "/tractors/x25h2/"
+    target: "/product/x45h2/"
     status: "301"
+
   - source: "/tractors/x60h2"
     target: "/product/h55c2/"
     status: "301"
-
-  - source: "/tractors/x60h4/"
+  - source: "/tractors/x60h2/"
     target: "/product/h55c2/"
     status: "301"
+
   - source: "/tractors/x60h4"
     target: "/product/h55c2/"
     status: "301"
-
-  - source: "/x45/"
-    target: "/product/x45h2/"
+  - source: "/tractors/x60h4/"
+    target: "/product/h55c2/"
     status: "301"
+
   - source: "/x45"
     target: "/product/x45h2/"
     status: "301"
-
-  - source: "/x60/"
-    target: "/product/h55c2/"
+  - source: "/x45/"
+    target: "/product/x45h2/"
     status: "301"
+
   - source: "/x60"
     target: "/product/h55c2/"
     status: "301"
-
-  - source: "/about-us/"
-    target: "/about/"
+  - source: "/x60/"
+    target: "/product/h55c2/"
     status: "301"
+
   - source: "/about-us"
     target: "/about/"
     status: "301"
-
-  - source: "/contact-us/"
-    target: "/book/"
+  - source: "/about-us/"
+    target: "/about/"
     status: "301"
+
   - source: "/contact-us"
     target: "/book/"
     status: "301"
-
-  - source: "/booking/"
+  - source: "/contact-us/"
     target: "/book/"
     status: "301"
+
   - source: "/booking"
     target: "/book/"
     status: "301"
-
-  - source: "/request-price/"
+  - source: "/booking/"
     target: "/book/"
     status: "301"
+
   - source: "/request-price"
     target: "/book/"
     status: "301"
-
-  - source: "/electric-tractor-price-in-india/"
-    target: "/electric-tractors/"
+  - source: "/request-price/"
+    target: "/book/"
     status: "301"
+
   - source: "/electric-tractor-price-in-india"
     target: "/electric-tractors/"
     status: "301"
-
-  - source: "/electric-self-driving-tractor-price-in-india/"
+  - source: "/electric-tractor-price-in-india/"
     target: "/electric-tractors/"
     status: "301"
+
   - source: "/electric-self-driving-tractor-price-in-india"
     target: "/electric-tractors/"
     status: "301"
-
-  - source: "/contribution-to-india/"
-    target: "/contribution/"
+  - source: "/electric-self-driving-tractor-price-in-india/"
+    target: "/electric-tractors/"
     status: "301"
+
   - source: "/contribution-to-india"
     target: "/contribution/"
     status: "301"
+  - source: "/contribution-to-india/"
+    target: "/contribution/"
+    status: "301"
 
-  - source: "/career/"
+  - source: "/career"
     target: "/careers/"
     status: "301"
-  - source: "/career"
+  - source: "/career/"
     target: "/careers/"
     status: "301"
 
@@ -220,7 +240,7 @@ customRedirects:
     target: "/"
     status: "301"
 
-  # SPA Routing Fallback (AWS Amplify automatically serves static HTML or falls back to SPA)
+  # SPA Routing Fallback
   - source: "/<*>"
     target: "/index.html"
     status: "200"
