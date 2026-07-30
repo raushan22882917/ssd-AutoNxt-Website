@@ -366,7 +366,7 @@ export const en = {
     getInTouch: "Get in Touch",
     subscribe: "Subscribe to Updates",
     copyright: "© 2025 AutoNxt Automation Pvt. Ltd. All rights reserved.",
-    madeIn: "Made in India 🇮🇳 for India's Farmers",
+    madeIn: "Made in India 🇮🇳 for Indian Agriculture & Heavy Industry",
     careers: "Careers",
     privacyPolicy: "Privacy Policy",
     termsConditions: "Terms & Conditions",
