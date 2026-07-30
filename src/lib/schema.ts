@@ -177,9 +177,14 @@ export const getWebPageSchema = (
   image?: string,
   dateModified?: string
 ) => {
+  const cleanPath = relativePath.startsWith("http")
+    ? relativePath
+    : (relativePath === "/" || relativePath === ""
+        ? "/"
+        : `${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}${relativePath.endsWith("/") ? "" : "/"}`);
   const url = relativePath.startsWith("http")
     ? relativePath
-    : `${SITE_ORIGIN}${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}`;
+    : `${SITE_ORIGIN}${cleanPath}`;
   const fullImage = image
     ? (image.startsWith("http") ? image : `${SITE_ORIGIN}${image.startsWith("/") ? image : `/${image}`}`)
     : undefined;
@@ -222,14 +227,24 @@ export interface BreadcrumbLink {
 }
 
 export const getBreadcrumbSchema = (relativePath: string, crumbs: BreadcrumbLink[]) => {
+  const cleanPath = relativePath.startsWith("http")
+    ? relativePath
+    : (relativePath === "/" || relativePath === ""
+        ? "/"
+        : `${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}${relativePath.endsWith("/") ? "" : "/"}`);
   const url = relativePath.startsWith("http")
     ? relativePath
-    : `${SITE_ORIGIN}${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}`;
+    : `${SITE_ORIGIN}${cleanPath}`;
 
   const itemListElement = crumbs.map((crumb, idx) => {
+    const crumbCleanPath = crumb.path.startsWith("http")
+      ? crumb.path
+      : (crumb.path === "/" || crumb.path === ""
+          ? "/"
+          : `${crumb.path.startsWith("/") ? crumb.path : `/${crumb.path}`}${crumb.path.endsWith("/") ? "" : "/"}`);
     const crumbUrl = crumb.path.startsWith("http")
       ? crumb.path
-      : `${SITE_ORIGIN}${crumb.path.startsWith("/") ? crumb.path : `/${crumb.path}`}`;
+      : `${SITE_ORIGIN}${crumbCleanPath}`;
     return {
       "@type": "ListItem",
       "position": idx + 1,

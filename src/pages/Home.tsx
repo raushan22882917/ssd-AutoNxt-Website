@@ -345,7 +345,7 @@ export default function Home() {
                 {t.home.lineupTitle}
               </motion.h2>
             </div>
-            <Link href="/electric-tractors" className="shrink-0 mt-3 md:mt-0">
+            <Link href="/electric-tractors/" className="shrink-0 mt-3 md:mt-0">
               <Button variant="outline" size="sm" className="text-[10px] md:text-sm h-7 md:h-10 px-2.5 md:px-4">
                 Electric Tractors <ChevronRight className="w-3.5 h-3.5 md:w-4 md:h-4 ml-0.5 md:ml-1" />
               </Button>
@@ -407,7 +407,7 @@ export default function Home() {
                   </div>
 
                   <Button asChild size="sm" variant="outline" className="w-full h-8 sm:h-9 text-xs sm:text-sm mt-0.5 sm:mt-1 group-hover:border-primary group-hover:text-primary transition-colors">
-                    <Link href={`/product/${p.slug}`} aria-label={`${t.home.viewDetails} - ${p.name}`}>
+                    <Link href={`/product/${p.slug}/`} aria-label={`${t.home.viewDetails} - ${p.name}`}>
                       {t.home.viewDetails} <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 ml-1 sm:ml-1.5" />
                     </Link>
                   </Button>
@@ -497,7 +497,7 @@ export default function Home() {
                   whileHover={{ scale: 1.04, y: -8, transition: { type: "spring", stiffness: 300, damping: 22 } }}
                   data-testid={`card-industry-${i}`}
                 >
-                  <Link href={`/industry/${sol.slug}`} className="block h-full" aria-label={`${sol.title} - ${sol.short}`}>
+                  <Link href={`/industry/${sol.slug}/`} className="block h-full" aria-label={`${sol.title} - ${sol.short}`}>
                     <Card className={`bg-card border border-border ${styleMeta.border} hover:shadow-xl transition-all duration-300 h-full overflow-hidden cursor-pointer`}>
                       {/* Photo header */}
                       <div className="relative w-full aspect-[8/5] overflow-hidden">
@@ -552,7 +552,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <Link href="/industry">
+            <Link href="/industry/">
               <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white font-semibold" data-testid="btn-all-industries">
                 {t.home.exploreAllIndustries} <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
@@ -601,7 +601,7 @@ export default function Home() {
               <p className="text-white/85 text-base md:text-lg mb-5 md:mb-6 max-w-lg">
                 {t.home.fieldBannerDesc}
               </p>
-              <Link href="/gallery">
+              <Link href="/gallery/">
                 <Button size="lg" className="bg-primary text-white hover:bg-primary/90" data-testid="btn-view-gallery">
                   {t.home.viewGallery} <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
@@ -713,7 +713,7 @@ export default function Home() {
                     />
                   </div>
                 </div>
-                <Link href="/book">
+                <Link href="/book/">
                   <Button className="w-full bg-primary text-white hover:bg-primary/90 font-semibold gap-2">
                     <Ticket className="w-4 h-4" /> Generate Visiting Pass
                   </Button>
@@ -860,12 +860,12 @@ export default function Home() {
               {t.home.ctaDesc}
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
-              <Link href="/book">
+              <Link href="/book/">
                 <Button size="lg" className="h-11 md:h-13 px-8 md:px-10 text-sm md:text-base bg-primary text-white hover:bg-primary/90 font-semibold w-full sm:w-auto" data-testid="btn-cta-book">
                   {t.home.bookNow}
                 </Button>
               </Link>
-              <Link href="/about">
+              <Link href="/about/">
                 <Button size="lg" variant="outline" className="h-11 md:h-13 px-8 md:px-10 text-sm md:text-base border-white/30 text-white hover:bg-white/10 font-semibold w-full sm:w-auto" data-testid="btn-cta-story">
                   {t.home.ourStory}
                 </Button>

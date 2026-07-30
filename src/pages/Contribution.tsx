@@ -111,13 +111,13 @@ export default function Contribution() {
               <div className="relative w-full aspect-[1675/939] lg:aspect-auto lg:h-[420px]">
                 <div className="grid grid-cols-3 gap-2 h-full lg:h-[420px] w-full">
                   <div className="col-span-2 row-span-2 rounded-xl lg:rounded-tl-2xl overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&h=500&fit=crop&q=80&auto=format" alt="Green fields" className="w-full h-full object-cover" />
+                    <img src="/images/contribution/hero.webp" alt="Green fields" width={700} height={500} fetchPriority="high" className="w-full h-full object-cover" />
                   </div>
                   <div className="rounded-tr-xl lg:rounded-tr-2xl overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&h=250&fit=crop&q=80&auto=format" alt="Forest" className="w-full h-full object-cover" />
+                    <img src="/images/contribution/sub1.webp" alt="Forest" width={400} height={250} className="w-full h-full object-cover" />
                   </div>
                   <div className="overflow-hidden relative rounded-br-xl lg:rounded-none">
-                    <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=400&h=250&fit=crop&q=80&auto=format" alt="Nature" className="w-full h-full object-cover" />
+                    <img src="/images/contribution/sub2.webp" alt="Nature" width={400} height={250} className="w-full h-full object-cover" />
                   </div>
                 </div>
                 {/* Top gradient — blends image top edge into background */}

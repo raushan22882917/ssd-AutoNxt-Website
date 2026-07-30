@@ -27,23 +27,23 @@ export default function Footer() {
   const mapsUrl = "https://www.google.com/maps/search/?api=1&query=704+%26+705+Amfotech+IT+Park,+Thane,+Maharashtra";
 
   const companyLinksDesktop = [
-    { href: "/about", label: t.nav.about },
-    { href: "/industry", label: t.nav.industry },
-    { href: "/contribution", label: t.nav.contribution },
-    { href: "/dealer", label: t.nav.dealer },
-    { href: "/gallery", label: t.nav.gallery },
-    { href: "/news", label: t.nav.news },
-    { href: "/careers", label: t.common.careers },
+    { href: "/about/", label: t.nav.about },
+    { href: "/industry/", label: t.nav.industry },
+    { href: "/contribution/", label: t.nav.contribution },
+    { href: "/dealer/", label: t.nav.dealer },
+    { href: "/gallery/", label: t.nav.gallery },
+    { href: "/news/", label: t.nav.news },
+    { href: "/careers/", label: t.common.careers },
   ];
 
   const companyLinksMobile = [
-    { href: "/industry", label: t.nav.industry },
-    { href: "/gallery", label: t.nav.gallery },
-    { href: "/contribution", label: t.nav.contribution },
-    { href: "/dealer", label: t.nav.dealer },
-    { href: "/about", label: t.nav.about },
-    { href: "/news", label: t.nav.news },
-    { href: "/careers", label: t.common.careers },
+    { href: "/industry/", label: t.nav.industry },
+    { href: "/gallery/", label: t.nav.gallery },
+    { href: "/contribution/", label: t.nav.contribution },
+    { href: "/dealer/", label: t.nav.dealer },
+    { href: "/about/", label: t.nav.about },
+    { href: "/news/", label: t.nav.news },
+    { href: "/careers/", label: t.common.careers },
   ];
 
   return (

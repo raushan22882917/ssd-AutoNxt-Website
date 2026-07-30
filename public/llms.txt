@@ -8,41 +8,41 @@ Official AI-readable index for AutoNXT Automation.
 ## Core Pages
 
 * [Home](https://www.autonxt.in/)
-* [Electric Tractors](https://www.autonxt.in/electric-tractors)
-* [Products](https://www.autonxt.in/product)
-* [Industries](https://www.autonxt.in/industry)
-* [About](https://www.autonxt.in/about)
-* [Gallery](https://www.autonxt.in/gallery)
-* [Become a Dealer](https://www.autonxt.in/dealer)
-* [Book a Demo](https://www.autonxt.in/book)
-* [Contribution](https://www.autonxt.in/contribution)
-* [News](https://www.autonxt.in/news)
-* [Blog](https://www.autonxt.in/blog)
-* [EV Blog](https://www.autonxt.in/ev-blog)
-* [Careers](https://www.autonxt.in/careers)
-* [Privacy Policy](https://www.autonxt.in/privacy)
-* [Terms & Conditions](https://www.autonxt.in/terms)
+* [Electric Tractors](https://www.autonxt.in/electric-tractors/)
+* [Products](https://www.autonxt.in/product/)
+* [Industries](https://www.autonxt.in/industry/)
+* [About](https://www.autonxt.in/about/)
+* [Gallery](https://www.autonxt.in/gallery/)
+* [Become a Dealer](https://www.autonxt.in/dealer/)
+* [Book a Demo](https://www.autonxt.in/book/)
+* [Contribution](https://www.autonxt.in/contribution/)
+* [News](https://www.autonxt.in/news/)
+* [Blog](https://www.autonxt.in/blog/)
+* [EV Blog](https://www.autonxt.in/ev-blog/)
+* [Careers](https://www.autonxt.in/careers/)
+* [Privacy Policy](https://www.autonxt.in/privacy/)
+* [Terms & Conditions](https://www.autonxt.in/terms/)
 
 ## Product Pages
 
-* [X45H2](https://www.autonxt.in/product/x45h2)
-* [H55C2](https://www.autonxt.in/product/h55c2)
-* [X45C2](https://www.autonxt.in/product/x45c2)
+* [X45H2](https://www.autonxt.in/product/x45h2/)
+* [H55C2](https://www.autonxt.in/product/h55c2/)
+* [X45C2](https://www.autonxt.in/product/x45c2/)
 
 ## Attachments
 
-* [Bucket](https://www.autonxt.in/product/attachment/bucket)
-* [Catcher](https://www.autonxt.in/product/attachment/catcher)
-* [Loader](https://www.autonxt.in/product/attachment/loader)
+* [Bucket](https://www.autonxt.in/product/attachment/bucket/)
+* [Catcher](https://www.autonxt.in/product/attachment/catcher/)
+* [Loader](https://www.autonxt.in/product/attachment/loader/)
 
 ## Industries
 
-* [Biomass](https://www.autonxt.in/industry/biomass)
-* [Cement](https://www.autonxt.in/industry/cement)
-* [Construction](https://www.autonxt.in/industry/construction)
-* [Defence](https://www.autonxt.in/industry/defence)
-* [Airport](https://www.autonxt.in/industry/airport)
-* [Metal](https://www.autonxt.in/industry/metal)
+* [Biomass](https://www.autonxt.in/industry/biomass/)
+* [Cement](https://www.autonxt.in/industry/cement/)
+* [Construction](https://www.autonxt.in/industry/construction/)
+* [Defence](https://www.autonxt.in/industry/defence/)
+* [Airport](https://www.autonxt.in/industry/airport/)
+* [Metal](https://www.autonxt.in/industry/metal/)
 
 ## Languages
 

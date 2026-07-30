@@ -30,37 +30,48 @@ export default function Navbar() {
 
   const trackClick = (label: string) => {
     if (typeof window !== "undefined") {
-      const ga = (window as any).ga;
-      if (typeof ga === "function") {
-        try {
-          ga("send", "event", "Header", "Click", label);
-        } catch (err) {
-          console.error("Tracking error:", err);
+      setTimeout(() => {
+        const ga = (window as any).ga;
+        if (typeof ga === "function") {
+          try {
+            ga("send", "event", "Header", "Click", label);
+          } catch (err) {
+            console.error("Tracking error:", err);
+          }
         }
-      }
+      }, 0);
     }
   };
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    let ticking = false;
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 20);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
     { name: t.nav.home, href: "/" },
-    { name: t.nav.product, href: "/product" },
-    { name: t.nav.industry, href: "/industry" },
-    { name: t.nav.gallery, href: "/gallery" },
-    { name: t.nav.contribution, href: "/contribution" },
-    { name: t.nav.dealer, href: "/dealer" },
-    { name: t.nav.about, href: "/about" },
+    { name: t.nav.product, href: "/product/" },
+    { name: t.nav.industry, href: "/industry/" },
+    { name: t.nav.gallery, href: "/gallery/" },
+    { name: t.nav.contribution, href: "/contribution/" },
+    { name: t.nav.dealer, href: "/dealer/" },
+    { name: t.nav.about, href: "/about/" },
   ];
 
   const currentLang = LANGUAGES.find(l => l.code === lang) || LANGUAGES[0];
 
-  const activeIndex = navLinks.findIndex(link => link.href === location);
-  const isResourcesActive = ["/news", "/blog", "/ev-blog"].includes(location);
+  const activeIndex = navLinks.findIndex(link => link.href === location || link.href.slice(0, -1) === location);
+  const isResourcesActive = ["/news", "/news/", "/blog", "/blog/", "/ev-blog", "/ev-blog/"].includes(location);
   const finalActiveIndex = isResourcesActive ? 7 : activeIndex;
 
   const showUnderlineForIndex = (index: number) => {

@@ -98,7 +98,7 @@ export default function HeroAutomationSlide({
             width={HERO_WIDTH}
             height={HERO_HEIGHT}
             className="w-full h-full object-cover object-center rounded-xl sm:rounded-none"
-            {...{ fetchpriority: isFirstSlide ? "high" : undefined }}
+            fetchPriority={isFirstSlide ? "high" : undefined}
             loading={isFirstSlide ? "eager" : "lazy"}
             decoding="async"
             aria-hidden

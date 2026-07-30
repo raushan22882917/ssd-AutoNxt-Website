@@ -89,10 +89,19 @@ export default function SEO({
   const schemaString = processedSchema ? JSON.stringify(processedSchema) : "";
 
   useEffect(() => {
-    // 1. Update the document title
-    const fullTitle = (title.endsWith("AutoNxt Automation") || title.endsWith("AutoNXT") || title.endsWith("AutoNxt"))
-      ? title
-      : `${title} | AutoNxt Automation`;
+    // 1. Optimize Title to ~50-58 characters to prevent truncation on Google, X, and LinkedIn
+    let fullTitle = title.trim();
+    if (!fullTitle.includes("AutoNxt") && !fullTitle.includes("AutoNXT")) {
+      fullTitle = `${fullTitle} | AutoNxt`;
+    }
+    if (fullTitle.length > 58) {
+      const parts = fullTitle.split("|");
+      if (parts.length > 1 && parts[0].trim().length <= 58) {
+        fullTitle = parts[0].trim();
+      } else {
+        fullTitle = fullTitle.substring(0, 55).trim() + "...";
+      }
+    }
     document.title = fullTitle;
 
     // Helper functions for meta tags
@@ -116,18 +125,28 @@ export default function SEO({
       element.setAttribute("content", content);
     };
 
-    // 2. Update OpenGraph and Twitter title
+    // 2. Set Site Name (Required by Discord & Social Cards)
+    setMetaProperty("og:site_name", "AutoNxt Automation");
+
+    // 3. Update OpenGraph and Twitter title
     setMetaProperty("og:title", fullTitle);
     setMetaName("twitter:title", fullTitle);
 
-    // 3. Update meta description, OpenGraph description, Twitter description
-    if (description) {
-      setMetaName("description", description);
-      setMetaProperty("og:description", description);
-      setMetaName("twitter:description", description);
+    // 4. Optimize Description to ~120-155 characters to prevent truncation in SERPs and mobile previews
+    const defaultDesc = "AutoNxt is India's pioneer in electric & autonomous tractors for zero-emission farming and heavy commercial hauling. Book your demo today.";
+    let finalDesc = (description && description.trim().length >= 40 ? description : defaultDesc).trim();
+    
+    if (finalDesc.length > 155) {
+      const truncated = finalDesc.substring(0, 152);
+      const lastSpace = truncated.lastIndexOf(" ");
+      finalDesc = (lastSpace > 100 ? truncated.substring(0, lastSpace) : truncated) + "...";
     }
 
-    // 4. Update meta keywords (optional)
+    setMetaName("description", finalDesc);
+    setMetaProperty("og:description", finalDesc);
+    setMetaName("twitter:description", finalDesc);
+
+    // 5. Update meta keywords (optional)
     if (keywords) {
       setMetaName("keywords", keywords);
     }
@@ -138,9 +157,9 @@ export default function SEO({
       ? (url.startsWith("http") ? new URL(url).pathname : url)
       : window.location.pathname;
 
-    // Clean trailing slash (except for homepage)
-    if (basePath.endsWith("/") && basePath !== "/") {
-      basePath = basePath.slice(0, -1);
+    // Normalize trailing slash for AWS Amplify directory static hosting
+    if (basePath !== "/" && !basePath.endsWith("/")) {
+      basePath = `${basePath}/`;
     }
 
     // Canonical URL for the current active language

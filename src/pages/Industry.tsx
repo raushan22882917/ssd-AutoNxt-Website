@@ -126,21 +126,21 @@ export default function Industry() {
                 <div className="grid grid-cols-3 gap-2 h-full lg:h-[420px] w-full">
                   <div className="col-span-2 row-span-2 rounded-xl lg:rounded-tl-2xl overflow-hidden relative">
                     <img
-                      src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=700&h=500&fit=crop&q=80&auto=format"
-                      alt="Biomass operations" width={700} height={500} {...{ fetchpriority: "high" }}
+                      src="/images/industry/hero.webp"
+                      alt="Biomass operations" width={700} height={500} fetchPriority="high"
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="rounded-tr-xl lg:rounded-tr-2xl overflow-hidden relative">
                     <img
-                      src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=250&fit=crop&q=80&auto=format"
+                      src="/images/industry/sub1.webp"
                       alt="Cement plant" width={400} height={250}
                       className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="overflow-hidden relative rounded-br-xl lg:rounded-none">
                     <img
-                      src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=250&fit=crop&q=80&auto=format"
+                      src="/images/industry/sub2.webp"
                       alt="Construction site" width={400} height={250}
                       className="w-full h-full object-cover"
                     />

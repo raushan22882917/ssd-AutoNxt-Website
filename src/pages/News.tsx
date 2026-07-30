@@ -31,7 +31,7 @@ export default function News() {
 
   const getImageSrc = (post: any) => {
     if (imageErrors[post.id]) {
-      return "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80";
+      return "/images/news/press.webp";
     }
     return post.image || "/unnamed.webp";
   };
@@ -219,8 +219,9 @@ export default function News() {
               <div className="relative w-full aspect-[1675/939] lg:aspect-auto lg:h-[420px]">
                 <div className="grid grid-cols-3 gap-2 h-full lg:h-[420px] w-full">
                   <div className="col-span-2 row-span-2 rounded-xl lg:rounded-tl-3xl overflow-hidden relative group">
-                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80" alt="AutoNxt press event"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="eager" decoding="async" />
+                    <img src="/images/news/press.webp" alt="AutoNxt press event"
+                      width={800} height={533}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="eager" fetchPriority="high" decoding="async" />
                     <div className="absolute bottom-3 left-3 md:bottom-6 md:left-6 z-20 bg-background/85 backdrop-blur-sm rounded-lg md:rounded-xl px-3 py-2 md:px-4 md:py-3 border border-border">
                       <div className="flex items-center gap-1.5 md:gap-2 mb-1 md:mb-2">
                         <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-primary animate-pulse" />
@@ -230,11 +231,13 @@ export default function News() {
                     </div>
                   </div>
                   <div className="rounded-tr-xl lg:rounded-tr-3xl overflow-hidden relative group">
-                    <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=500&q=80" alt="Media coverage"
+                    <img src="/images/news/media.webp" alt="Media coverage"
+                      width={500} height={333}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="eager" decoding="async" />
                   </div>
                   <div className="overflow-hidden relative group rounded-br-xl lg:rounded-none">
-                    <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=500&q=80" alt="News headlines"
+                    <img src="/images/news/headlines.webp" alt="News headlines"
+                      width={500} height={333}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="eager" decoding="async" />
                   </div>
                 </div>

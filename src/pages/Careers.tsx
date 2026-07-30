@@ -88,26 +88,36 @@ export default function Careers() {
                 <div className="grid grid-cols-3 gap-2 h-full lg:h-[420px] w-full">
                   <div className="col-span-2 row-span-2 rounded-xl lg:rounded-tl-2xl overflow-hidden relative">
                     <img
-                      src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80"
+                      src="/images/careers/team1.webp"
                       alt="Engineers at work"
+                      width={800}
+                      height={533}
                       className="w-full h-full object-cover"
-                      loading="eager" decoding="async"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
                     />
                   </div>
                   <div className="rounded-tr-xl lg:rounded-tr-2xl overflow-hidden relative">
                     <img
-                      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&q=80"
+                      src="/images/careers/team2.webp"
                       alt="Team collaboration"
+                      width={500}
+                      height={333}
                       className="w-full h-full object-cover"
-                      loading="eager" decoding="async"
+                      loading="eager"
+                      decoding="async"
                     />
                   </div>
                   <div className="overflow-hidden relative rounded-br-xl lg:rounded-none">
                     <img
-                      src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=500&q=80"
+                      src="/images/careers/team3.webp"
                       alt="Field work"
+                      width={500}
+                      height={333}
                       className="w-full h-full object-cover"
-                      loading="eager" decoding="async"
+                      loading="eager"
+                      decoding="async"
                     />
                   </div>
                 </div>

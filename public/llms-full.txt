@@ -15,21 +15,21 @@ AutoNXT provides full website support, dynamic interfaces, and translation featu
 
 ## Core Pages
 * Home Page: https://www.autonxt.in/
-* Electric Tractors Overview: https://www.autonxt.in/electric-tractors
-* Products Portfolio: https://www.autonxt.in/product
-* Industries Overview: https://www.autonxt.in/industry
-* About Company: https://www.autonxt.in/about
-* Media Gallery: https://www.autonxt.in/gallery
-* Become a Dealer: https://www.autonxt.in/dealer
-* Book a Demo: https://www.autonxt.in/book
-* Our Contribution: https://www.autonxt.in/contribution
-* News & Press: https://www.autonxt.in/news
-* Blog: https://www.autonxt.in/blog
-* EV Blog / Knowledge Hub: https://www.autonxt.in/ev-blog
-* Careers: https://www.autonxt.in/careers
-* Privacy Policy: https://www.autonxt.in/privacy
-* Terms & Conditions: https://www.autonxt.in/terms
-* Account Deletion Page: https://www.autonxt.in/account-deletion
+* Electric Tractors Overview: https://www.autonxt.in/electric-tractors/
+* Products Portfolio: https://www.autonxt.in/product/
+* Industries Overview: https://www.autonxt.in/industry/
+* About Company: https://www.autonxt.in/about/
+* Media Gallery: https://www.autonxt.in/gallery/
+* Become a Dealer: https://www.autonxt.in/dealer/
+* Book a Demo: https://www.autonxt.in/book/
+* Our Contribution: https://www.autonxt.in/contribution/
+* News & Press: https://www.autonxt.in/news/
+* Blog: https://www.autonxt.in/blog/
+* EV Blog / Knowledge Hub: https://www.autonxt.in/ev-blog/
+* Careers: https://www.autonxt.in/careers/
+* Privacy Policy: https://www.autonxt.in/privacy/
+* Terms & Conditions: https://www.autonxt.in/terms/
+* Account Deletion Page: https://www.autonxt.in/account-deletion/
 
 ---
 
@@ -38,7 +38,7 @@ AutoNXT provides full website support, dynamic interfaces, and translation featu
 ## AutoNxt X45H2
 The X45H2 is AutoNxt's flagship agricultural and industrial electric tractor. iCAT-certified and commercially available, it is engineered to replace traditional 35–55 HP diesel tractors. It delivers high instant torque, quiet operation, and zero direct emissions.
 
-Official URL: https://www.autonxt.in/product/x45h2
+Official URL: https://www.autonxt.in/product/x45h2/
 
 * Overview: 45HP electric tractor with advanced battery technology and smart telematics.
 * Applications: Large-scale paddy and wheat farming, sugarcane haulage, biomass baling, cement plant logistics, airport ground support, and construction.
@@ -67,7 +67,7 @@ Official URL: https://www.autonxt.in/product/x45h2
 ## AutoNxt X45C2
 The X45C2 is AutoNxt's commercial-grade high-efficiency electric tractor. Engineered for medium-scale farming and internal plant logistics, it matches high performance with optimized battery life.
 
-Official URL: https://www.autonxt.in/product/x45c2
+Official URL: https://www.autonxt.in/product/x45c2/
 
 * Overview: High-efficiency 45HP electric tractor featuring constant mesh transmission, telematics, and a liquid-cooled PMSM motor.
 * Applications: Soil tillage, seed planting, payload handling up to 10 tons, orchard management, internal plant logistics.
@@ -97,7 +97,7 @@ Official URL: https://www.autonxt.in/product/x45c2
 ## AutoNxt H55C2
 The H55C2 is the most powerful electric tractor in AutoNxt's lineup. Purpose-built for heavy-duty agricultural tilling and demanding industrial operations, it features a heavy Carraro transmission and a high-capacity dual-gun battery pack.
 
-Official URL: https://www.autonxt.in/product/h55c2
+Official URL: https://www.autonxt.in/product/h55c2/
 
 * Overview: High-performance 55HP electric tractor with Carraro constant mesh transmission, liquid-cooled LFP battery, and dual charging guns.
 * Applications: Deep plowing, heavy soil tillage, industrial material handling, heavy haulage up to 18 tons payload, municipal fleets.
@@ -128,7 +128,7 @@ Official URL: https://www.autonxt.in/product/h55c2
 
 ## 18 Feet Grabber Bucket
 Heavy-duty grabber bucket designed for high-capacity excavation and material handling.
-* Official URL: https://www.autonxt.in/product/attachment/bucket
+* Official URL: https://www.autonxt.in/product/attachment/bucket/
 * Purpose: Industrial and agricultural material grabbing, site excavation, soil transport.
 * Compatible Products: AutoNxt X45H2, AutoNxt X45C2, AutoNxt H55C2.
 * Material: Hardox 450 wear-resistant steel.
@@ -141,7 +141,7 @@ Heavy-duty grabber bucket designed for high-capacity excavation and material han
 
 ## 18 Feet Catcher
 Precision-engineered catcher attachment designed for agricultural harvesting and material sorting.
-* Official URL: https://www.autonxt.in/product/attachment/catcher
+* Official URL: https://www.autonxt.in/product/attachment/catcher/
 * Purpose: Grain harvesting, crop residue collection, precise sorting.
 * Compatible Products: AutoNxt X45H2, AutoNxt X45C2, AutoNxt H55C2.
 * Material: Hardox 400 steel.
@@ -154,7 +154,7 @@ Precision-engineered catcher attachment designed for agricultural harvesting and
 
 ## 18 Feet Loader Bucket
 High-capacity loading implement engineered for rapid loading and transport cycles.
-* Official URL: https://www.autonxt.in/product/attachment/loader
+* Official URL: https://www.autonxt.in/product/attachment/loader/
 * Purpose: Hauling, loading trailers, stockpile management.
 * Compatible Products: AutoNxt X45H2, AutoNxt X45C2, AutoNxt H55C2.
 * Material: Hardox 500 steel.
@@ -171,42 +171,42 @@ High-capacity loading implement engineered for rapid loading and transport cycle
 
 ## Biomass
 India generates over 500 million tonnes of biomass annually. AutoNXT electric tractors optimize biomass collection and baling.
-* Official URL: https://www.autonxt.in/industry/biomass
+* Official URL: https://www.autonxt.in/industry/biomass/
 * Applications: Biomass haulage, baler driving (PTO), in-plant storage transport, field bale collection.
 * Recommended Models: X45H2, H55C2.
 * Benefits: Zero exhaust emissions inside enclosed barns (eliminates carbon monoxide and fire risks), 70% lower fuel expenses, real-time collection route planning.
 
 ## Cement Manufacturing
 High-dust, heavy-duty industrial corridors.
-* Official URL: https://www.autonxt.in/industry/cement
+* Official URL: https://www.autonxt.in/industry/cement/
 * Applications: Raw material logistics, clinker haulage, site sweepers, plant maintenance.
 * Recommended Models: X45H2.
 * Benefits: Sealed drivetrains prevent dust ingress, zero emissions in internal tunnels, no engine overheating in high-temperature zones, no hydraulic spill risks.
 
 ## Construction Industry
 Site preparation and material logistics.
-* Official URL: https://www.autonxt.in/industry/construction
+* Official URL: https://www.autonxt.in/industry/construction/
 * Applications: Earth preparation, haulage of gravel, aggregate, and bricks.
 * Recommended Models: X45H2.
 * Benefits: Quiet operation allows extended working hours near residential areas, meets GRIHA and IGBC green building emission standards, high instant torque on steep ramps.
 
 ## Defence Logistics
 Quiet operations for base support and airfield maintenance.
-* Official URL: https://www.autonxt.in/industry/defence
+* Official URL: https://www.autonxt.in/industry/defence/
 * Applications: Supply transport, airfield sweepers, base logistics.
 * Recommended Models: X45H2.
 * Benefits: Acoustic signature is virtually eliminated, zero thermal exhaust signature, low-maintenance powertrain.
 
 ## Airport Ground Operations
 Zero-emission airside ground support.
-* Official URL: https://www.autonxt.in/industry/airport
+* Official URL: https://www.autonxt.in/industry/airport/
 * Applications: Baggage towing, cargo dollies, runway maintenance.
 * Recommended Models: X45H2.
 * Benefits: Quiet operation prevents communication interference, zero emissions complies with DGCA and ICAO green ground standards.
 
 ## Metal Manufacturing
 Internal logistics in rolling mills and fabrication plants.
-* Official URL: https://www.autonxt.in/industry/metal
+* Official URL: https://www.autonxt.in/industry/metal/
 * Applications: Metal billet haulage, steel coil transportation, fabrication scrap collection.
 * Recommended Models: X45H2.
 * Benefits: Sealed electric powertrain prevents metal-dust wear, liquid-cooled battery handles extreme internal factory temperatures.
