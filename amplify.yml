@@ -21,8 +21,8 @@ frontend:
         - key: "Cache-Control"
           value: "public, max-age=31536000, immutable"
 
-customRedirects:
-  # 301 Permanent Redirects for Legacy / Old URLs (Wildcard <*> matches with slash, without slash, and subpaths)
+redirects:
+  # 301 Permanent Redirects for Legacy / Old URLs
   - source: "/solutions/defence"
     target: "/industry/defence/"
     status: "301"
