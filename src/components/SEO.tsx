@@ -132,19 +132,35 @@ export default function SEO({
     setMetaProperty("og:title", fullTitle);
     setMetaName("twitter:title", fullTitle);
 
-    // 4. Optimize Description to ~120-155 characters to prevent truncation in SERPs and mobile previews
+    // 4. Optimize Meta Description (130-150 chars for Google SERP) and OG Description (120-125 chars for mobile social previews)
     const defaultDesc = "AutoNxt is India's pioneer in electric & autonomous tractors for zero-emission farming and heavy commercial hauling. Book your demo today.";
-    let finalDesc = (description && description.trim().length >= 40 ? description : defaultDesc).trim();
-    
-    if (finalDesc.length > 155) {
-      const truncated = finalDesc.substring(0, 152);
-      const lastSpace = truncated.lastIndexOf(" ");
-      finalDesc = (lastSpace > 100 ? truncated.substring(0, lastSpace) : truncated) + "...";
+    let baseDesc = (description && description.trim().length > 0) ? description.trim() : defaultDesc;
+
+    // If description is under 120 chars, expand with brand positioning to fit SERP snippet
+    if (baseDesc.length < 120) {
+      const brandSuffix = " AutoNxt is India's pioneer in electric & autonomous tractors for zero-emission operations.";
+      baseDesc = (baseDesc + brandSuffix).substring(0, 148).trim();
     }
 
-    setMetaName("description", finalDesc);
-    setMetaProperty("og:description", finalDesc);
-    setMetaName("twitter:description", finalDesc);
+    // A. Meta Description: 130 - 150 characters for SERP
+    let metaDesc = baseDesc;
+    if (metaDesc.length > 150) {
+      const truncated = metaDesc.substring(0, 147);
+      const lastSpace = truncated.lastIndexOf(" ");
+      metaDesc = (lastSpace > 110 ? truncated.substring(0, lastSpace) : truncated) + "...";
+    }
+
+    // B. OpenGraph & Twitter Description: 120 - 125 characters max for mobile social previews
+    let ogDesc = baseDesc;
+    if (ogDesc.length > 125) {
+      const truncated = ogDesc.substring(0, 122);
+      const lastSpace = truncated.lastIndexOf(" ");
+      ogDesc = (lastSpace > 90 ? truncated.substring(0, lastSpace) : truncated) + "...";
+    }
+
+    setMetaName("description", metaDesc);
+    setMetaProperty("og:description", ogDesc);
+    setMetaName("twitter:description", ogDesc);
 
     // 5. Update meta keywords (optional)
     if (keywords) {
