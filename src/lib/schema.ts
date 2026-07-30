@@ -180,8 +180,8 @@ export const getWebPageSchema = (
   const cleanPath = relativePath.startsWith("http")
     ? relativePath
     : (relativePath === "/" || relativePath === ""
-        ? "/"
-        : `${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}${relativePath.endsWith("/") ? "" : "/"}`);
+      ? "/"
+      : `${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}${relativePath.endsWith("/") ? "" : "/"}`);
   const url = relativePath.startsWith("http")
     ? relativePath
     : `${SITE_ORIGIN}${cleanPath}`;
@@ -230,8 +230,8 @@ export const getBreadcrumbSchema = (relativePath: string, crumbs: BreadcrumbLink
   const cleanPath = relativePath.startsWith("http")
     ? relativePath
     : (relativePath === "/" || relativePath === ""
-        ? "/"
-        : `${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}${relativePath.endsWith("/") ? "" : "/"}`);
+      ? "/"
+      : `${relativePath.startsWith("/") ? relativePath : `/${relativePath}`}${relativePath.endsWith("/") ? "" : "/"}`);
   const url = relativePath.startsWith("http")
     ? relativePath
     : `${SITE_ORIGIN}${cleanPath}`;
@@ -240,8 +240,8 @@ export const getBreadcrumbSchema = (relativePath: string, crumbs: BreadcrumbLink
     const crumbCleanPath = crumb.path.startsWith("http")
       ? crumb.path
       : (crumb.path === "/" || crumb.path === ""
-          ? "/"
-          : `${crumb.path.startsWith("/") ? crumb.path : `/${crumb.path}`}${crumb.path.endsWith("/") ? "" : "/"}`);
+        ? "/"
+        : `${crumb.path.startsWith("/") ? crumb.path : `/${crumb.path}`}${crumb.path.endsWith("/") ? "" : "/"}`);
     const crumbUrl = crumb.path.startsWith("http")
       ? crumb.path
       : `${SITE_ORIGIN}${crumbCleanPath}`;
@@ -320,11 +320,25 @@ export const getProductSchema = (
     "brand": {
       "@id": `${SITE_ORIGIN}/#brand`
     },
-    "sku": sku || undefined,
+    "sku": sku || `AUTONXT-${finalModel || "TRACTOR"}`,
+    "mpn": sku || `AUTONXT-${finalModel || "TRACTOR"}`,
     "model": finalModel,
     "category": category,
     "manufacturer": {
       "@id": `${SITE_ORIGIN}/#organization`
+    },
+    "offers": {
+      "@type": "Offer",
+      "@id": `${url}#offer`,
+      "url": `${SITE_ORIGIN}/book/`,
+      "priceCurrency": "INR",
+      "price": "0.00",
+      "priceValidUntil": "2027-12-31",
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "https://schema.org/InStock",
+      "seller": {
+        "@id": `${SITE_ORIGIN}/#organization`
+      }
     },
     "additionalProperty": (specs || []).map((spec) => ({
       "@type": "PropertyValue",
