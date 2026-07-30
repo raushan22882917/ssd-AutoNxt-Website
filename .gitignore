@@ -35,17 +35,6 @@ logs/
 .next/
 out/
 
-# Generated WebP image artifacts — run `npm run compress-images` to regenerate.
-# Originals (.jpg / .png) are source-controlled; .webp files are derived output.
-public/images/**/*.webp
-# Keep WebP files that do not have original source images (cannot be regenerated)
-!public/images/blog/**/*.webp
-!public/images/events/**/*.webp
-!public/images/implement/cacher.webp
-!public/images/products/h55c2.webp
-!public/images/partners/**/*.webp
-
-
 # Playwright test output — generated on each test run, not source-controlled
 playwright-report/
 test-results/
