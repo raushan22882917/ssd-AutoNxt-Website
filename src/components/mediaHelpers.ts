@@ -17,11 +17,11 @@ const event5 = "/images/events/event-5.webp";
 const event6 = "/images/events/event-6.webp";
 const event7 = "/images/events/event-7.webp";
 
-const newImg1 = "https://media.licdn.com/dms/image/v2/D4D22AQH9WrpnufLWEg/feedshare-shrink_1280/feedshare-shrink_1280/0/1726574390036?e=1785974400&v=beta&t=JEUE_n1CAi4_6j1iKXsmUv6fr8P9k3gjF1rKsEwCI2E";
-const newImg2 = "https://media.licdn.com/dms/image/v2/D4D22AQGP9vykfgnHig/feedshare-image-high-res/feedshare-image-high-res/0/1726574390743?e=1785974400&v=beta&t=kQGRt20NeqKE73fU8iH0b3QXQcs6WxYAMhOc2dYjWcQ";
-const newImg3 = "https://media.licdn.com/dms/image/v2/D4D22AQH6gIXtq1LWxw/feedshare-image-high-res/feedshare-image-high-res/0/1700982208339?e=1785974400&v=beta&t=R3_ATe_CTMaGexjqKRLWZUXGfm1Acicxrn6zvWQzi-0";
-const newImg4 = "https://media.licdn.com/dms/image/v2/D4D22AQHd0Ss0UzFTng/feedshare-image-high-res/feedshare-image-high-res/0/1700982206114?e=1785974400&v=beta&t=BF6pwirIQCkeOsBdoCTbupAWSF4SRg1S1DAs7kk8BLQ";
-const newImg5 = "https://media.licdn.com/dms/image/v2/D4D22AQHjOekRmWpwKQ/feedshare-image-high-res/feedshare-image-high-res/0/1726574390306?e=1785974400&v=beta&t=_JQaLHHAqx0NbWVJbwdAr-hcMbDq_7IerjZoZYyxvtc";
+const newImg1 = "/images/linkedin/consignment-dispatch.jpg";
+const newImg2 = "/images/linkedin/consignment-transit.jpg";
+const newImg3 = "/images/linkedin/krishithon-exhibition.jpg";
+const newImg4 = "/images/linkedin/breathe-event-minister.jpg";
+const newImg5 = "/images/linkedin/linkedin-post-1.webp";
 
 const x45h2Image = "/images/products/x45h2/x45h2Image.webp";
 const doubletrolleycollection = "/images/products/x45h2/doubletrolleycollection.webp";

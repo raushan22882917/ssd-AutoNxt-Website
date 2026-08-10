@@ -1931,7 +1931,7 @@ export const hi: typeof en = {
         summary: "ऑटोनेक्स्ट ऑटोमेशन ने इंडियन ट्रैक्टर ऑफ द ईयर (ITOTY) अवार्ड्स 2026 में पहला 'इलेक्ट्रिक ट्रैक्टर ऑफ द ईयर' पुरस्कार जीता है, जो भारत के इलेक्ट्रिक कृषि मशीनरी उद्योग के लिए एक ऐतिहासिक मील का पत्थर है।",
         author: "ऑटोनेक्स्ट टीम",
         readTime: "3 मिनट पढ़ें",
-        image: "https://media.licdn.com/dms/image/v2/D4D22AQHaQooY0X1PpQ/feedshare-shrink_1280/B4DZ7Vsv_iJsAQ-/0/1781701738901?e=1785974400&v=beta&t=vqh07ges--zeWbg-AuiMy3itmzilz0cED2MrDVsHeIA",
+        image: "/images/linkedin/linkedin-post-1.webp",
         externalUrl: "https://www.linkedin.com/posts/autonxt-automation_autonxt-itoty2026-electrictractoroftheyear-activity-7473003691902451712-w4BZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAACrujPEBnx6l4DUGYojLDsLzMTTIYS7FTxk"
       },
       {

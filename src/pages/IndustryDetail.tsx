@@ -157,6 +157,11 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
                   alt={industry.title} 
                   width={600}
                   height={380}
+                  onError={(e) => {
+                    if (industry.image && e.currentTarget.src !== industry.image) {
+                      e.currentTarget.src = industry.image;
+                    }
+                  }}
                   {...{ fetchpriority: "high" }}
                   className="w-full h-full object-cover"
                 />

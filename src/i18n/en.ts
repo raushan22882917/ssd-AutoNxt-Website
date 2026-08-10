@@ -2021,7 +2021,7 @@ Google Play developer: autonxtdeveloper`,
         summary: "AutoNxt Automation has become the first-ever winner of the 'Electric Tractor of the Year' award at the Indian Tractor of the Year (ITOTY) Awards 2026, marking a historic milestone for India's electric farm machinery industry.",
         author: "AutoNxt Team",
         readTime: "3 min read",
-        image: "https://media.licdn.com/dms/image/v2/D4D22AQHaQooY0X1PpQ/feedshare-shrink_1280/B4DZ7Vsv_iJsAQ-/0/1781701738901?e=1785974400&v=beta&t=vqh07ges--zeWbg-AuiMy3itmzilz0cED2MrDVsHeIA",
+        image: "/images/linkedin/linkedin-post-1.webp",
         externalUrl: "https://www.linkedin.com/posts/autonxt-automation_autonxt-itoty2026-electrictractoroftheyear-activity-7473003691902451712-w4BZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAACrujPEBnx6l4DUGYojLDsLzMTTIYS7FTxk"
       },
       {

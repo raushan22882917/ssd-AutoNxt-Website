@@ -76,6 +76,7 @@ function getThumbnailUrl(item: MediaItem) {
 export default function MediaLightbox({ items, initialIndex = 0, onClose, hideCaption = false }: MediaLightboxProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [isPortrait, setIsPortrait] = useState(false);
+  const [hasVideoError, setHasVideoError] = useState(false);
   const activeThumbRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
 
@@ -83,11 +84,13 @@ export default function MediaLightbox({ items, initialIndex = 0, onClose, hideCa
   useEffect(() => {
     setCurrentIndex(initialIndex);
     setIsPortrait(false);
+    setHasVideoError(false);
   }, [initialIndex]);
 
-  // Reset portrait mode when index changes
+  // Reset portrait mode and video error when index changes
   useEffect(() => {
     setIsPortrait(false);
+    setHasVideoError(false);
   }, [currentIndex]);
 
   // Navigate functions
@@ -189,18 +192,37 @@ export default function MediaLightbox({ items, initialIndex = 0, onClose, hideCa
           {currentItem.type === "video" ? (
             <div className="relative w-full h-full bg-black rounded-2xl overflow-hidden shadow-2xl">
               {currentItem.src.includes(".mp4") || currentItem.src.includes("dms.licdn.com") || currentItem.src.includes("playlist/vid") ? (
-                <video
-                  src={currentItem.src}
-                  controls
-                  autoPlay
-                  onLoadedMetadata={(e) => {
-                    const video = e.currentTarget;
-                    if (video.videoHeight > video.videoWidth) {
-                      setIsPortrait(true);
-                    }
-                  }}
-                  className="w-full h-full rounded-2xl object-contain bg-black"
-                />
+                !hasVideoError ? (
+                  <video
+                    src={currentItem.src}
+                    controls
+                    autoPlay
+                    onError={() => setHasVideoError(true)}
+                    onLoadedMetadata={(e) => {
+                      const video = e.currentTarget;
+                      if (video.videoHeight > video.videoWidth) {
+                        setIsPortrait(true);
+                      }
+                    }}
+                    className="w-full h-full rounded-2xl object-contain bg-black"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-zinc-900 rounded-2xl border border-zinc-800">
+                    <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 text-primary shadow-inner">
+                      <Play className="w-8 h-8 ml-1" />
+                    </div>
+                    <h4 className="text-lg font-bold text-white mb-2">{currentItem.label}</h4>
+                    <p className="text-sm text-zinc-400 mb-6 max-w-md">The direct video stream link has expired. Watch the official video on LinkedIn.</p>
+                    <a
+                      href="https://www.linkedin.com/company/autonxt-automation/videos/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-2.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm transition-colors shadow-lg flex items-center gap-2"
+                    >
+                      <Play className="w-4 h-4 fill-current" /> Watch Video on LinkedIn
+                    </a>
+                  </div>
+                )
               ) : (
                 <>
                   <iframe

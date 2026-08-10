@@ -139,7 +139,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     description: "Watch as our AutoNxt Electric Tractor X45H2 takes on challenging puddling activities in the middle of heavy rains and flooded fields.",
     thumbnail: "/images/videos/puddling-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQF9g4YqNGuTng/feedshare-ambry-analyzed_servable_progressive_video/feedshare-ambry-analyzed_servable_progressive_video/0/1726047466586?e=2147483647&v=beta&t=Ogqc_6Z5ITGvI2mpwIXX9R2Ba2AfM-2jCK34jUEnwHM",
+    driveFileId: "19prtbGWkdRHF3mESggZf-N0Aso7Nr3pM",
     uploadDate: "2024-09-11"
   },
   {
@@ -147,7 +147,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     description: "A tug of war match between a diesel 47HP tractor versus our own AutoNxt Electric 45HP Tractor, demonstrating the superior torque and efficiency of the electric powertrain.",
     thumbnail: "/images/videos/tug-of-war-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQHoZony2D323A/feedshare-ambry-analyzed_servable_progressive_video/feedshare-ambry-analyzed_servable_progressive_video/0/1704373098232?e=2147483647&v=beta&t=hJK9fl690MX4-UJ4g5mr7xk3B2Az_mPbApYoL0acJNo",
+    driveFileId: "1JBjB8NrtRT7xFiN8bf-YSYbUKUW4fW0T",
     uploadDate: "2024-01-04"
   },
   {
@@ -155,7 +155,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     description: "Our customers love the trials with swappable battery modules. Our 45HP electric tractor pulls a load that normally requires two 50HP diesel tractors.",
     thumbnail: "/images/videos/swappable-battery-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/C4D05AQFI6-upcx_vXw/feedshare-ambry-analyzed_servable_progressive_video/feedshare-ambry-analyzed_servable_progressive_video/0/1668429361541?e=2147483647&v=beta&t=3iUr21kFRiVYXymBeClNFguobsnHQwLE7eeCJPi2wH0",
+    driveFileId: "1edBES-it9UyRNpyi5NyfgDdd00Gl33Bv",
     uploadDate: "2022-11-14"
   },
   {
@@ -163,7 +163,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     description: "Farmer in Uttar Pradesh, after test driving our 45HP Electric Tractor, sharing his candid feedback about the power and immediate torque.",
     thumbnail: "/images/videos/up-farmer-feedback-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQGZ7VKe3Ohhpw/feedshare-ambry-analyzed_servable_progressive_video/feedshare-ambry-analyzed_servable_progressive_video/0/1687435068120?e=2147483647&v=beta&t=a4elaAQ2u9nOQbcPX8exgX1iqorzoVjgFEKjOowS-C8",
+    driveFileId: "1oNQDsXqK3GH0jbx08i2SrLlDCKhkGHfp",
     uploadDate: "2023-06-22"
   },
   {
@@ -171,7 +171,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     description: "AutoNxt Electric Tractor successfully hauls 25 tonnes of sugarcane payload, demonstrating an impressive operational savings of ₹40 per km.",
     thumbnail: "/images/videos/jaywant-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQEuYDjaeGRZLQ/mp4-720p-30fp-crf28/B4DZROys5EHcBg-/0/1736488787699?e=2147483647&v=beta&t=YjzZm0Bsc56Rz5yC92ertD9zfU3gPwcfwSQHxm8c3fs",
+    driveFileId: "1-igS6bThfp5QkyQazySNAT5cFiTBcNq9",
     uploadDate: "2025-01-10"
   },
   {
@@ -179,7 +179,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     description: "Hauling a humongous trolley with net weight of 35 Tonnes! Electric Powertrain is capable of generating higher torque and delivering more efficiency to heavy haulage activities.",
     thumbnail: "/images/videos/haulage-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQGQGwxZX1NgKQ/feedshare-ambry-analyzed_servable_progressive_video/feedshare-ambry-analyzed_servable_progressive_video/0/1706861406774?e=2147483647&v=beta&t=7gXdwm1uSpWyIIY2Q3fa53i4cwEeFmlL6K80ePaXq54",
+    driveFileId: "1cF8E-ugmEZqyuAMQ3ZuCFwXCHQU1kRtU",
     uploadDate: "2024-02-02"
   },
   {
@@ -187,7 +187,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     description: "Unleashing the power of green innovation, loading up on efficiency with our electric tractor and loader.",
     thumbnail: "/images/videos/efficiency-loading-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQHkeGLeKSUq-Q/feedshare-ambry-analyzed_servable_progressive_video/feedshare-ambry-analyzed_servable_progressive_video/0/1700881266740?e=2147483647&v=beta&t=L-fFIjbkVMeZKQ7iys-kfQKCOnl5HjHtaHQoPQV_YEw",
+    driveFileId: "1_7h4GtC9_6LxUp1ZhbrRQLwgqJSZwqt6",
     uploadDate: "2023-11-25"
   },
 
@@ -205,7 +205,7 @@ const VIDEOS_DATA = [
     category: "Waste Management & Recycling",
     description: "AutoNxt 45HP Electric tractors with loaders redefining sustainability in agriculture, handling biomass and field tasks efficiently.",
     thumbnail: "/images/videos/biomass-operations-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQF5S5xfNluH4A/feedshare-ambry-analyzed_servable_progressive_video/feedshare-ambry-analyzed_servable_progressive_video/0/1707996572321?e=2147483647&v=beta&t=h1WiNuEXVxwZPq6LhlN0ajuWXPqmj3t4cA64r5GHR1g",
+    driveFileId: "15jgNuusRuhcH1nm5SVmzc8Z3y4_vRrQ2",
     uploadDate: "2024-02-15"
   },
   {
@@ -213,7 +213,7 @@ const VIDEOS_DATA = [
     category: "Waste Management & Recycling",
     description: "Watch our Electric Tractor and loader in action, loading biomass and operating efficiently in the field.",
     thumbnail: "/images/videos/biomass-action-showcase-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQGYgFeNUivryw/feedshare-ambry-analyzed_servable_progressive_video/feedshare-ambry-analyzed_servable_progressive_video/0/1698755416835?e=2147483647&v=beta&t=nzHlEibXz9TOctT5yaUgblG-K182PTvvl8TiablJcX4",
+    driveFileId: "1xVWp3ou8mmFuAlxrC37W1EUPTa6nokPH",
     uploadDate: "2023-10-31"
   },
 
@@ -335,7 +335,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "Watch our Electric Tractors with 21 feet telescopic loaders take on the heavy lifting of round bales, empowering clients to tackle stubble burning.",
     thumbnail: "/images/videos/stubble-management-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D5605AQFsPowWVVFYUw/mp4-640p-30fp-crf28/mp4-640p-30fp-crf28/0/1730968240257?e=2147483647&v=beta&t=sWw1QPy5W082iVppDKKk7F-wa9oLVxg9vtH2xN2h1oY",
+    driveFileId: "1CJXOxp4ul8y3zDcVhJzSoTWTk4qCLN0E",
     uploadDate: "2024-11-07"
   },
   {
@@ -343,7 +343,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "AutoNxt Electric Tractor with Loader & Backhoe attachment handling utility work, trenching, and material movement with up to 4x lower operating costs vs diesel.",
     thumbnail: "/images/videos/loader-backhoe-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQGOXYwa1cOzyw/mp4-640p-30fp-crf28/B4DZ8M6etCJ8Bo-/0/1782628089485?e=2147483647&v=beta&t=cfzmkidXE9l0iwW4JBFAiJQZEMGD4g8u7Emu_Fy9w8Q",
+    driveFileId: "1rdQul58zuTqyNdrthhxXOf7CuGTewKRS",
     uploadDate: "2026-06-25"
   },
   {
@@ -351,7 +351,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "Presenting the World's First Electric & Autonomous Aero Tiller by AutoNxt—designed to automate some of the most hazardous and human-exposure intensive industrial operations like waste management and biomass processing.",
     thumbnail: "/images/videos/aero-tiller-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4E05AQFPUjmhfcsiIg/mp4-640p-30fp-crf28/B4EZ5jzxXQI8Bk-/0/1779790985442?e=2147483647&v=beta&t=sqaSvxi9MYI2IEcJjKq8J6U_3sHGkLqZFIQMROC7fd4",
+    driveFileId: "1mg8Z4SGg5eKc1XLbJByn2u1vTlk9dhgh",
     uploadDate: "2026-05-20"
   },
   {
@@ -359,7 +359,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "Watch the AutoNXT Electric Tractor with Round Bale Catcher attachment lift and move heavy round bales, offering zero tailpipe emissions in CBG and biomass yards.",
     thumbnail: "/images/videos/round-bale-catcher-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQHXMchyeXdEnA/mp4-640p-30fp-crf28/B4DZl7cjeOJcBg-/0/1758712734619?e=2147483647&v=beta&t=GuiLALPQNvgP7-1ClrLFGvWAJsNI_BMPkZrYlRmajCw",
+    driveFileId: "1ME3xv2SoMQpszSSbE_aVwtATBOCU9Vv3",
     uploadDate: "2025-09-20"
   },
   {
@@ -367,7 +367,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "AutoNxt X45H2 (45HP) Electric Tractor demonstrating 9 hours of continuous operation with a 20ft Telehandler & Grabber Bucket at a biomass plant.",
     thumbnail: "/images/videos/nine-hours-telehandler-thumbnail.png",
-    embedUrl: "https://dms.licdn.com/playlist/vid/v2/D4D05AQFr8TbvmVPhlQ/mp4-720p-30fp-crf28/B4DZko3H09IEBw-/0/1757327470538?e=2147483647&v=beta&t=TJr4rbUdoEFbxaiBhoT_BRjASV4GCirizotM_JQfoYk",
+    driveFileId: "1w1j_aRJ-vH9Kc67RdsYUfN5YrpLQb71D",
     uploadDate: "2025-09-04"
   },
   {
@@ -399,13 +399,29 @@ const VIDEOS_DATA = [
   embedUrl: video.embedUrl || `https://drive.google.com/file/d/${video.driveFileId}/preview`
 }));
 
-const sortedVideos = [...VIDEOS_DATA].sort((a, b) => {
-  const isALinkedIn = a.embedUrl && a.embedUrl.includes("dms.licdn.com");
-  const isBLinkedIn = b.embedUrl && b.embedUrl.includes("dms.licdn.com");
-  if (isALinkedIn && !isBLinkedIn) return -1;
-  if (!isALinkedIn && isBLinkedIn) return 1;
-  return b.uploadDate.localeCompare(a.uploadDate);
-});
+const BROKEN_DRIVE_IDS = new Set([
+  "1uqQZaxdVrwdd9too3DmOK3csLcEVzrFN",
+  "1AH1djNhoCz0EJFkKK47Sbxw2ZBRR3Df9",
+  "1kZGp9W0zhUmvDC7BHiuyIOFcEeX7vW-M",
+  "1ge5CJYWD77tNuVScQgibsq7JIUr_RTUq",
+  "1j-6RLwnwPJ6ExP8dH8lpkRiMX9ys8Bug",
+  "18O4IDvdeC9t-1A7GpCsmoxg3T91DomjT",
+  "12u8mcIM9qNiE6WyBm0tV0-Z2RfFH7sGZ",
+  "1neiQF98U8WOolbzLil_VlY_pOm5iD-cI",
+  "1St52AnKsDdEZ9a_xycRU8jzdIqKHEiT6",
+  "13KvUqON6JbiZyTC7mNEL5Zbb7XmKd8Yx",
+  "19hpw5mTjFCv05FUy9g5CsaG5jKh1ndUn",
+  "1CkEsjljCZqG-fzbWHwCHFUoBZQy8R-SZ",
+  "1nH1ByfiDkhX2zdHQH1-RsRhJhffmpHv3",
+  "1hMm1AWh5ZlZU4KrwOlGjQU_FUrqYH50r",
+  "1lnV_4ak7SZ5lspGYiS1XsMhEHugV-ixg",
+  "1kZcl2PuWE8hWT5udTjOuymeSkXZuzj_S",
+  "1an1w-hYSLyNUc67wAbqxgGrSuCF3JhRG"
+]);
+
+const sortedVideos = [...VIDEOS_DATA]
+  .filter(v => !v.driveFileId || !BROKEN_DRIVE_IDS.has(v.driveFileId))
+  .sort((a, b) => b.uploadDate.localeCompare(a.uploadDate));
 
 const VIDEO_CATEGORIES = [
   "Agriculture & Farming",

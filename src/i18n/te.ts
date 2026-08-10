@@ -1985,7 +1985,7 @@ export const te: typeof en = {
         summary: "ఇండియన్ ట్రాక్టర్ ఆఫ్ ది ఇయర్ (ITOTY) అవార్డ్స్ 2026లో ఆటోనెక్స్ట్ ఆటోమేషన్ మొట్టమొదటి 'ఎలక్ట్రిక్ ట్రాక్టర్ ఆఫ్ ది ఇయర్' అవార్డును గెలుచుకుంది, ఇది భారతదేశపు ఎలక్ట్రిక్ వ్యవసాయ యంత్రాల పరిశ్రమలో ఒక చారిత్రాత్మక మైలురాయి.",
         author: "ఆటోనెక్స్ట్ టీమ్",
         readTime: "3 నిమిషాల పఠనం",
-        image: "https://media.licdn.com/dms/image/v2/D4D22AQHaQooY0X1PpQ/feedshare-shrink_1280/B4DZ7Vsv_iJsAQ-/0/1781701738901?e=1785974400&v=beta&t=vqh07ges--zeWbg-AuiMy3itmzilz0cED2MrDVsHeIA",
+        image: "/images/linkedin/linkedin-post-1.webp",
         externalUrl: "https://www.linkedin.com/posts/autonxt-automation_autonxt-itoty2026-electrictractoroftheyear-activity-7473003691902451712-w4BZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAACrujPEBnx6l4DUGYojLDsLzMTTIYS7FTxk"
       },
       {
