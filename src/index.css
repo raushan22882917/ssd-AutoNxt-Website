@@ -355,3 +355,12 @@
     inset: -1px;
   }
 }
+
+/* Leaflet Map pin container fixes */
+.leaflet-container {
+  font-family: inherit;
+}
+.custom-red-pin {
+  background: transparent !important;
+  border: none !important;
+}

@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Send,
@@ -17,7 +17,6 @@ import {
   GraduationCap,
   Megaphone,
   TrendingUp,
-  Search,
 } from "lucide-react";
 import { submitBooking } from "../api/bookings";
 import { useLang } from "@/contexts/LanguageContext";
@@ -39,6 +38,8 @@ interface AuthorizedDealer {
   pan: string;
   address: string;
   state: string;
+  lat: number;
+  lng: number;
 }
 
 const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
@@ -52,6 +53,8 @@ const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
     pan: "AAACC3923F",
     address: "PLOT NO. 20-21, SECTOR 12, NEW DLF INDUSTRIAL AREA, Haryana, Faridabad, 121003",
     state: "Haryana",
+    lat: 28.4089,
+    lng: 77.3178,
   },
   {
     id: "5",
@@ -63,6 +66,8 @@ const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
     pan: "AAYFK4933A",
     address: "SHOP 02, MORE HOUSE GROUND FLOOR, COURT AREA, OPP RAYMOND, BARH, PATNA, Bihar, Patna, 803213",
     state: "Bihar",
+    lat: 25.4804,
+    lng: 85.7145,
   },
   {
     id: "6",
@@ -74,6 +79,8 @@ const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
     pan: "BCRPK5432Q",
     address: "KHATAUNI NO 5152, KHEWAT NO 3262, N, NAMESTEY CHOWK, KARNAL, HARYANA, Haryana, Karnal, 132001",
     state: "Haryana",
+    lat: 29.6857,
+    lng: 76.9905,
   },
   {
     id: "7",
@@ -85,6 +92,8 @@ const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
     pan: "AXRPS5192B",
     address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
     state: "Maharashtra",
+    lat: 20.1741,
+    lng: 73.9844,
   },
   {
     id: "8",
@@ -96,6 +105,8 @@ const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
     pan: "AXRPS5192B",
     address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
     state: "Maharashtra",
+    lat: 20.1741,
+    lng: 73.9844,
   },
 ];
 
@@ -150,6 +161,117 @@ export default function Dealer() {
       return matchState && matchText;
     });
   }, [activeDealers, searchTerm, selectedState]);
+  // Map initialization & dynamic content update effect
+  useEffect(() => {
+    const L = (window as any).L;
+    const container = document.getElementById("india-dealer-map") as any;
+    if (!container) return;
+
+    const setupMapAndMarkers = () => {
+      const Leaflet = (window as any).L;
+      if (!Leaflet) return;
+
+      // 1. Initialize map instance if not existing yet
+      if (!container._leaflet_map) {
+        const indiaBounds = Leaflet.latLngBounds(
+          Leaflet.latLng(6.0, 68.0),
+          Leaflet.latLng(37.5, 97.5)
+        );
+
+        const mapInstance = Leaflet.map("india-dealer-map", {
+          zoomControl: true,
+          scrollWheelZoom: false,
+          minZoom: 4,
+          maxZoom: 14,
+        });
+
+        mapInstance.fitBounds(indiaBounds, { padding: [10, 10] });
+
+        Leaflet.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          maxZoom: 14,
+          minZoom: 3,
+        }).addTo(mapInstance);
+
+        container._leaflet_map = mapInstance;
+        container._dealer_markers = {};
+      }
+
+      const map = container._leaflet_map;
+
+      // 2. Clear previous markers from map
+      if (container._dealer_markers) {
+        Object.values(container._dealer_markers).forEach((marker: any) => {
+          map.removeLayer(marker);
+        });
+      }
+      container._dealer_markers = {};
+
+      // 3. Custom Red Pin Icon
+      const redPinIcon = Leaflet.divIcon({
+        className: "custom-red-pin",
+        html: `<div style="
+          background-color: #b91c1c;
+          width: 28px;
+          height: 28px;
+          border-radius: 50% 50% 50% 0;
+          transform: rotate(-45deg);
+          border: 3px solid #ffffff;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        ">
+          <div style="
+            width: 8px;
+            height: 8px;
+            background: #ffffff;
+            border-radius: 50%;
+            transform: rotate(45deg);
+          "></div>
+        </div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 28],
+        popupAnchor: [0, -28],
+      });
+
+      // 4. Add updated localized markers
+      filteredDealers.forEach((dealer) => {
+        if (!dealer.lat || !dealer.lng) return;
+
+        const popupContent = `
+          <div style="font-family: inherit; padding: 2px;">
+            <div style="color: #b91c1c; font-weight: 700; font-size: 13px; margin-bottom: 4px;">
+              ${dealer.dealerName}
+            </div>
+            <div style="font-size: 11px; color: #475569; margin-bottom: 4px;">
+              📍 ${dealer.address || dealer.state}
+            </div>
+            ${dealer.mobile ? `<div style="font-size: 11px; color: #0f172a; font-weight: 600;">📞 <a href="tel:${dealer.mobile}" style="color: #b91c1c; text-decoration: none;">${dealer.mobile}</a></div>` : ''}
+            ${dealer.email ? `<div style="font-size: 11px; color: #0f172a; margin-top: 2px;">✉️ <a href="mailto:${dealer.email}" style="color: #b91c1c; text-decoration: none;">${dealer.email}</a></div>` : ''}
+          </div>
+        `;
+
+        const marker = Leaflet.marker([dealer.lat, dealer.lng], { icon: redPinIcon })
+          .addTo(map)
+          .bindPopup(popupContent);
+
+        container._dealer_markers[dealer.id] = marker;
+      });
+    };
+
+    if (L) {
+      setupMapAndMarkers();
+    } else {
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+      script.crossOrigin = "";
+      script.onload = setupMapAndMarkers;
+      document.body.appendChild(script);
+    }
+  }, [filteredDealers]);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -243,7 +365,7 @@ export default function Dealer() {
             backgroundSize: "60px 60px",
           }}
         />
-        <div className="container mx-auto px-4 md:px-8 max-w-7xl relative z-10">
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="text-left lg:pr-6">
               <motion.div
@@ -281,13 +403,12 @@ export default function Dealer() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.25, duration: 0.6 }}
             >
-              <div className="relative group w-full max-w-[480px]">
-                <div className="absolute inset-0 bg-primary/10 rounded-3xl blur-2xl group-hover:bg-primary/20 transition-colors duration-500" />
-                <div className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl p-1 transform group-hover:scale-[1.02] transition-all duration-500">
+              <div className="relative group w-full max-w-full lg:max-w-[640px]">
+                <div className="relative overflow-hidden rounded-3xl transform group-hover:scale-[1.02] transition-all duration-500">
                   <img
                     src="/images/dealer_partnership.jpg"
                     alt="AutoNxt Dealer Partnership"
-                    className="w-full h-auto object-cover rounded-2xl"
+                    className="w-full h-auto object-cover rounded-3xl"
                   />
                 </div>
               </div>
@@ -298,9 +419,236 @@ export default function Dealer() {
 
       <BlurDivider />
 
-      {/* ── DEALER SECTION (SPLIT LAYOUT) ── */}
+      {/* ── AUTHORIZED DEALERS DIRECTORY ── */}
+      <section className="py-20 bg-muted/20 relative">
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <motion.div
+              className="flex items-center justify-center gap-3 mb-4"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+            >
+              <div className="h-px w-10 bg-primary rounded-full" />
+              <p className="text-primary font-bold text-sm uppercase tracking-widest">
+                {dir.tag || "Authorized Network"}
+              </p>
+              <div className="h-px w-10 bg-primary rounded-full" />
+            </motion.div>
+            <motion.h2
+              className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              {dir.title || "Authorized Dealers & Locations"}
+            </motion.h2>
+            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+              {dir.subtitle || "Explore our verified network of AutoNxt authorized dealership centers, sales partners, and service hubs across India."}
+            </p>
+          </div>
+
+          {/* Dealer Table + Real India Map Split Section */}
+          {filteredDealers.length === 0 ? (
+            <div className="bg-card rounded-2xl border border-border p-12 text-center max-w-lg mx-auto shadow-sm">
+              <Building2 className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
+              <h3 className="font-display text-lg font-bold text-foreground mb-2">
+                {dir.noResults || "No authorized dealers found matching your search."}
+              </h3>
+              <p className="text-muted-foreground text-sm mb-6">
+                Try searching for a different keyword or selecting "All States".
+              </p>
+              <button
+                onClick={() => {
+                  setSearchTerm("");
+                  setSelectedState("ALL");
+                }}
+                className="inline-flex items-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
+              >
+                {dir.resetSearch || "Reset Filters"}
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left Side: Dealer List (Mobile Card Layout + Desktop Table) */}
+              <div className="lg:col-span-7 bg-card rounded-2xl border border-border shadow-lg overflow-hidden">
+                {/* 📱 MOBILE VIEW: Clean 2-Column Table (Col 1: Dealer Name + Email + Mobile | Col 2: Location/Address) */}
+                <div className="block md:hidden">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="bg-primary text-primary-foreground text-[11px] uppercase tracking-wider font-bold">
+                        <th className="py-3 px-3 w-1/2">{dir.dealerName || "Dealer Name"}</th>
+                        <th className="py-3 px-3 w-1/2">{dir.address || "Location"}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/60">
+                      {filteredDealers.map((dealer) => (
+                        <tr
+                          key={`mob-${dealer.id}`}
+                          className="hover:bg-muted/30 transition-colors cursor-pointer"
+                          onClick={() => {
+                            const mapEl = document.getElementById("india-dealer-map") as any;
+                            if (mapEl && (window as any).L && mapEl._leaflet_map) {
+                              mapEl._leaflet_map.flyTo([dealer.lat, dealer.lng], 9);
+                              if (mapEl._dealer_markers && mapEl._dealer_markers[dealer.id]) {
+                                setTimeout(() => {
+                                  mapEl._dealer_markers[dealer.id].openPopup();
+                                }, 300);
+                              }
+                            }
+                          }}
+                        >
+                          {/* Column 1: Dealer Name + Email + Mobile */}
+                          <td className="py-3.5 px-3 align-top space-y-2">
+                            <div className="font-bold text-foreground text-xs leading-snug mb-1">
+                              {dealer.dealerName}
+                            </div>
+                            {dealer.email && (
+                              <div className="pt-0.5">
+                                <a
+                                  href={`mailto:${dealer.email}`}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-primary transition-colors font-medium break-all"
+                                >
+                                  <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                                  <span>{dealer.email}</span>
+                                </a>
+                              </div>
+                            )}
+                            {dealer.mobile && (
+                              <div className="pt-0.5">
+                                <a
+                                  href={`tel:${dealer.mobile}`}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-primary transition-colors font-medium whitespace-nowrap"
+                                >
+                                  <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                                  <span>{dealer.mobile}</span>
+                                </a>
+                              </div>
+                            )}
+                          </td>
+
+                          {/* Column 2: Location / Address */}
+                          <td className="py-3 px-3 text-muted-foreground text-[11px] align-top leading-relaxed">
+                            {dealer.address ? (
+                              <div className="flex items-start gap-1">
+                                <MapPin className="w-3 h-3 text-primary shrink-0 mt-0.5" />
+                                <span>{dealer.address}</span>
+                              </div>
+                            ) : (
+                              <span className="text-muted-foreground/40">—</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* 💻 DESKTOP VIEW: Full Multi-Column Table (No scroll view) */}
+                <div className="hidden md:block w-full">
+                  <table className="w-full text-left text-sm border-collapse table-auto">
+                    <thead>
+                      <tr className="bg-primary text-primary-foreground text-xs uppercase tracking-wider font-bold">
+                        <th className="py-4 px-3">{dir.dealerName || "Dealer Name"}</th>
+                        <th className="py-4 px-3">{dir.email || "Dealer E-Mail"}</th>
+                        <th className="py-4 px-3">{dir.mobile || "Dealer Mobile"}</th>
+                        <th className="py-4 px-3">{dir.address || "Address"}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/60">
+                      {filteredDealers.map((dealer) => (
+                        <tr
+                          key={`dt-${dealer.id}`}
+                          className="hover:bg-muted/30 transition-colors group cursor-pointer"
+                          onClick={() => {
+                            const mapEl = document.getElementById("india-dealer-map") as any;
+                            if (mapEl && (window as any).L && mapEl._leaflet_map) {
+                              mapEl._leaflet_map.flyTo([dealer.lat, dealer.lng], 9);
+                              if (mapEl._dealer_markers && mapEl._dealer_markers[dealer.id]) {
+                                setTimeout(() => {
+                                  mapEl._dealer_markers[dealer.id].openPopup();
+                                }, 300);
+                              }
+                            }
+                          }}
+                        >
+                          {/* Dealer Name */}
+                          <td className="py-4 px-3 font-bold text-foreground align-top text-xs">
+                            {dealer.dealerName}
+                          </td>
+
+                          {/* Email */}
+                          <td className="py-4 px-3 text-muted-foreground align-top text-xs">
+                            {dealer.email ? (
+                              <a
+                                href={`mailto:${dealer.email}`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1 hover:text-primary transition-colors text-xs font-medium break-all"
+                              >
+                                <Mail className="w-3.5 h-3.5 text-primary/70 shrink-0" />
+                                <span>{dealer.email}</span>
+                              </a>
+                            ) : (
+                              <span className="text-muted-foreground/40">—</span>
+                            )}
+                          </td>
+
+                          {/* Mobile */}
+                          <td className="py-4 px-3 text-muted-foreground align-top text-xs">
+                            {dealer.mobile ? (
+                              <a
+                                href={`tel:${dealer.mobile}`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1 hover:text-primary transition-colors text-xs font-medium whitespace-nowrap"
+                              >
+                                <Phone className="w-3.5 h-3.5 text-primary/70 shrink-0" />
+                                <span>{dealer.mobile}</span>
+                              </a>
+                            ) : (
+                              <span className="text-muted-foreground/40">—</span>
+                            )}
+                          </td>
+
+                          {/* Address */}
+                          <td className="py-4 px-3 text-muted-foreground text-xs align-top leading-relaxed">
+                            {dealer.address ? (
+                              <div className="flex items-start gap-1.5">
+                                <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                                <span>{dealer.address}</span>
+                              </div>
+                            ) : (
+                              <span className="text-muted-foreground/40">—</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Right Side: Frameless Clean Map of India matched to table height */}
+              <div className="lg:col-span-5 w-full h-full min-h-[450px]">
+                <div className="sticky top-28 h-full">
+                  <div
+                    id="india-dealer-map"
+                    className="w-full h-full min-h-[450px] rounded-2xl overflow-hidden shadow-lg z-10 relative bg-muted"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <BlurDivider />
+
+      {/* ── DEALER SECTION (SPLIT LAYOUT FORM) ── */}
       <section className="py-20 bg-background relative">
-        <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
           {/* Centered Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-16">
             <motion.div
@@ -594,169 +942,6 @@ export default function Dealer() {
             </div>
 
           </div>
-        </div>
-      </section>
-
-      <BlurDivider />
-
-      {/* ── AUTHORIZED DEALERS DIRECTORY ── */}
-      <section className="py-20 bg-muted/20 relative">
-        <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-          {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <motion.div
-              className="flex items-center justify-center gap-3 mb-4"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-            >
-              <div className="h-px w-10 bg-primary rounded-full" />
-              <p className="text-primary font-bold text-sm uppercase tracking-widest">
-                {dir.tag || "Authorized Network"}
-              </p>
-              <div className="h-px w-10 bg-primary rounded-full" />
-            </motion.div>
-            <motion.h2
-              className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              {dir.title || "Authorized Dealers & Locations"}
-            </motion.h2>
-            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
-              {dir.subtitle || "Explore our verified network of AutoNxt authorized dealership centers, sales partners, and service hubs across India."}
-            </p>
-          </div>
-
-          {/* Search & Filter Bar */}
-          <div className="flex flex-col md:flex-row gap-4 mb-8">
-            <div className="relative flex-1">
-              <Search className="w-5 h-5 text-muted-foreground absolute left-4 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder={dir.searchPlaceholder || "Search by dealer name, city, email, mobile or address..."}
-                className="w-full pl-11 pr-4 py-3 rounded-xl bg-card border border-border text-foreground placeholder:text-muted-foreground/60 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all shadow-sm"
-              />
-              {searchTerm && (
-                <button
-                  onClick={() => setSearchTerm("")}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            <div className="w-full md:w-64">
-              <select
-                value={selectedState}
-                onChange={(e) => setSelectedState(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-card border border-border text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all shadow-sm cursor-pointer"
-              >
-                <option value="ALL">{dir.allStates || "All States"}</option>
-                {uniqueStates.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Dealer Table / Cards */}
-          {filteredDealers.length === 0 ? (
-            <div className="bg-card rounded-2xl border border-border p-12 text-center max-w-lg mx-auto shadow-sm">
-              <Building2 className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
-              <h3 className="font-display text-lg font-bold text-foreground mb-2">
-                {dir.noResults || "No authorized dealers found matching your search."}
-              </h3>
-              <p className="text-muted-foreground text-sm mb-6">
-                Try searching for a different keyword or selecting "All States".
-              </p>
-              <button
-                onClick={() => {
-                  setSearchTerm("");
-                  setSelectedState("ALL");
-                }}
-                className="inline-flex items-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
-              >
-                {dir.resetSearch || "Reset Filters"}
-              </button>
-            </div>
-          ) : (
-            <div className="bg-card rounded-2xl border border-border shadow-lg overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm border-collapse min-w-[650px]">
-                  <thead>
-                    <tr className="bg-primary text-primary-foreground text-xs uppercase tracking-wider font-bold">
-                      <th className="py-4 px-5">{dir.dealerName || "Dealer Name"}</th>
-                      <th className="py-4 px-5">{dir.email || "Dealer E-Mail"}</th>
-                      <th className="py-4 px-5">{dir.mobile || "Dealer Mobile"}</th>
-                      <th className="py-4 px-5">{dir.address || "Address"}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/60">
-                    {filteredDealers.map((dealer) => (
-                      <tr
-                        key={dealer.id}
-                        className="hover:bg-muted/30 transition-colors group"
-                      >
-                        {/* Dealer Name */}
-                        <td className="py-4 px-5 font-bold text-foreground whitespace-nowrap">
-                          {dealer.dealerName}
-                        </td>
-
-                        {/* Email */}
-                        <td className="py-4 px-5 text-muted-foreground whitespace-nowrap">
-                          {dealer.email ? (
-                            <a
-                              href={`mailto:${dealer.email}`}
-                              className="inline-flex items-center gap-1.5 hover:text-primary transition-colors text-xs font-medium"
-                            >
-                              <Mail className="w-3.5 h-3.5 text-primary/70" />
-                              {dealer.email}
-                            </a>
-                          ) : (
-                            <span className="text-muted-foreground/40">—</span>
-                          )}
-                        </td>
-
-                        {/* Mobile */}
-                        <td className="py-4 px-5 text-muted-foreground whitespace-nowrap">
-                          {dealer.mobile ? (
-                            <a
-                              href={`tel:${dealer.mobile}`}
-                              className="inline-flex items-center gap-1.5 hover:text-primary transition-colors text-xs font-medium"
-                            >
-                              <Phone className="w-3.5 h-3.5 text-primary/70" />
-                              {dealer.mobile}
-                            </a>
-                          ) : (
-                            <span className="text-muted-foreground/40">—</span>
-                          )}
-                        </td>
-
-                        {/* Address */}
-                        <td className="py-4 px-5 text-muted-foreground text-xs min-w-[280px] leading-relaxed">
-                          {dealer.address ? (
-                            <div className="flex items-start gap-1.5">
-                              <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                              <span>{dealer.address}</span>
-                            </div>
-                          ) : (
-                            <span className="text-muted-foreground/40">—</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
         </div>
       </section>
     </div>
