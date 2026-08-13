@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
   Send,
@@ -17,6 +17,7 @@ import {
   GraduationCap,
   Megaphone,
   TrendingUp,
+  Search,
 } from "lucide-react";
 import { submitBooking } from "../api/bookings";
 import { useLang } from "@/contexts/LanguageContext";
@@ -28,13 +29,127 @@ import {
 } from "@/lib/schema";
 import { BlurDivider } from "@/components/ui/blur-divider";
 
+interface AuthorizedDealer {
+  id: string;
+  dacNumber: string;
+  dealerName: string;
+  email: string;
+  mobile: string;
+  gstNo: string;
+  pan: string;
+  address: string;
+  state: string;
+}
+
+const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
+  {
+    id: "4",
+    dacNumber: "HR51DAC12160C20250006",
+    dealerName: "COMPAGE AUTOMANTION SYSTEM",
+    email: "AKSHAY@COMPAGEAUTO.COM",
+    mobile: "9899221959",
+    gstNo: "06AAACC3923F1Z4",
+    pan: "AAACC3923F",
+    address: "PLOT NO. 20-21, SECTOR 12, NEW DLF INDUSTRIAL AREA, Haryana, Faridabad, 121003",
+    state: "Haryana",
+  },
+  {
+    id: "5",
+    dacNumber: "BR1DAC12160C20250007",
+    dealerName: "KISAN KALYAN ENTERPRISES",
+    email: "KISANKALYANENTERPRISES1@GMAIL.COM",
+    mobile: "9296541529",
+    gstNo: "10AAYFK4933A1ZJ",
+    pan: "AAYFK4933A",
+    address: "SHOP 02, MORE HOUSE GROUND FLOOR, COURT AREA, OPP RAYMOND, BARH, PATNA, Bihar, Patna, 803213",
+    state: "Bihar",
+  },
+  {
+    id: "6",
+    dacNumber: "HR5DAC12160C20260008",
+    dealerName: "SS CORPORATION",
+    email: "SONUBRIGHU@GMAIL.COM",
+    mobile: "9813068759",
+    gstNo: "06BCRPK5432Q1ZW",
+    pan: "BCRPK5432Q",
+    address: "KHATAUNI NO 5152, KHEWAT NO 3262, N, NAMESTEY CHOWK, KARNAL, HARYANA, Haryana, Karnal, 132001",
+    state: "Haryana",
+  },
+  {
+    id: "7",
+    dacNumber: "MH15DAC12160C20260009",
+    dealerName: "SAI SEEMA AUTOMOTIVE",
+    email: "SAISEEMAAUTOMOTIVE@GMAIL.COM",
+    mobile: "9167623760",
+    gstNo: "27AXRPS5192B1Z0",
+    pan: "AXRPS5192B",
+    address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
+    state: "Maharashtra",
+  },
+  {
+    id: "8",
+    dacNumber: "MH41DAC12160C20260010",
+    dealerName: "SAI SEEMA AUTOMOTIVE",
+    email: "SAISEEMAAUTOMOTIVE@GMAIL.COM",
+    mobile: "9422262186",
+    gstNo: "27AXRPS5192B1Z0",
+    pan: "AXRPS5192B",
+    address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
+    state: "Maharashtra",
+  },
+];
+
 export default function Dealer() {
   const { t, lang } = useLang();
   const dp = t.dealerPage;
+  const dir = dp.directory || {};
+
+  const activeDealers: AuthorizedDealer[] = useMemo(() => {
+    const localizedList = dir.dealers || [];
+    return AUTHORIZED_DEALERS.map((base) => {
+      const loc = localizedList.find((item: any) => item.id === base.id);
+      return {
+        ...base,
+        dealerName: loc?.dealerName || base.dealerName,
+        address: loc?.address || base.address,
+        state: loc?.state || base.state,
+      };
+    });
+  }, [dir.dealers]);
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedState, setSelectedState] = useState("ALL");
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const uniqueStates = useMemo(() => {
+    const states = activeDealers.map((d) => d.state).filter(Boolean);
+    return Array.from(new Set(states)).sort();
+  }, [activeDealers]);
+
+  const filteredDealers = useMemo(() => {
+    return activeDealers.filter((dealer) => {
+      const matchState =
+        selectedState === "ALL" ||
+        dealer.state.toLowerCase() === selectedState.toLowerCase();
+
+      const term = searchTerm.toLowerCase().trim();
+      if (!term) return matchState;
+
+      const matchText =
+        dealer.dacNumber.toLowerCase().includes(term) ||
+        dealer.dealerName.toLowerCase().includes(term) ||
+        dealer.email.toLowerCase().includes(term) ||
+        dealer.mobile.includes(term) ||
+        dealer.gstNo.toLowerCase().includes(term) ||
+        dealer.pan.toLowerCase().includes(term) ||
+        dealer.address.toLowerCase().includes(term);
+
+      return matchState && matchText;
+    });
+  }, [activeDealers, searchTerm, selectedState]);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -479,6 +594,169 @@ export default function Dealer() {
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <BlurDivider />
+
+      {/* ── AUTHORIZED DEALERS DIRECTORY ── */}
+      <section className="py-20 bg-muted/20 relative">
+        <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <motion.div
+              className="flex items-center justify-center gap-3 mb-4"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+            >
+              <div className="h-px w-10 bg-primary rounded-full" />
+              <p className="text-primary font-bold text-sm uppercase tracking-widest">
+                {dir.tag || "Authorized Network"}
+              </p>
+              <div className="h-px w-10 bg-primary rounded-full" />
+            </motion.div>
+            <motion.h2
+              className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              {dir.title || "Authorized Dealers & Locations"}
+            </motion.h2>
+            <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+              {dir.subtitle || "Explore our verified network of AutoNxt authorized dealership centers, sales partners, and service hubs across India."}
+            </p>
+          </div>
+
+          {/* Search & Filter Bar */}
+          <div className="flex flex-col md:flex-row gap-4 mb-8">
+            <div className="relative flex-1">
+              <Search className="w-5 h-5 text-muted-foreground absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder={dir.searchPlaceholder || "Search by dealer name, city, email, mobile or address..."}
+                className="w-full pl-11 pr-4 py-3 rounded-xl bg-card border border-border text-foreground placeholder:text-muted-foreground/60 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all shadow-sm"
+              />
+              {searchTerm && (
+                <button
+                  onClick={() => setSearchTerm("")}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            <div className="w-full md:w-64">
+              <select
+                value={selectedState}
+                onChange={(e) => setSelectedState(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl bg-card border border-border text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition-all shadow-sm cursor-pointer"
+              >
+                <option value="ALL">{dir.allStates || "All States"}</option>
+                {uniqueStates.map((st) => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Dealer Table / Cards */}
+          {filteredDealers.length === 0 ? (
+            <div className="bg-card rounded-2xl border border-border p-12 text-center max-w-lg mx-auto shadow-sm">
+              <Building2 className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
+              <h3 className="font-display text-lg font-bold text-foreground mb-2">
+                {dir.noResults || "No authorized dealers found matching your search."}
+              </h3>
+              <p className="text-muted-foreground text-sm mb-6">
+                Try searching for a different keyword or selecting "All States".
+              </p>
+              <button
+                onClick={() => {
+                  setSearchTerm("");
+                  setSelectedState("ALL");
+                }}
+                className="inline-flex items-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer"
+              >
+                {dir.resetSearch || "Reset Filters"}
+              </button>
+            </div>
+          ) : (
+            <div className="bg-card rounded-2xl border border-border shadow-lg overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm border-collapse min-w-[650px]">
+                  <thead>
+                    <tr className="bg-primary text-primary-foreground text-xs uppercase tracking-wider font-bold">
+                      <th className="py-4 px-5">{dir.dealerName || "Dealer Name"}</th>
+                      <th className="py-4 px-5">{dir.email || "Dealer E-Mail"}</th>
+                      <th className="py-4 px-5">{dir.mobile || "Dealer Mobile"}</th>
+                      <th className="py-4 px-5">{dir.address || "Address"}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/60">
+                    {filteredDealers.map((dealer) => (
+                      <tr
+                        key={dealer.id}
+                        className="hover:bg-muted/30 transition-colors group"
+                      >
+                        {/* Dealer Name */}
+                        <td className="py-4 px-5 font-bold text-foreground whitespace-nowrap">
+                          {dealer.dealerName}
+                        </td>
+
+                        {/* Email */}
+                        <td className="py-4 px-5 text-muted-foreground whitespace-nowrap">
+                          {dealer.email ? (
+                            <a
+                              href={`mailto:${dealer.email}`}
+                              className="inline-flex items-center gap-1.5 hover:text-primary transition-colors text-xs font-medium"
+                            >
+                              <Mail className="w-3.5 h-3.5 text-primary/70" />
+                              {dealer.email}
+                            </a>
+                          ) : (
+                            <span className="text-muted-foreground/40">—</span>
+                          )}
+                        </td>
+
+                        {/* Mobile */}
+                        <td className="py-4 px-5 text-muted-foreground whitespace-nowrap">
+                          {dealer.mobile ? (
+                            <a
+                              href={`tel:${dealer.mobile}`}
+                              className="inline-flex items-center gap-1.5 hover:text-primary transition-colors text-xs font-medium"
+                            >
+                              <Phone className="w-3.5 h-3.5 text-primary/70" />
+                              {dealer.mobile}
+                            </a>
+                          ) : (
+                            <span className="text-muted-foreground/40">—</span>
+                          )}
+                        </td>
+
+                        {/* Address */}
+                        <td className="py-4 px-5 text-muted-foreground text-xs min-w-[280px] leading-relaxed">
+                          {dealer.address ? (
+                            <div className="flex items-start gap-1.5">
+                              <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                              <span>{dealer.address}</span>
+                            </div>
+                          ) : (
+                            <span className="text-muted-foreground/40">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </div>

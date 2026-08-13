@@ -2182,6 +2182,54 @@ Google Play developer: autonxtdeveloper`,
       "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
       "Uttar Pradesh", "Uttarakhand", "West Bengal",
       "Delhi", "Jammu & Kashmir", "Ladakh", "Puducherry", "Chandigarh"
-    ]
+    ],
+    directory: {
+      tag: "Authorized Network",
+      title: "Authorized Dealers & Locations",
+      subtitle: "Explore our verified network of AutoNxt authorized dealership centers, sales partners, and service hubs across India.",
+      searchPlaceholder: "Search by dealer name, city, email, mobile or address...",
+      allStates: "All States",
+      dacNumber: "DAC Number",
+      dealerName: "Dealer Name",
+      email: "Dealer E-Mail",
+      mobile: "Dealer Mobile",
+      gstNo: "Dealer GST No",
+      panNo: "Dealer PAN",
+      address: "Address",
+      noResults: "No authorized dealers found matching your search.",
+      resetSearch: "Reset Filters",
+      dealers: [
+        {
+          id: "4",
+          dealerName: "COMPAGE AUTOMANTION SYSTEM",
+          address: "PLOT NO. 20-21, SECTOR 12, NEW DLF INDUSTRIAL AREA, Haryana, Faridabad, 121003",
+          state: "Haryana"
+        },
+        {
+          id: "5",
+          dealerName: "KISAN KALYAN ENTERPRISES",
+          address: "SHOP 02, MORE HOUSE GROUND FLOOR, COURT AREA, OPP RAYMOND, BARH, PATNA, Bihar, Patna, 803213",
+          state: "Bihar"
+        },
+        {
+          id: "6",
+          dealerName: "SS CORPORATION",
+          address: "KHATAUNI NO 5152, KHEWAT NO 3262, N, NAMESTEY CHOWK, KARNAL, HARYANA, Haryana, Karnal, 132001",
+          state: "Haryana"
+        },
+        {
+          id: "7",
+          dealerName: "SAI SEEMA AUTOMOTIVE",
+          address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
+          state: "Maharashtra"
+        },
+        {
+          id: "8",
+          dealerName: "SAI SEEMA AUTOMOTIVE",
+          address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
+          state: "Maharashtra"
+        }
+      ]
+    }
   }
 };
