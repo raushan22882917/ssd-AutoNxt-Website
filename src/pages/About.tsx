@@ -20,28 +20,6 @@ import {
 import { BlurDivider } from "@/components/ui/blur-divider"
 
 
-// Team
-const kaustubhImg   = "/images/team/kaustubh.png"
-const pankajImg     = "/images/team/pankaj.jpg"
-const harikishan    = "/images/team/harikishan.jpg"
-const sudiptoImg    = "/images/team/sudipto.jpg"
-const vamsiImg      = "/images/team/vamsi.png"
-const dharmateja    = "/images/team/dharmateja.jpg"
-const tejashImg     = "/images/team/tejash.jpg"
-const siddhantImg   = "/images/team/siddhant.jpg"
-const saiImg        = "/images/team/sai.jpg"
-const ajinkyaImg    = "/images/team/ajinkya.jpg"
-const khushpreetImg = "/images/team/khushpreet.jpg"
-const shantanuImg   = "/images/team/shantanu.jpg"
-const swapneshImg   = "/images/team/swapnesh.jpg"
-const harendar      = "/images/team/harendar.jpg"
-const rajinder      = "/images/team/rajinder.jpg"
-
-// Advisors
-const ivRao      = "/images/team/iv-rao.jpg"
-const ashishImg  = "/images/team/ashish.jpg"
-const swadeepImg = "/images/team/swadeep.jpg"
-
 // Facility — garage-entry is the LCP image (6.7 MB → ~120 KB WebP)
 const facilityGarage = "/images/facility/garage-entry.jpg"
 const facilityLeft   = "/images/facility/left-wall.jpg"
@@ -143,30 +121,6 @@ export default function About() {
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [])
-
-  const teamFromT = t.aboutPage.team
-  const TEAM = [
-    { name: teamFromT[0].name,  role: teamFromT[0].role,  img: kaustubhImg,   bio: teamFromT[0].bio,  featured: true,  objectPosition: "top"     },
-    { name: teamFromT[1].name,  role: teamFromT[1].role,  img: pankajImg,     bio: teamFromT[1].bio,  featured: true,  objectPosition: "top"     },
-    { name: teamFromT[2].name,  role: teamFromT[2].role,  img: harikishan,    bio: teamFromT[2].bio,  objectPosition: "top"                       },
-    { name: teamFromT[3].name,  role: teamFromT[3].role,  img: sudiptoImg,    bio: teamFromT[3].bio,  objectPosition: "top"                       },
-    { name: teamFromT[4].name,  role: teamFromT[4].role,  img: vamsiImg,      bio: teamFromT[4].bio,  objectPosition: "30% 30%"                   },
-    { name: teamFromT[5].name,  role: teamFromT[5].role,  img: dharmateja,    bio: teamFromT[5].bio,  objectPosition: "top"                       },
-    { name: teamFromT[6].name,  role: teamFromT[6].role,  img: tejashImg,     bio: teamFromT[6].bio,  objectPosition: "30% 70%"                   },
-    { name: teamFromT[7].name,  role: teamFromT[7].role,  img: siddhantImg,   bio: teamFromT[7].bio,  objectPosition: "top"                       },
-    { name: teamFromT[8].name,  role: teamFromT[8].role,  img: saiImg,        bio: teamFromT[8].bio,  objectPosition: "top"                       },
-    { name: teamFromT[9].name,  role: teamFromT[9].role,  img: ajinkyaImg,    bio: teamFromT[9].bio,  objectPosition: "top"                       },
-    { name: teamFromT[10].name, role: teamFromT[10].role, img: khushpreetImg, bio: teamFromT[10].bio, objectPosition: "top"                       },
-    { name: teamFromT[11].name, role: teamFromT[11].role, img: swapneshImg,   bio: teamFromT[11].bio, objectPosition: "100% 20%"                  },
-    { name: teamFromT[12].name, role: teamFromT[12].role, img: rajinder,      bio: teamFromT[12].bio, objectPosition: "top"                       },
-  ]
-
-  const advisorsFromT = t.aboutPage.advisors
-  const ADVISORS = [
-    { name: advisorsFromT[0].name, role: advisorsFromT[0].role, img: ivRao,      bio: advisorsFromT[0].bio, objectPosition: "top" },
-    { name: advisorsFromT[1].name, role: advisorsFromT[1].role, img: ashishImg,  bio: advisorsFromT[1].bio, objectPosition: "top" },
-    { name: advisorsFromT[2].name, role: advisorsFromT[2].role, img: swadeepImg, bio: advisorsFromT[2].bio, objectPosition: "top" },
-  ]
 
   const journeyFromT = t.aboutPage.journey
   const JOURNEY = [
@@ -794,183 +748,30 @@ export default function About() {
 
       <BlurDivider />
 
-      {/* ── TEAM ── */}
-      <section className="pt-5 pb-10 md:pt-12 md:pb-24 bg-background">
+      {/* ── OUR TEAM DISCOVERY BANNER ── */}
+      <section className="pt-5 pb-10 md:pt-12 md:pb-20 bg-muted/20 relative">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <motion.div
-              className="flex items-center justify-center gap-3 mb-4"
-              initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-            >
-              <div className="h-px w-10 bg-primary rounded-full" />
-              <p className="text-primary font-bold text-sm uppercase tracking-widest">{t.about.teamTag}</p>
-              <div className="h-px w-10 bg-primary rounded-full" />
-            </motion.div>
-            <motion.h2
-              className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3"
-              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            >
-              {t.about.teamTitle}
-            </motion.h2>
-            <motion.p
-              className="text-muted-foreground"
-              initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-            >
-              {t.about.teamDesc}
-            </motion.p>
-          </div>
-
-          {/* Featured leaders */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-14">
-            {TEAM.filter(m => m.featured).map((member, i) => (
-              <motion.div
-                key={i}
-                className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-2xl transition-all duration-300"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.3 }}
-                data-testid={`team-featured-${i}`}
-              >
-                <div className="relative w-full aspect-[3/4] overflow-hidden bg-muted">
-                  <OptimizedImg
-                    src={member.img}
-                    alt={member.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    style={{ objectPosition: member.objectPosition ?? "top center" }}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <span className="inline-block bg-primary/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
-                      {member.role}
-                    </span>
-                    <h3 className="font-display font-bold text-white text-xl">{member.name}</h3>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">{member.bio}</p>
-                  <a
-                    href="https://www.linkedin.com/company/autonxt-automation"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-[#0A66C2] hover:bg-[#004182] px-4 py-2 rounded-full transition-colors"
-                  >
-                    <Linkedin className="w-3 h-3" /> {t.aboutPage.connectLinkedIn}
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Rest of the team */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 items-stretch">
-            {TEAM.filter(m => !m.featured).map((member, i) => (
-              <motion.div
-                key={i}
-                className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all duration-300 will-change-transform flex flex-col"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (i % 4) * 0.06 }}
-                data-testid={`team-member-${i}`}
-              >
-                <div className="relative w-full aspect-square overflow-hidden bg-muted">
-                  <OptimizedImg
-                    src={member.img}
-                    alt={member.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    style={{ objectPosition: member.objectPosition ?? "top center" }}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                </div>
-                <div className="p-3 flex flex-col">
-                  <h3 className="font-bold text-foreground text-sm leading-tight mb-1 group-hover:text-primary transition-colors">{member.name}</h3>
-                  <p className="text-primary text-[10px] font-semibold uppercase tracking-widest mb-2">{member.role}</p>
-                  <p className="text-muted-foreground text-[11px] leading-relaxed mb-3 flex-1">{member.bio}</p>
-                  <div>
-                    <a
-                      href="https://www.linkedin.com/company/autonxt-automation"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#0A66C2] border border-[#0A66C2]/30 hover:bg-[#0A66C2] hover:text-white px-2.5 py-1 rounded-full transition-colors"
-                    >
-                      <Linkedin className="w-2.5 h-2.5" /> {t.about.connect}
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <BlurDivider />
-
-      {/* ── ADVISORS ── */}
-      <section className="pt-5 pb-10 md:pt-12 md:pb-24 bg-muted/40 border-t border-border">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <motion.div
-              className="flex items-center justify-center gap-3 mb-4"
-              initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-            >
-              <div className="h-px w-10 bg-primary rounded-full" />
-              <p className="text-primary font-bold text-sm uppercase tracking-widest">{t.about.advisorsTag}</p>
-              <div className="h-px w-10 bg-primary rounded-full" />
-            </motion.div>
-            <motion.h2
-              className="font-display text-3xl md:text-4xl font-bold text-foreground"
-              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            >
-              {t.about.advisorsTitle}
-            </motion.h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {ADVISORS.map((a, i) => (
-              <motion.div
-                key={i}
-                className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-xl transition-all duration-300"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                data-testid={`advisor-${i}`}
-              >
-                <div className="relative w-full aspect-[3/4] overflow-hidden bg-muted">
-                  <OptimizedImg
-                    src={a.img}
-                    alt={a.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    style={{ objectPosition: a.objectPosition ?? "top center" }}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-4 left-4">
-                    <span className="inline-block bg-accent/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-1.5">
-                      {a.role}
-                    </span>
-                    <h3 className="font-display font-bold text-white text-lg">{a.name}</h3>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">{a.bio}</p>
-                  <a
-                    href="https://www.linkedin.com/company/autonxt-automation"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-[#0A66C2] hover:bg-[#004182] px-4 py-2 rounded-full transition-colors"
-                  >
-                    <Linkedin className="w-3 h-3" /> {t.aboutPage.connectLinkedIn}
-                  </a>
-                </div>
-              </motion.div>
-            ))}
+          <div className="bg-card border border-border rounded-3xl p-8 md:p-12 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
+            <div className="space-y-3 text-center md:text-left max-w-xl">
+              <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-3.5 py-1 text-primary text-xs font-bold uppercase tracking-widest">
+                <Users className="w-3.5 h-3.5" />
+                <span>AutoNxt Innovators</span>
+              </div>
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
+                Meet Our Leadership & Engineering Team
+              </h2>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                Discover the visionary founders, powertrain innovators, robotics specialists, and advisory leaders driving the future of electric agricultural mobility.
+              </p>
+            </div>
+            <div className="flex-shrink-0">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl px-7 h-12 shadow-lg shadow-primary/20">
+                <Link href="/team/">
+                  <span>Explore Team</span>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

@@ -251,7 +251,6 @@ Every AutoNXT tractor contains a smart Vehicle Control Unit (VCU) connected to t
   * Vamsi Atluri (Lead Mechanical Design Engineer)
   * Dr. Dharmateja Adapa (Lead Robotics Engineer)
   * Tejesh Madireddy (Lead Embedded Engineer)
-  * Siddhant Singhal (Lead Software Developer)
 
 ---
 

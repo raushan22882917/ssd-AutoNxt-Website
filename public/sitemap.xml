@@ -177,6 +177,33 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/industry/metal/" />
   </url>
   <url>
+    <loc>https://www.autonxt.in/team/</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/team/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/team/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/team/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/team/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/team/" />
+  </url>
+  <url>
+    <loc>https://www.autonxt.in/team/kaustubh-dhonde/</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/team/kaustubh-dhonde/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/team/kaustubh-dhonde/" />
+  </url>
+  <url>
+    <loc>https://www.autonxt.in/team/pankaj-goyal/</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/team/pankaj-goyal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/team/pankaj-goyal/" />
+  </url>
+  <url>
     <loc>https://www.autonxt.in/about/</loc>
     <lastmod>2026-07-20</lastmod>
     <changefreq>monthly</changefreq>

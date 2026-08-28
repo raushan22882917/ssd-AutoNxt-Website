@@ -11,6 +11,10 @@ export interface OptimizedImgProps
   /** Accessible alt text — always required. */
   alt: string
   /**
+   * If true, prevents automatic conversion to .webp and uses the original format (.jpg/.png).
+   */
+  disableWebp?: boolean
+  /**
    * Native fetchpriority attribute. Set to "high" on the LCP image.
    * Omitted from React's types but supported in all modern browsers.
    */
@@ -18,9 +22,9 @@ export interface OptimizedImgProps
 }
 
 const OptimizedImg = React.forwardRef<HTMLImageElement, OptimizedImgProps>(
-  ({ src, alt, fetchpriority, className, onError, ...rest }, ref) => {
+  ({ src, alt, disableWebp = false, fetchpriority, className, onError, ...rest }, ref) => {
     const isRemote = src.startsWith("http://") || src.startsWith("https://") || src.startsWith("//")
-    const webpSrc = isRemote ? src : src.replace(/\.(jpe?g|png)$/i, ".webp")
+    const webpSrc = (isRemote || disableWebp) ? src : src.replace(/\.(jpe?g|png)$/i, ".webp")
     const [activeSrc, setActiveSrc] = React.useState(webpSrc)
     const triedFallback = React.useRef(false)
 

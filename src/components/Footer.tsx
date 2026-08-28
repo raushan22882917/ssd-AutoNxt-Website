@@ -28,6 +28,7 @@ export default function Footer() {
 
   const companyLinksDesktop = [
     { href: "/about/", label: t.nav.about },
+    { href: "/team/", label: t.nav.team },
     { href: "/industry/", label: t.nav.industry },
     { href: "/contribution/", label: t.nav.contribution },
     { href: "/dealer/", label: t.nav.dealer },
@@ -37,11 +38,12 @@ export default function Footer() {
   ];
 
   const companyLinksMobile = [
+    { href: "/about/", label: t.nav.about },
+    { href: "/team/", label: t.nav.team },
     { href: "/industry/", label: t.nav.industry },
     { href: "/gallery/", label: t.nav.gallery },
     { href: "/contribution/", label: t.nav.contribution },
     { href: "/dealer/", label: t.nav.dealer },
-    { href: "/about/", label: t.nav.about },
     { href: "/news/", label: t.nav.news },
     { href: "/careers/", label: t.common.careers },
   ];

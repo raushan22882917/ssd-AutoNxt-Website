@@ -6,7 +6,8 @@ export const en = {
     industry: "Industry",
     gallery: "Gallery",
     contribution: "Contribution",
-    dealer: "Become a Dealer",
+    dealer: "Sales Partners",
+    team: "Team",
     about: "About",
     bookNow: "Book Now",
     resources: "Resources",
@@ -1764,12 +1765,10 @@ Google Play developer: autonxtdeveloper`,
       { name: "Vamsi Atluri", role: "Lead Mechanical Design Engineer", bio: "Mechanical design innovator, crafting robust and efficient tractor structures for diverse agricultural needs." },
       { name: "Dr. Dharmateja Adapa", role: "Lead Robotics Engineer", bio: "Automation expert focused on integrating smart technologies for seamless and reliable tractor performance." },
       { name: "Tejesh Madireddy", role: "Lead Embedded Engineer", bio: "Leads embedded systems development, ensuring reliable and efficient hardware-software integration." },
-      { name: "Siddhant Singhal", role: "Lead Software Developer", bio: "Heads software development, building robust and scalable solutions for autonomous tractors." },
       { name: "Aswanth Mulupuri", role: "Robotics & Automation Engineer", bio: "Specialist in automation, developing advanced control systems for autonomous tractor operation." },
       { name: "Ajinkya Delvi", role: "Power Train Engineer", bio: "Works on power train systems, optimizing performance and efficiency." },
       { name: "Khushpreet Singh", role: "Testing & Validation Engineer", bio: "Responsible for rigorous testing and validation, guaranteeing the reliability and safety of our products." },
-      { name: "Swapnesh Jahagirdar", role: "Business Development Manager", bio: "Focused on identifying new opportunities and fostering relationships to accelerate company expansion." },
-      { name: "Rajinder Parkash Sharma", role: "Plant Manager", bio: "Oversees manufacturing operations, ensuring quality and efficiency in every tractor produced." }
+      { name: "Swapnesh Jahagirdar", role: "Business Development Manager", bio: "Focused on identifying new opportunities and fostering relationships to accelerate company expansion." }
     ],
     advisors: [
       { name: "IV-Rao", role: "Senior Advisor", bio: "Together, we challenge ourselves for a better tomorrow through meaningful designs and lasting relevance." },
@@ -2118,60 +2117,80 @@ Google Play developer: autonxtdeveloper`,
     ]
   },
 
-  // Dealer Page
+  // Dealer Page (Sales Partners)
   dealerPage: {
-    metaTitle: "Become a Dealer | AutoNxt Electric Tractors",
-    metaDescription: "Apply to become an authorized AutoNxt electric tractor dealer. Exclusive territory, training, marketing support, and competitive margins.",
-    badge: "Dealer Program",
-    title: "Partner with",
-    titleHighlight: "AutoNxt",
-    subtitle: "Join India's leading electric tractor revolution. Become an authorized AutoNxt dealer and build a profitable, future-ready business in the fast-growing EV agriculture sector.",
+    metaTitle: "Sales Partners & Dealer Network | AutoNxt Electric Tractors",
+    metaDescription: "Explore AutoNxt authorised sales partners, dealer profiles, work showcase across India, and apply to become an official AutoNxt Sales Partner.",
+    badge: "Sales Partner Program",
+    title: "Become an AutoNxt",
+    titleHighlight: "Sales Partner",
+    subtitle: "Join India's leading electric tractor revolution. Explore our nationwide sales partner network, dealer profiles, partner achievements, and apply to become an authorized sales & service partner.",
+    mapSection: {
+      badge: "Nationwide Network",
+      title: "AutoNxt Market Presence Across India",
+      subtitle: "Our authorized sales partners, experience centers, and 3S service hubs are operational across major agricultural and industrial centers.",
+      stats: [
+        { value: "25+", label: "Active Dealership Outlets" },
+        { value: "15+", label: "States Covered" },
+        { value: "100%", label: "3S Service Backing" },
+        { value: "500+", label: "Charging Network Points" }
+      ]
+    },
+    profilesSection: {
+      badge: "Dealer Network",
+      title: "Our Authorised Sales Partners & Work Showcase",
+      subtitle: "Discover our trusted dealership profiles, regional coverage, and their landmark work in bringing electric tractors to Indian farms and industries.",
+      searchPlaceholder: "Search by dealer name, city, state, or work...",
+      filterAll: "All States",
+      contactDealer: "Contact Partner",
+      viewWork: "View Achievements",
+    },
     benefits: {
-      title: "Why Become an AutoNxt Dealer?",
+      title: "Why Partner with AutoNxt?",
       subtitle: "Unlock exclusive advantages and grow with India's pioneering electric tractor brand.",
       items: [
         {
-          title: "Exclusive Territory",
-          description: "Get dedicated regional rights with no overlapping dealerships, ensuring maximum market potential in your area."
+          title: "Exclusive Territory Rights",
+          description: "Get dedicated regional sales rights with zero overlapping dealerships, ensuring maximum market potential in your territory."
         },
         {
           title: "Training & Certification",
-          description: "Comprehensive product, sales, and service training programs to equip your team with expert-level knowledge."
+          description: "Comprehensive product, technical, sales, and service training programs to equip your team with expert EV knowledge."
         },
         {
-          title: "Marketing Support",
-          description: "Co-branded marketing materials, digital campaigns, and event support to drive leads and brand visibility in your region."
+          title: "Marketing & Lead Support",
+          description: "Co-branded marketing collateral, digital lead generation campaigns, and exhibition support to drive customers to your showroom."
         },
         {
-          title: "Competitive Margins",
-          description: "Attractive dealer margins and volume-based incentive programs designed to maximize your profitability."
+          title: "High Margins & Incentives",
+          description: "Attractive dealer margins on tractor sales, spare parts, and volume-based performance bonuses designed for high ROI."
         }
       ]
     },
     form: {
-      title: "Apply to Become a Dealer",
-      subtitle: "Fill out the form below and our partnership team will get in touch with you within 48 hours.",
+      title: "Apply to Become a Sales Partner",
+      subtitle: "Fill out the application below and our partnership team will get in touch with you within 24–48 hours.",
       name: "Full Name",
       namePlaceholder: "Enter your full name",
       email: "Email Address",
       emailPlaceholder: "you@company.com",
       phone: "Phone Number",
       phonePlaceholder: "+91 98765 43210",
-      company: "Company / Business Name",
-      companyPlaceholder: "Your business or company name",
-      city: "City / Region",
-      cityPlaceholder: "e.g. Pune, Maharashtra",
+      company: "Business / Firm Name",
+      companyPlaceholder: "Your firm or dealership name",
+      city: "City / District",
+      cityPlaceholder: "e.g. Satara, Nashik, Ludhiana",
       state: "State",
       statePlaceholder: "Select your state",
-      experience: "Dealership Experience",
-      experiencePlaceholder: "e.g. 5 years in automobile dealership",
-      message: "Why do you want to become an AutoNxt dealer?",
-      messagePlaceholder: "Tell us about your interest, existing infrastructure, and what excites you about electric tractors...",
-      submit: "Submit Application",
-      submitting: "Submitting...",
-      successTitle: "Application Submitted!",
-      successMessage: "Thank you for your interest in becoming an AutoNxt dealer. Our partnership team will review your application and contact you within 48 hours.",
-      errorMessage: "Something went wrong. Please try again or contact us directly.",
+      experience: "Current Business / Dealership Experience",
+      experiencePlaceholder: "e.g. 5+ years in auto / agri machinery sales",
+      message: "Why do you want to become an AutoNxt Sales Partner?",
+      messagePlaceholder: "Describe your showroom/workshop facility, team size, and commercial vision for EV tractors in your region...",
+      submit: "Submit Sales Partner Application",
+      submitting: "Submitting Application...",
+      successTitle: "Sales Partner Application Submitted!",
+      successMessage: "Thank you for your interest in partnering with AutoNxt. Our Sales Partner Onboarding team will review your application and contact you within 48 hours.",
+      errorMessage: "Something went wrong while submitting. Please try again or contact us directly.",
       submitAnother: "Submit Another Application"
     },
     states: [
@@ -2231,5 +2250,128 @@ Google Play developer: autonxtdeveloper`,
         }
       ]
     }
+  },
+
+  // Team Page
+  teamPage: {
+    metaTitle: "Our Team & Leadership | AutoNxt Electric Tractors",
+    metaDescription: "Meet the engineers, innovators, and leaders driving India's first electric and autonomous tractor technology at AutoNxt Automation.",
+    badge: "Our Innovators",
+    title: "Meet the Minds Behind",
+    titleHighlight: "AutoNxt",
+    subtitle: "A multidisciplinary team of visionary leaders, mechanical engineers, powertrain experts, robotics specialists, and agricultural technologists electrifying Indian mobility.",
+    stats: [
+      { value: "150+", label: "Passionate Innovators" },
+      { value: "10+", label: "Engineering Disciplines" },
+      { value: "50+", label: "Patents & Certifications" },
+      { value: "100%", label: "Indigenous Innovation" }
+    ],
+    categories: {
+      all: "All Members",
+      leadership: "Leadership",
+      powertrain: "Powertrain & Battery",
+      robotics: "Robotics & Software",
+      manufacturing: "Plant & Manufacturing",
+      advisors: "Advisory Board"
+    },
+    leadershipTitle: "Executive Leadership",
+    leadershipSubtitle: "Guiding AutoNxt with a bold vision for sustainable mechanization and an autonomous future.",
+    teamTitle: "Core Engineering & Operations",
+    teamSubtitle: "World-class talent designing, building, and perfecting high-torque electric tractors.",
+    advisorsTitle: "Strategic Advisory Board",
+    advisorsSubtitle: "Industry veterans and domain leaders steering AutoNxt toward global excellence.",
+    connectLinkedIn: "Connect on LinkedIn",
+    connect: "Connect",
+    ctaBadge: "Careers at AutoNxt",
+    ctaTitle: "Want to Build the Future of Electric Farming?",
+    ctaDesc: "Join a fast-growing team of innovators, thinkers, and builders. Explore open roles across engineering, operations, and software.",
+    ctaButton: "View Open Positions",
+    teamMembers: [
+      {
+        name: "Kaustubh Dhonde",
+        role: "Chief Executive Officer",
+        category: "leadership",
+        bio: "Visionary leader driving AutoNxt's mission to revolutionize agriculture with innovative electric vehicle solutions.",
+        featured: true
+      },
+      {
+        name: "Pankaj Goyal",
+        role: "Co-Founder & COO",
+        category: "leadership",
+        bio: "Operational strategist ensuring seamless execution and growth, overseeing day-to-day operations and partnerships.",
+        featured: true
+      },
+      {
+        name: "Hari Kishan",
+        role: "Plant Head",
+        category: "manufacturing",
+        bio: "Oversees plant operations, ensuring quality and efficiency in every tractor produced."
+      },
+      {
+        name: "Sudipto Deb",
+        role: "Lead Power Train Engineer",
+        category: "powertrain",
+        bio: "Expert in power electronics, responsible for designing and optimizing the electrical systems powering our tractors."
+      },
+      {
+        name: "Vamsi Atluri",
+        role: "Lead Mechanical Design Engineer",
+        category: "powertrain",
+        bio: "Mechanical design innovator, crafting robust and efficient tractor structures for diverse agricultural needs."
+      },
+      {
+        name: "Dr. Dharmateja Adapa",
+        role: "Lead Robotics Engineer",
+        category: "robotics",
+        bio: "Automation expert focused on integrating smart technologies for seamless and reliable tractor performance."
+      },
+      {
+        name: "Tejesh Madireddy",
+        role: "Lead Embedded Engineer",
+        category: "robotics",
+        bio: "Leads embedded systems development, ensuring reliable and efficient hardware-software integration."
+      },
+      {
+        name: "Aswanth Mulupuri",
+        role: "Robotics & Automation Engineer",
+        category: "robotics",
+        bio: "Specialist in automation, developing advanced control systems for autonomous tractor operation."
+      },
+      {
+        name: "Ajinkya Delvi",
+        role: "Power Train Engineer",
+        category: "powertrain",
+        bio: "Works on power train systems, optimizing performance and efficiency."
+      },
+      {
+        name: "Khushpreet Singh",
+        role: "Testing & Validation Engineer",
+        category: "manufacturing",
+        bio: "Responsible for rigorous testing and validation, guaranteeing the reliability and safety of our products."
+      },
+      {
+        name: "Swapnesh Jahagirdar",
+        role: "Business Development Manager",
+        category: "manufacturing",
+        bio: "Focused on identifying new opportunities and fostering relationships to accelerate company expansion."
+      }
+    ],
+    advisorsList: [
+      {
+        name: "IV-Rao",
+        role: "Senior Advisor",
+        bio: "Former Executive Advisor & Engineering Head at Maruti Suzuki. Guiding AutoNxt in automotive architecture, systems engineering, and mass-market scalability."
+      },
+      {
+        name: "Ashish Mehta",
+        role: "Financial Advisor",
+        bio: "Veteran financial strategist advising on capital allocation, venture scale, and sustainable commercial expansion."
+      },
+      {
+        name: "Swadeep Pillarisetti",
+        role: "Strategy Consultant",
+        bio: "Global strategy expert helping accelerate product-market fit, enterprise sales pipelines, and high-impact partnerships."
+      }
+    ]
   }
 };

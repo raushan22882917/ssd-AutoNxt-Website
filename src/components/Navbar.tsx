@@ -65,6 +65,7 @@ export default function Navbar() {
     { name: t.nav.gallery, href: "/gallery/" },
     { name: t.nav.contribution, href: "/contribution/" },
     { name: t.nav.dealer, href: "/dealer/" },
+    { name: t.nav.team, href: "/team/" },
     { name: t.nav.about, href: "/about/" },
   ];
 
@@ -72,7 +73,7 @@ export default function Navbar() {
 
   const activeIndex = navLinks.findIndex(link => link.href === location || link.href.slice(0, -1) === location);
   const isResourcesActive = ["/news", "/news/", "/blog", "/blog/", "/ev-blog", "/ev-blog/"].includes(location);
-  const finalActiveIndex = isResourcesActive ? 7 : activeIndex;
+  const finalActiveIndex = isResourcesActive ? 8 : activeIndex;
 
   const showUnderlineForIndex = (index: number) => {
     return hoveredIndex !== null ? hoveredIndex === index : finalActiveIndex === index;
@@ -156,10 +157,10 @@ export default function Navbar() {
                 size="sm" 
                 className={cn(
                   "relative gap-1 text-sm h-12 px-3 transition-colors duration-300 hover:text-primary font-medium",
-                  showUnderlineForIndex(7) ? "text-primary font-semibold" : "text-foreground/70"
+                  showUnderlineForIndex(8) ? "text-primary font-semibold" : "text-foreground/70"
                 )}
                 data-testid="btn-resources"
-                onMouseEnter={() => setHoveredIndex(7)}
+                onMouseEnter={() => setHoveredIndex(8)}
               >
                 <span className="relative z-10 flex items-center gap-1">
                   {location === "/news"
@@ -171,7 +172,7 @@ export default function Navbar() {
                     : t.nav.resources}{" "}
                   <ChevronDown className="w-3.5 h-3.5" />
                 </span>
-                {showUnderlineForIndex(7) && (
+                {showUnderlineForIndex(8) && (
                   <motion.div
                     layoutId="navbar-underline"
                     className="absolute bottom-1.5 left-3 right-3 h-0.5 bg-primary"
@@ -219,17 +220,17 @@ export default function Navbar() {
                 size="sm" 
                 className={cn(
                   "relative gap-1.5 text-sm border-l border-border ml-1 pl-3 h-12 rounded-none transition-colors duration-300 hover:text-primary font-medium",
-                  showUnderlineForIndex(8) ? "text-primary font-semibold" : "text-foreground/70"
+                  showUnderlineForIndex(9) ? "text-primary font-semibold" : "text-foreground/70"
                 )} 
                 data-testid="btn-language"
-                onMouseEnter={() => setHoveredIndex(8)}
+                onMouseEnter={() => setHoveredIndex(9)}
               >
                 <span className="relative z-10 flex items-center gap-1.5">
                   <span className="text-base">{currentLang.flag}</span>
                   <span className="font-semibold text-xs tracking-wider">{currentLang.code.toUpperCase()}</span>
                   <ChevronDown className="w-3 h-3" />
                 </span>
-                {showUnderlineForIndex(8) && (
+                {showUnderlineForIndex(9) && (
                   <motion.div
                     layoutId="navbar-underline"
                     className="absolute bottom-1.5 left-3 right-3 h-0.5 bg-primary"
