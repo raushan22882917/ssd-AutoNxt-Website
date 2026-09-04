@@ -54,6 +54,8 @@ export default function Team() {
   const teamCategoryTabs = useMemo(() => [
     { key: "all", label: (tp.categories?.all || "ALL").toUpperCase() },
     { key: "leadership", label: (tp.categories?.leadership || "LEADERSHIP").toUpperCase() },
+    { key: "finance", label: (tp.categories?.finance || "FINANCE & STRATEGY").toUpperCase() },
+    { key: "sales", label: (tp.categories?.sales || "SALES TEAM").toUpperCase() },
     { key: "powertrain", label: (tp.categories?.powertrain || "POWERTRAIN & BATTERY").toUpperCase() },
     { key: "robotics", label: (tp.categories?.robotics || "ROBOTICS & SOFTWARE").toUpperCase() },
     { key: "manufacturing", label: (tp.categories?.manufacturing || "PLANT & MANUFACTURING").toUpperCase() },
@@ -85,8 +87,9 @@ export default function Team() {
       { name: t.nav.home, path: "/" },
       { name: t.nav.team || "Team", path: "/team/" },
     ]),
-    getPersonSchema("Kaustubh Dhonde", "Chief Executive Officer", "https://www.autonxt.in/images/team/kaustubh.png"),
-    getPersonSchema("Pankaj Goyal", "Co-Founder & COO", "https://www.autonxt.in/images/team/pankaj.png"),
+    getPersonSchema("Kaustubh Dhonde", "Chief Executive Officer", "https://www.autonxt.in/images/team/team/kaustubh.png"),
+    getPersonSchema("Pankaj Goyal", "Co-Founder & COO", "https://www.autonxt.in/images/team/team/pankaj.png"),
+    getPersonSchema("Gaurav Borkar", "Chief Financial Officer", "https://www.autonxt.in/images/team/team/gaurav.png"),
   ];
 
   return (
@@ -95,7 +98,7 @@ export default function Team() {
         title={tp.metaTitle}
         description={tp.metaDescription}
         url="/team"
-        image="/images/team/kaustubh.png"
+        image="/images/team/team/kaustubh.png"
         schema={teamSchemas}
       />
 

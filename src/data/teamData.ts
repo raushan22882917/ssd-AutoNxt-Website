@@ -2,7 +2,7 @@ export interface TeamMemberProfile {
   slug: string;
   name: string;
   role: string;
-  category: "leadership" | "powertrain" | "robotics" | "manufacturing" | "advisors";
+  category: "leadership" | "finance" | "sales" | "powertrain" | "robotics" | "manufacturing" | "advisors";
   categoryLabel: string;
   img: string;
   objectPosition?: string;
@@ -12,6 +12,8 @@ export interface TeamMemberProfile {
   fullBio: string[];
   linkedinUrl: string;
   highlights: string[];
+  qualification?: string;
+  email?: string;
   featured?: boolean;
 }
 
@@ -22,7 +24,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Chief Executive Officer",
     category: "leadership",
     categoryLabel: "Executive Leadership",
-    img: "/images/team/kaustubh.png",
+    email: "kaustubh@autonxt.in",
+    img: "/images/team/team/kaustubh.png",
     objectPosition: "50% 15%",
     location: "Thane, Maharashtra, India",
     expertise: ["EV Architecture", "Autonomous Systems", "Strategic Vision", "Venture Growth"],
@@ -46,7 +49,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Co-Founder & COO",
     category: "leadership",
     categoryLabel: "Executive Leadership",
-    img: "/images/team/pankaj.png",
+    email: "pankaj@autonxt.in",
+    img: "/images/team/team/pankaj.png",
     objectPosition: "50% 12%",
     location: "Thane, Maharashtra, India",
     expertise: ["Operations Strategy", "Manufacturing Scaling", "Supply Chain Resilience", "Institutional Alliances"],
@@ -65,12 +69,48 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     featured: true
   },
   {
+    slug: "gaurav-borkar",
+    name: "Gaurav Borkar",
+    role: "Chief Financial Officer",
+    category: "finance",
+    categoryLabel: "Finance & Strategy",
+    qualification: "MBA in Finance | CFA Level I",
+    email: "gaurav@autonxt.in",
+    img: "/images/team/team/gaurav.png",
+    objectPosition: "50% 15%",
+    location: "Thane, Maharashtra, India",
+    expertise: [
+      "Financial Strategy & Planning",
+      "Fundraising & Investor Relations",
+      "Corporate Finance & Treasury Management",
+      "Budgeting, MIS & Financial Reporting",
+      "Corporate Governance & Compliance",
+      "Internal Controls & Process Development"
+    ],
+    shortBio: "Seasoned finance professional and strategic business leader with extensive experience in financial management, fundraising, corporate governance, and operational excellence.",
+    fullBio: [
+      "Gaurav Borkar is a seasoned finance professional and strategic business leader with extensive experience in financial management, business strategy, fundraising, corporate governance, compliance, and operational excellence.",
+      "He holds an MBA in Finance and has successfully completed CFA Level I, reflecting his strong foundation in financial analysis, investment management, and corporate finance.",
+      "With extensive experience across finance and commercial functions, Gaurav has worked closely with leadership teams in building scalable financial systems, strengthening internal controls, managing financial planning and reporting, supporting fundraising initiatives, and driving strategic business decisions.",
+      "As the Chief Financial Officer at AutoNxt Automation Private Limited, Gaurav partners closely with the leadership team to shape the company's financial strategy, build strong governance frameworks, support strategic initiatives, and create scalable systems for sustainable growth.",
+      "Gaurav believes that the role of finance extends far beyond numbers. His approach combines financial discipline with commercial understanding and strategic thinking to enable better decisions and create long-term value for the organization and its stakeholders."
+    ],
+    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    highlights: [
+      "Holds an MBA in Finance & Completed CFA Level I",
+      "Architects Scalable Corporate Financial Systems & Governance Frameworks",
+      "Leads Strategic Capital Allocation, Treasury & Investor Relations"
+    ],
+    featured: true
+  },
+  {
     slug: "hari-kishan",
     name: "Hari Kishan",
     role: "Plant Head",
     category: "manufacturing",
     categoryLabel: "Plant & Manufacturing",
-    img: "/images/team/harikishan.jpg",
+    email: "hari@autonxt.in",
+    img: "/images/team/team/harikishan.jpg",
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Plant Operations", "Production Engineering", "Assembly Automation", "Quality Assurance"],
@@ -93,7 +133,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Lead Power Train Engineer",
     category: "powertrain",
     categoryLabel: "Powertrain & Battery",
-    img: "/images/team/sudipto.jpg",
+    email: "sudipto@autonxt.in",
+    img: "/images/team/team/sudipto.jpg",
     objectPosition: "50% 14%",
     location: "Thane, Maharashtra, India",
     expertise: ["High-Torque EV Powertrains", "PMSM Motor Controllers", "Power Electronics", "Drivetrain Efficiency"],
@@ -116,7 +157,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Lead Mechanical Design Engineer",
     category: "powertrain",
     categoryLabel: "Chassis & Mechanical Engineering",
-    img: "/images/team/vamsi.png",
+    email: "vamsi@autonxt.in",
+    img: "/images/team/team/vamsi.png",
     objectPosition: "45% 20%",
     location: "Thane, Maharashtra, India",
     expertise: ["Chassis Dynamics", "3D CAD & FEA Analysis", "ROPS/FOPS Safety", "Hydraulic Architecture"],
@@ -139,7 +181,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Lead Robotics Engineer",
     category: "robotics",
     categoryLabel: "Robotics & Software",
-    img: "/images/team/dharmateja.jpg",
+    email: "dharmateja@autonxt.in",
+    img: "/images/team/team/dharmateja.jpg",
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Autonomous Robotics", "LiDAR/Camera Fusion", "Path Planning Algorithms", "Smart Agriculture"],
@@ -162,7 +205,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Lead Embedded Engineer",
     category: "robotics",
     categoryLabel: "Robotics & Software",
-    img: "/images/team/tejash.png",
+    email: "tejesh@autonxt.in",
+    img: "/images/team/team/tejash.png",
     objectPosition: "50% 25%",
     location: "Thane, Maharashtra, India",
     expertise: ["Vehicle Control Units (VCU)", "AUTOSAR Architecture", "CAN-FD Protocols", "Real-Time Embedded Systems"],
@@ -185,7 +229,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Robotics & Automation Engineer",
     category: "robotics",
     categoryLabel: "Robotics & Software",
-    img: "/images/team/sai.png",
+    email: "aswanth@autonxt.in",
+    img: "/images/team/team/sai.png",
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Autonomous Controls", "Actuator Automation", "Computer Vision", "Agricultural Automation"],
@@ -208,7 +253,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Power Train Engineer",
     category: "powertrain",
     categoryLabel: "Powertrain & Battery",
-    img: "/images/team/ajinkya.png",
+    email: "ajinkya@autonxt.in",
+    img: "/images/team/team/ajinkya.png",
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Thermal Management", "Liquid Cooling Systems", "Powertrain Optimization", "High-Voltage Testing"],
@@ -231,7 +277,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Testing & Validation Engineer",
     category: "manufacturing",
     categoryLabel: "Plant & Manufacturing",
-    img: "/images/team/khushpreet.jpg",
+    email: "khushpreet@autonxt.in",
+    img: "/images/team/team/khushpreet.jpg",
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Field Durability", "Vibration & Stress Testing", "ARAI Homologation", "Environmental Validation"],
@@ -252,9 +299,10 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     slug: "swapnesh-jahagirdar",
     name: "Swapnesh Jahagirdar",
     role: "Business Development Manager",
-    category: "leadership",
-    categoryLabel: "Corporate & Commercial Growth",
-    img: "/images/team/swapnesh.jpg",
+    category: "sales",
+    categoryLabel: "Sales Team",
+    email: "swapnesh@autonxt.in",
+    img: "/images/team/team/swapnesh.jpg",
     objectPosition: "50% 16%",
     location: "Thane / Mumbai, India",
     expertise: ["Commercial Strategy", "Dealer Network Expansion", "Corporate Partnerships", "Fleet Sales"],
@@ -277,7 +325,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Senior Advisor",
     category: "advisors",
     categoryLabel: "Strategic Advisory Board",
-    img: "/images/team/iv-rao.jpg",
+    email: "ivrao@autonxt.in",
+    img: "/images/team/team/iv-rao.jpg",
     objectPosition: "50% 18%",
     location: "New Delhi / Thane, India",
     expertise: ["Automotive R&D Strategy", "EV Policy & Standards", "Powertrain Industrialization", "Global OEM Best Practices"],
@@ -300,7 +349,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Financial Advisor",
     category: "advisors",
     categoryLabel: "Strategic Advisory Board",
-    img: "/images/team/ashish.jpg",
+    email: "ashish@autonxt.in",
+    img: "/images/team/team/ashish.jpg",
     objectPosition: "50% 16%",
     location: "Mumbai / Thane, India",
     expertise: ["Financial Governance", "Tier-1 Vendor Supply Ecosystems", "Operational Sourcing", "Capital Efficiency"],
@@ -323,7 +373,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     role: "Strategy Consultant",
     category: "advisors",
     categoryLabel: "Strategic Advisory Board",
-    img: "/images/team/swadeep.jpg",
+    email: "swadeep@autonxt.in",
+    img: "/images/team/team/swadeep.jpg",
     objectPosition: "50% 16%",
     location: "Bengaluru / Thane, India",
     expertise: ["Venture Capital Strategy", "International Go-to-Market", "DeepTech Scaling", "Corporate Governance"],
@@ -366,6 +417,20 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       fullBio: [
         "पंकज गोयल AutoNxt Automation के सह-संस्थापक और मुख्य परिचालन अधिकारी हैं। वे कॉर्पोरेट संचालन, विनिर्माण विस्तार और व्यावसायिक तैनाती का नेतृत्व करते हैं।",
         "व्यापक औद्योगिक अनुभव के साथ, पंकज ने गुणवत्ता प्रबंधन और टियर-1 वेंडर आपूर्ति श्रृंखलाएं स्थापित की हैं जो ऑटोमोटिव-ग्रेड विश्वसनीयता सुनिश्चित करती हैं।"
+      ]
+    },
+    "gaurav-borkar": {
+      name: "गौरव बोरकर",
+      role: "चीफ फाइनेंशियल ऑफिसर (CFO)",
+      categoryLabel: "वित्त एवं रणनीति",
+      qualification: "एमबीए (फाइनेंस) | सीएफए लेवल I",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "वित्तीय प्रबंधन, व्यापार रणनीति, फंड जुटाने, कॉर्पोरेट गवर्नेंस और परिचालन उत्कृष्टता में व्यापक अनुभव वाले कुशल वित्त पेशेवर।",
+      fullBio: [
+        "गौरव बोरकर वित्तीय प्रबंधन, व्यापार रणनीति, फंड जुटाने, कॉर्पोरेट गवर्नेंस, अनुपालन और परिचालन उत्कृष्टता में व्यापक अनुभव के साथ एक कुशल वित्त पेशेवर और रणनीतिक व्यापार लीडर हैं।",
+        "वे फाइनेंस में एमबीए हैं और उन्होंने सीएफए लेवल I सफलतापूर्वक पूरा किया है, जो वित्तीय विश्लेषण, निवेश प्रबंधन और कॉर्पोरेट फाइनेंस में उनकी मजबूत नींव को दर्शाता है।",
+        "वित्त और वाणिज्यिक कार्यों में गहन अनुभव के साथ, गौरव ने स्केलेबल वित्तीय प्रणालियों के निर्माण, आंतरिक नियंत्रण को मजबूत करने और रणनीतिक व्यापार निर्णयों को चलाने में नेतृत्व टीमों के साथ मिलकर काम किया है।",
+        "AutoNxt Automation में मुख्य वित्तीय अधिकारी (CFO) के रूप में, गौरव कंपनी की वित्तीय रणनीति को आकार देने, मजबूत गवर्नेंस फ्रेमवर्क बनाने और सतत विकास के लिए स्केलेबल सिस्टम तैयार करने के लिए नेतृत्व टीम के साथ साझेदारी करते हैं।"
       ]
     },
     "hari-kishan": {
@@ -427,7 +492,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "swapnesh-jahagirdar": {
       name: "स्वप्नेश जहागीरदार",
       role: "बिजनेस डेवलपमेंट मैनेजर",
-      categoryLabel: "कॉर्पोरेट और वाणिज्यिक विकास",
+      categoryLabel: "सेल्स टीम",
       location: "ठाणे / मुंबई, भारत",
       shortBio: "कंपनी के विस्तार में तेजी लाने के लिए नए अवसरों की पहचान और संबंधों को बढ़ावा देने पर केंद्रित।"
     },
@@ -472,6 +537,20 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       categoryLabel: "कार्यकारी नेतृत्व",
       location: "ठाणे, महाराष्ट्र, भारत",
       shortBio: "अखंड अंमलबजावणी आणि विकास सुनिश्चित करणारे धोरणकर्ते, दैनंदिन कामकाज आणि भागीदारींवर देखरेख करतात."
+    },
+    "gaurav-borkar": {
+      name: "गौरव बोरकर",
+      role: "चीफ फायनान्शियल ऑफिसर (CFO)",
+      categoryLabel: "वित्त आणि धोरण",
+      qualification: "एमबीए (फायनान्स) | सीएफए लेव्हल I",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "आर्थिक व्यवस्थापन, व्यवसाय धोरण, भांडवल उभारणी, कॉर्पोरेट गव्हर्नन्स आणि ऑपरेशनल उत्कृष्टतेचा प्रदीर्घ अनुभव असलेले ज्येष्ठ वित्त तज्ज्ञ.",
+      fullBio: [
+        "गौरव बोरकर हे आर्थिक व्यवस्थापन, व्यवसाय धोरण, भांडवल उभारणी, कॉर्पोरेट गव्हर्नन्स, अनुपालन आणि ऑपरेशनल उत्कृष्टतेमध्ये प्रदीर्घ अनुभव असलेले ज्येष्ठ वित्त तज्ज्ञ आणि रणनीतिक व्यवसाय नेते आहेत.",
+        "त्यांनी फायनान्समध्ये एमबीए केले असून सीएफए लेव्हल I यशस्वीरित्या पूर्ण केले आहे, जे त्यांचे आर्थिक विश्लेषण आणि कॉर्पोरेट फायनान्समधील सखोल ज्ञान दर्शवते.",
+        "वित्त आणि व्यावसायिक कार्यांमधील समृद्ध अनुभवासह, गौरव यांनी स्केलेबल फायनान्शियल सिस्टिम्स तयार करण्यात, अंतर्गत नियंत्रण बळकट करण्यात आणि धोरणात्मक निर्णय घेण्यात नेतृत्व संघासोबत काम केले आहे.",
+        "AutoNxt Automation मध्ये मुख्य आर्थिक अधिकारी (CFO) म्हणून, गौरव कंपनीच्या आर्थिक रणनीतीला आकार देण्यासाठी, मजबूत गव्हर्नन्स फ्रेमवर्क उभारण्यासाठी आणि शाश्वत वाढीसाठी नेतृत्व संघासोबत कार्यरत आहेत."
+      ]
     },
     "hari-kishan": {
       name: "हरी किशन",
@@ -532,7 +611,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "swapnesh-jahagirdar": {
       name: "स्वप्नेश जहागीरदार",
       role: "बिझनेस डेव्हलपमेंट मॅनेजर",
-      categoryLabel: "कॉर्पोरेट आणि व्यावसायिक वाढ",
+      categoryLabel: "सेल्स टीम",
       location: "ठाणे / मुंबई, भारत",
       shortBio: "कंपनीचा विस्तार गतिमान करण्यासाठी नवीन व्यावसायिक संधी शोधणे आणि संबंध वृद्धिंगत करणे यावर लक्ष केंद्रित."
     },
@@ -576,6 +655,19 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       categoryLabel: "ఎగ్జిక్యూటివ్ నాయకత్వం",
       location: "థానే, మహారాష్ట్ర, భారతదేశం",
       shortBio: "సమర్థవంతమైన నిర్వహణ మరియు వృద్ధిని నిర్ధారిస్తూ రోజువారీ కార్యకలాపాలు మరియు భాగస్వామ్యాలను పర్యవేక్షిస్తారు."
+    },
+    "gaurav-borkar": {
+      name: "గౌరవ్ బోర్కర్",
+      role: "చీఫ్ ఫైనాన్షియల్ ఆఫీసర్ (CFO)",
+      categoryLabel: "ఫైనాన్స్ & స్ట్రాటజీ",
+      qualification: "ఫైనాన్స్‌లో ఎంబీఏ | CFA లెవల్ I",
+      location: "థానే, మహారాష్ట్ర, భారతదేశం",
+      shortBio: "ఆర్థిక నిర్వహణ, వ్యాపార వ్యూహం, నిధుల సేకరణ, కార్పొరేట్ పాలన మరియు కార్యాచరణ నైపుణ్యంలో అపారమైన అనుభవం కలిగిన సీనియర్ ఫైనాన్స్ ప్రొఫెషనల్.",
+      fullBio: [
+        "గౌరవ్ బోర్కర్ ఆర్థిక నిర్వహణ, వ్యాపార వ్యూహం, నిధుల సేకరణ, కార్పొరేట్ పాలన మరియు కార్యాచరణ నైపుణ్యంలో విశేష అనుభవం ఉన్న సీనియర్ ఫైనాన్స్ ప్రొఫెషనల్ మరియు వ్యూహాత్మక వ్యాపార నాయకుడు.",
+        "ఆయన ఫైనాన్స్‌లో ఎంబీఏ పూర్తి చేశారు మరియు CFA లెవల్ I విజయవంతంగా ఉత్తీర్ణులయ్యారు.",
+        "AutoNxt Automation లో చీఫ్ ఫైనాన్షియల్ ఆఫీసర్ (CFO) గా, గౌరవ్ కంపెనీ యొక్క ఆర్థిక వ్యూహాన్ని రూపొందించడంలో మరియు స్థిరమైన వృద్ధి కోసం నాయకత్వ బృందంతో కలిసి పనిచేస్తున్నారు."
+      ]
     },
     "hari-kishan": {
       name: "హరి కిషన్",
@@ -636,7 +728,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "swapnesh-jahagirdar": {
       name: "స్వప్నేష్ జహాగీర్దార్",
       role: "బిజినెస్ డెవలప్‌మెంట్ మేనేజర్",
-      categoryLabel: "కార్పొరేట్ & వాణిజ్య వృద్ధి",
+      categoryLabel: "సేల్స్ టీమ్",
       location: "థానే / ముంబై, భారతదేశం",
       shortBio: "కంపెనీ విస్తరణను వేగవంతం చేయడానికి కొత్త వ్యాపార అవకాశాలను గుర్తించడం మరియు సంబంధాలను పెంపొందించడంపై దృష్టి సారిస్తారు."
     },
@@ -679,10 +771,19 @@ export function getLocalizedTeamMember(slug: string, lang: string = "en"): TeamM
     name: localized.name ?? base.name,
     role: localized.role ?? base.role,
     categoryLabel: localized.categoryLabel ?? base.categoryLabel,
+    qualification: localized.qualification ?? base.qualification,
     location: localized.location ?? base.location,
     shortBio: localized.shortBio ?? base.shortBio,
-    fullBio: localized.fullBio ?? base.fullBio
+    fullBio: localized.fullBio ?? base.fullBio,
+    email: base.email
   };
+}
+
+export function getMemberEmail(member: { email?: string; slug: string; name: string }): string {
+  if (member.email) return member.email;
+  const cleanName = member.name.replace(/^Dr\.\s+/i, "").trim();
+  const firstName = cleanName.split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+  return `${firstName}@autonxt.in`;
 }
 
 /**

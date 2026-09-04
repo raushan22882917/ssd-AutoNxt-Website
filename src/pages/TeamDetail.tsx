@@ -22,6 +22,7 @@ import {
 import {
   getLocalizedTeamMember,
   getLocalizedTeamMembers,
+  getMemberEmail,
   TeamMemberProfile
 } from "@/data/teamData";
 
@@ -44,6 +45,12 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
   const otherMembers = useMemo(() => {
     return getLocalizedTeamMembers(lang).filter((m) => m.slug !== slug).slice(0, 5);
   }, [slug, lang]);
+
+  // Member email
+  const memberEmail = useMemo(() => {
+    if (!member) return "contact@autonxt.in";
+    return getMemberEmail(member);
+  }, [member]);
 
   // UI Localized Strings
   const backText = useMemo(() => {
@@ -77,6 +84,13 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
     if (lang === "hi" || lang === "mr") return "विभाग";
     if (lang === "te") return "విభాగం";
     return "DEPARTMENT";
+  }, [lang]);
+
+  const qualificationLabel = useMemo(() => {
+    if (lang === "hi") return "योग्यता";
+    if (lang === "mr") return "पात्रता";
+    if (lang === "te") return "అర్హత";
+    return "QUALIFICATION";
   }, [lang]);
 
   const contactLabel = useMemo(() => {
@@ -263,6 +277,17 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
                         {member.categoryLabel}
                       </span>
                     </div>
+
+                    {member.qualification && (
+                      <div className="col-span-2 sm:col-span-3 pt-2">
+                        <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-900 mb-1">
+                          {qualificationLabel}
+                        </span>
+                        <span className="text-xs sm:text-sm text-slate-600 font-medium">
+                          {member.qualification}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -289,14 +314,14 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
 
                     {/* Email Button */}
                     <a
-                      href="mailto:contact@autonxt.in"
+                      href={`mailto:${memberEmail}`}
                       className="inline-flex items-center gap-2 bg-[#163747] hover:bg-[#1f4b61] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-all shadow-xs hover:scale-105"
-                      title="Send message to AutoNxt"
+                      title={`Send message to ${member.name}`}
                     >
                       <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center">
                         <Mail className="w-2.5 h-2.5 text-white" />
                       </div>
-                      <span>contact@autonxt.in</span>
+                      <span>{memberEmail}</span>
                     </a>
 
                     {/* Office Phone Button */}
@@ -330,6 +355,7 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
                           exit={{ opacity: 0, height: 0 }}
                           className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5 overflow-hidden"
                         >
+                          <p><span className="font-bold text-slate-900">Direct Email:</span> <a href={`mailto:${memberEmail}`} className="text-primary hover:underline">{memberEmail}</a></p>
                           <p><span className="font-bold text-slate-900">Direct LinkedIn:</span> <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{member.linkedinUrl}</a></p>
                           <p><span className="font-bold text-slate-900">Corporate HQ:</span> AutoNxt Automation Private Limited, Thane West, Maharashtra, India</p>
                           <p><span className="font-bold text-slate-900">General Inquiries:</span> contact@autonxt.in</p>

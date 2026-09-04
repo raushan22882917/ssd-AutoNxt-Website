@@ -1760,6 +1760,7 @@ Google Play developer: autonxtdeveloper`,
     team: [
       { name: "Kaustubh Dhonde", role: "Chief Executive Officer", bio: "Visionary leader driving AutoNxt's mission to revolutionize agriculture with innovative electric vehicle solutions." },
       { name: "Pankaj Goyal", role: "Co-Founder & COO", bio: "Operational strategist ensuring seamless execution and growth, overseeing day-to-day operations and partnerships." },
+      { name: "Gaurav Borkar", role: "Chief Financial Officer", bio: "Seasoned finance professional and strategic business leader driving financial strategy, fundraising, and corporate governance." },
       { name: "Hari Kishan", role: "Plant Head", bio: "Oversees plant operations, ensuring quality and efficiency in every tractor produced." },
       { name: "Sudipto Deb", role: "Lead Power Train Engineer", bio: "Expert in power electronics, responsible for designing and optimizing the electrical systems powering our tractors." },
       { name: "Vamsi Atluri", role: "Lead Mechanical Design Engineer", bio: "Mechanical design innovator, crafting robust and efficient tractor structures for diverse agricultural needs." },
@@ -2241,12 +2242,6 @@ Google Play developer: autonxtdeveloper`,
           dealerName: "SAI SEEMA AUTOMOTIVE",
           address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
           state: "Maharashtra"
-        },
-        {
-          id: "8",
-          dealerName: "SAI SEEMA AUTOMOTIVE",
-          address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
-          state: "Maharashtra"
         }
       ]
     }
@@ -2269,6 +2264,8 @@ Google Play developer: autonxtdeveloper`,
     categories: {
       all: "All Members",
       leadership: "Leadership",
+      finance: "Finance & Strategy",
+      sales: "Sales Team",
       powertrain: "Powertrain & Battery",
       robotics: "Robotics & Software",
       manufacturing: "Plant & Manufacturing",
@@ -2299,6 +2296,13 @@ Google Play developer: autonxtdeveloper`,
         role: "Co-Founder & COO",
         category: "leadership",
         bio: "Operational strategist ensuring seamless execution and growth, overseeing day-to-day operations and partnerships.",
+        featured: true
+      },
+      {
+        name: "Gaurav Borkar",
+        role: "Chief Financial Officer",
+        category: "finance",
+        bio: "Seasoned finance professional and strategic leader directing AutoNxt's financial strategy, fundraising, and corporate governance.",
         featured: true
       },
       {
@@ -2352,7 +2356,7 @@ Google Play developer: autonxtdeveloper`,
       {
         name: "Swapnesh Jahagirdar",
         role: "Business Development Manager",
-        category: "manufacturing",
+        category: "sales",
         bio: "Focused on identifying new opportunities and fostering relationships to accelerate company expansion."
       }
     ],
