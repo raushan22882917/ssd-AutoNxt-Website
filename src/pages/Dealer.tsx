@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import {
   Send,
   Loader2,
@@ -17,6 +18,12 @@ import {
   GraduationCap,
   Megaphone,
   TrendingUp,
+  Handshake,
+  Landmark,
+  FileText,
+  Users,
+  Award,
+  ArrowRight,
 } from "lucide-react";
 import { submitBooking } from "../api/bookings";
 import { useLang } from "@/contexts/LanguageContext";
@@ -44,17 +51,17 @@ interface AuthorizedDealer {
 
 const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
   {
-    id: "4",
-    dacNumber: "HR51DAC12160C20250006",
-    dealerName: "COMPAGE AUTOMANTION SYSTEM",
-    email: "AKSHAY@COMPAGEAUTO.COM",
-    mobile: "9899221959",
-    gstNo: "06AAACC3923F1Z4",
-    pan: "AAACC3923F",
-    address: "PLOT NO. 20-21, SECTOR 12, NEW DLF INDUSTRIAL AREA, Haryana, Faridabad, 121003",
-    state: "Haryana",
-    lat: 28.4089,
-    lng: 77.3178,
+    id: "8",
+    dacNumber: "MH-SP-ONE-AK",
+    dealerName: "One AK – Sales Partner, Maharashtra",
+    email: "oneaknext@gmail.com",
+    mobile: "",
+    gstNo: "",
+    pan: "",
+    address: "Maharashtra, India",
+    state: "Maharashtra",
+    lat: 18.5204,
+    lng: 73.8567,
   },
   {
     id: "5",
@@ -68,19 +75,6 @@ const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
     state: "Bihar",
     lat: 25.4804,
     lng: 85.7145,
-  },
-  {
-    id: "6",
-    dacNumber: "HR5DAC12160C20260008",
-    dealerName: "SS CORPORATION",
-    email: "SONUBRIGHU@GMAIL.COM",
-    mobile: "9813068759",
-    gstNo: "06BCRPK5432Q1ZW",
-    pan: "BCRPK5432Q",
-    address: "KHATAUNI NO 5152, KHEWAT NO 3262, N, NAMESTEY CHOWK, KARNAL, HARYANA, Haryana, Karnal, 132001",
-    state: "Haryana",
-    lat: 29.6857,
-    lng: 76.9905,
   },
   {
     id: "7",
@@ -491,6 +485,18 @@ export default function Dealer() {
                             <div className="font-bold text-foreground text-xs leading-snug mb-1">
                               {dealer.dealerName}
                             </div>
+                            {dealer.id === "8" && (
+                              <div className="mb-1">
+                                <Link
+                                  href="/dealer/one-ak"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline font-semibold"
+                                >
+                                  <span>View Full Profile</span>
+                                  <ArrowRight className="w-3 h-3" />
+                                </Link>
+                              </div>
+                            )}
                             {dealer.email && (
                               <div className="pt-0.5">
                                 <a
@@ -564,7 +570,19 @@ export default function Dealer() {
                         >
                           {/* Dealer Name */}
                           <td className="py-4 px-3 font-bold text-foreground align-top text-xs">
-                            {dealer.dealerName}
+                            <div>{dealer.dealerName}</div>
+                            {dealer.id === "8" && (
+                              <div className="mt-1">
+                                <Link
+                                  href="/dealer/one-ak"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline font-semibold"
+                                >
+                                  <span>View Full Profile</span>
+                                  <ArrowRight className="w-3 h-3" />
+                                </Link>
+                              </div>
+                            )}
                           </td>
 
                           {/* Email */}
@@ -628,13 +646,164 @@ export default function Dealer() {
               </div>
             </div>
           )}
+
+          {/* ── AUTHORIZED SALES PARTNER (ONE AK) ── */}
+          <motion.div
+            className="mt-14 bg-gradient-to-br from-card via-card to-primary/5 rounded-3xl border border-primary/25 p-6 md:p-10 shadow-xl relative overflow-hidden"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            {/* Background decorative glow */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-2xl -ml-20 -mb-20 pointer-events-none" />
+
+            <div className="relative z-10">
+              {/* Top Row: Partner Badge & Quick Contact Badges */}
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div className="inline-flex items-center gap-2.5 bg-primary/10 border border-primary/25 rounded-full px-4 py-1.5 text-primary text-xs font-bold uppercase tracking-widest">
+                  <Handshake className="w-4 h-4 text-primary" />
+                  <span>Authorized Sales Partner • Maharashtra</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="mailto:oneaknext@gmail.com"
+                    className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors bg-muted/60 hover:bg-primary/10 px-3.5 py-1 rounded-full border border-border hover:border-primary/40 font-medium"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-primary" />
+                    <span>oneaknext@gmail.com</span>
+                  </a>
+                  <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground font-semibold bg-muted/60 px-3.5 py-1 rounded-full border border-border">
+                    <MapPin className="w-3.5 h-3.5 text-primary" />
+                    <span>Maharashtra, India</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Main Split: Photo Column (Left) + Detailed Content (Right) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                
+                {/* Photo & Quick Profile Card (4 cols) */}
+                <div className="lg:col-span-4 flex flex-col items-center sm:items-start">
+                  <div className="relative w-full max-w-[280px] sm:max-w-none rounded-2xl overflow-hidden border-2 border-primary/30 shadow-lg group">
+                    <img
+                      src="/images/team/dealer/sindhe.png"
+                      alt="One AK – Sales Partner, Maharashtra"
+                      className="w-full h-auto aspect-[4/5] object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-3 right-3 bg-primary text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-md">
+                      <CheckCircle className="w-3 h-3" />
+                      <span>Verified Partner</span>
+                    </div>
+                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 text-white">
+                      <div className="font-bold text-sm">One AK</div>
+                      <div className="text-xs text-white/80">Sales Partner, Maharashtra</div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 w-full p-3.5 rounded-xl bg-muted/40 border border-border text-xs flex items-center justify-between">
+                    <span className="text-muted-foreground font-medium">Direct Email:</span>
+                    <a
+                      href="mailto:oneaknext@gmail.com"
+                      className="text-primary hover:underline font-semibold"
+                    >
+                      oneaknext@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right: Content & Responsibilities (8 cols) */}
+                <div className="lg:col-span-8 space-y-6">
+                  <div>
+                    <h3 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-foreground tracking-tight mb-2">
+                      One AK – Sales Partner, Maharashtra
+                    </h3>
+                    <div className="h-1 w-20 bg-primary rounded-full mt-3" />
+                  </div>
+
+                  {/* Description Paragraphs */}
+                  <div className="space-y-4 text-muted-foreground text-sm md:text-base leading-relaxed">
+                    <p>
+                      One AK is an authorized Sales Partner of AutoNxt Automation for the state of Maharashtra, supporting the expansion and adoption of AutoNxt’s electric tractor solutions across the region.
+                    </p>
+                    <p>
+                      One AK works closely with AutoNxt to develop the Maharashtra market through dealer identification and onboarding, sales network development, customer engagement, and institutional and B2G sales. The team also supports eligible customers and channel partners in navigating applicable government subsidy schemes, documentation, and coordination required for subsidy-related processes.
+                    </p>
+                    <p>
+                      With a focus on building a strong local ecosystem for electric tractors, One AK helps connect AutoNxt with dealers, government departments, institutions, enterprises, and end customers across Maharashtra, enabling wider adoption of clean, cost-efficient and intelligent electric mobility solutions.
+                    </p>
+                  </div>
+
+                  {/* Key Responsibilities Block */}
+                  <div className="pt-4 border-t border-border/70">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Award className="w-4 h-4 text-primary" />
+                      <h4 className="font-display text-xs md:text-sm font-bold text-foreground uppercase tracking-wider">
+                        Key Responsibilities
+                      </h4>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                      {[
+                        { label: "Dealer Development & Onboarding", icon: Building2 },
+                        { label: "Subsidy Facilitation", icon: FileText },
+                        { label: "B2G & Institutional Sales", icon: Landmark },
+                        { label: "Market Development", icon: TrendingUp },
+                        { label: "Customer & Channel Support", icon: Users },
+                      ].map((resp, idx) => {
+                        const Icon = resp.icon;
+                        return (
+                          <div
+                            key={idx}
+                            className="flex items-center gap-2.5 p-2.5 rounded-xl bg-background/80 border border-border hover:border-primary/40 transition-all text-xs"
+                          >
+                            <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                              <Icon className="w-3.5 h-3.5 text-primary" />
+                            </div>
+                            <span className="font-semibold text-foreground/90 leading-tight">
+                              {resp.label}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Action CTA Buttons */}
+                  <div className="pt-4 flex flex-wrap items-center gap-4 border-t border-border/50">
+                    <Link
+                      href="/dealer/one-ak"
+                      className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold text-xs md:text-sm px-5 py-2.5 rounded-xl shadow-md shadow-primary/20 transition-all cursor-pointer group"
+                    >
+                      <span>View Full Partner Details</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                    <button
+                      onClick={() => {
+                        const formSection = document.getElementById("dealer-form-section");
+                        if (formSection) {
+                          formSection.scrollIntoView({ behavior: "smooth" });
+                        }
+                      }}
+                      className="inline-flex items-center gap-2 bg-card hover:bg-muted/60 text-foreground border border-border font-semibold text-xs md:text-sm px-5 py-2.5 rounded-xl transition-all cursor-pointer"
+                    >
+                      <Send className="w-3.5 h-3.5 text-primary" />
+                      <span>Inquire for Maharashtra</span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       <BlurDivider />
 
       {/* ── DEALER SECTION (SPLIT LAYOUT FORM) ── */}
-      <section className="py-20 bg-background relative">
+      <section id="dealer-form-section" className="py-20 bg-background relative">
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           {/* Centered Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-16">

@@ -2220,22 +2220,16 @@ Google Play developer: autonxtdeveloper`,
       resetSearch: "Reset Filters",
       dealers: [
         {
-          id: "4",
-          dealerName: "COMPAGE AUTOMANTION SYSTEM",
-          address: "PLOT NO. 20-21, SECTOR 12, NEW DLF INDUSTRIAL AREA, Haryana, Faridabad, 121003",
-          state: "Haryana"
+          id: "8",
+          dealerName: "One AK – Sales Partner, Maharashtra",
+          address: "Maharashtra, India",
+          state: "Maharashtra"
         },
         {
           id: "5",
           dealerName: "KISAN KALYAN ENTERPRISES",
           address: "SHOP 02, MORE HOUSE GROUND FLOOR, COURT AREA, OPP RAYMOND, BARH, PATNA, Bihar, Patna, 803213",
           state: "Bihar"
-        },
-        {
-          id: "6",
-          dealerName: "SS CORPORATION",
-          address: "KHATAUNI NO 5152, KHEWAT NO 3262, N, NAMESTEY CHOWK, KARNAL, HARYANA, Haryana, Karnal, 132001",
-          state: "Haryana"
         },
         {
           id: "7",

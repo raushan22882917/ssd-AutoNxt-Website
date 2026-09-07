@@ -18,6 +18,7 @@ const Industry = lazy(() => import("@/pages/Industry"));
 const Gallery = lazy(() => import("@/pages/Gallery"));
 const Contribution = lazy(() => import("@/pages/Contribution"));
 const Dealer = lazy(() => import("@/pages/Dealer"));
+const SalesPartnerDetail = lazy(() => import("@/pages/SalesPartnerDetail"));
 const Team = lazy(() => import("@/pages/Team"));
 const TeamDetail = lazy(() => import("@/pages/TeamDetail"));
 const About = lazy(() => import("@/pages/About"));
@@ -69,6 +70,8 @@ function Router() {
             <Route path="/industry" component={Industry} />
             <Route path="/gallery" component={Gallery} />
             <Route path="/contribution" component={Contribution} />
+            <Route path="/dealer/one-ak" component={SalesPartnerDetail} />
+            <Route path="/sales-partner/one-ak" component={SalesPartnerDetail} />
             <Route path="/dealer" component={Dealer} />
             <Route path="/team" component={Team} />
             <Route path="/team/:slug" component={TeamDetail} />
