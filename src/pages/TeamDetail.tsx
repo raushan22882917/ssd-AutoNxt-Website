@@ -218,7 +218,7 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
 
               {/* Left Column: Clean Typography & Narrative Profile (7 cols) */}
               <div className="lg:col-span-7 p-6 sm:p-10 md:p-12 lg:p-14 flex flex-col justify-between relative">
-                
+
                 {/* Emerald Signature Curved Accent Graphic */}
                 <div className="absolute top-8 -left-3 hidden sm:block pointer-events-none">
                   <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -355,8 +355,8 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
                           exit={{ opacity: 0, height: 0 }}
                           className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5 overflow-hidden"
                         >
-                          <p><span className="font-bold text-slate-900">Direct Email:</span> <a href={`mailto:${memberEmail}`} className="text-primary hover:underline">{memberEmail}</a></p>
-                          <p><span className="font-bold text-slate-900">Direct LinkedIn:</span> <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{member.linkedinUrl}</a></p>
+                          <p><span className="font-bold text-slate-900">Email:</span> <a href={`mailto:${memberEmail}`} className="text-primary hover:underline">{memberEmail}</a></p>
+                          <p><span className="font-bold text-slate-900">LinkedIn:</span> <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{member.linkedinUrl}</a></p>
                           <p><span className="font-bold text-slate-900">Corporate HQ:</span> AutoNxt Automation Private Limited, Thane West, Maharashtra, India</p>
                           <p><span className="font-bold text-slate-900">General Inquiries:</span> contact@autonxt.in</p>
                         </motion.div>
