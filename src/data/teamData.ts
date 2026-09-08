@@ -29,11 +29,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 15%",
     location: "Thane, Maharashtra, India",
     expertise: ["EV Architecture", "Autonomous Systems", "Strategic Vision", "Venture Growth"],
-    shortBio: "Visionary leader driving AutoNxt's mission to revolutionize agriculture with innovative electric vehicle solutions.",
+    shortBio: "Visionary founder driving AutoNxt's mission to pioneer high-torque electric and autonomous tractors across India.",
     fullBio: [
-      "Kaustubh Dhonde is the Founder and Chief Executive Officer of AutoNxt Automation, spearheading India's first indigenous high-torque electric and autonomous tractor platform.",
-      "With a deep-rooted passion for robotics, embedded intelligence, and sustainable agricultural mobility, Kaustubh established AutoNxt to transform agricultural productivity and eliminate diesel operating burdens for farmers worldwide.",
-      "Under his leadership, AutoNxt has engineered groundbreaking EV powertrain architectures, high-voltage battery safety systems, and AI-powered autonomous farming assistance, steering the company through critical funding milestones, OEM partnerships, and extensive pan-India field validation."
+      "Kaustubh Dhonde is the Founder and Chief Executive Officer of AutoNxt Automation, spearheading India's first indigenous high-torque electric and autonomous agricultural tractor platform built for sustainable productivity.",
+      "With a strong engineering foundation in robotics, embedded systems, and deep-tech mobility, Kaustubh established AutoNxt to eradicate diesel operating costs and deliver intelligent, zero-emission mechanization for farmers.",
+      "Under his strategic stewardship, AutoNxt has developed proprietary EV architectures, secured institutional capital, and validated robust production lines, establishing the company as a transformative pioneer in clean mobility."
     ],
     linkedinUrl: "https://www.linkedin.com/in/kaustubh-dhonde/",
     highlights: [
@@ -51,14 +51,14 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     categoryLabel: "Executive Leadership",
     email: "pankaj@autonxt.in",
     img: "/images/team/team/pankaj.png",
-    objectPosition: "50% 12%",
+    objectPosition: "50% 18%",
     location: "Thane, Maharashtra, India",
     expertise: ["Operations Strategy", "Manufacturing Scaling", "Supply Chain Resilience", "Institutional Alliances"],
-    shortBio: "Operational strategist ensuring seamless execution and growth, overseeing day-to-day operations and partnerships.",
+    shortBio: "Operational strategist overseeing manufacturing scaling, institutional partnerships, and nationwide deployment.",
     fullBio: [
-      "Pankaj Goyal is the Co-Founder & Chief Operating Officer of AutoNxt Automation. He orchestrates corporate operations, manufacturing scale-up, vendor ecosystem development, and commercial deployment.",
-      "With cross-industry operating leadership, Pankaj has established lean manufacturing protocols, quality management frameworks, and robust tier-1 vendor supply lines that enable AutoNxt to achieve automotive-grade reliability and high cost efficiencies.",
-      "He actively drives institutional collaborations, government partnerships, and the nationwide distribution network expansion for sustainable agricultural mechanization."
+      "Pankaj Goyal is the Co-Founder and Chief Operating Officer at AutoNxt Automation, orchestrating manufacturing scale-up, vendor ecosystem development, and day-to-day operations across corporate and production facilities.",
+      "Bringing extensive operational leadership, Pankaj has established high-throughput assembly protocols, lean manufacturing cells, and resilient Tier-1 supply lines that achieve stringent automotive-grade quality benchmarks.",
+      "He actively steers commercial fleet deliveries, institutional alliances, and pan-India dealership expansion, ensuring seamless operational execution as AutoNxt transitions clean mobility into mass agricultural adoption."
     ],
     linkedinUrl: "https://www.linkedin.com/in/pankaj-goyal-89196b1b/",
     highlights: [
@@ -87,13 +87,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "Corporate Governance & Compliance",
       "Internal Controls & Process Development"
     ],
-    shortBio: "Seasoned finance professional and strategic business leader with extensive experience in financial management, fundraising, corporate governance, and operational excellence.",
+    shortBio: "Strategic finance leader directing capital allocation, corporate governance, investor relations, and financial planning.",
     fullBio: [
-      "Gaurav Borkar is a seasoned finance professional and strategic business leader with extensive experience in financial management, business strategy, fundraising, corporate governance, compliance, and operational excellence.",
-      "He holds an MBA in Finance and has successfully completed CFA Level I, reflecting his strong foundation in financial analysis, investment management, and corporate finance.",
-      "With extensive experience across finance and commercial functions, Gaurav has worked closely with leadership teams in building scalable financial systems, strengthening internal controls, managing financial planning and reporting, supporting fundraising initiatives, and driving strategic business decisions.",
-      "As the Chief Financial Officer at AutoNxt Automation Private Limited, Gaurav partners closely with the leadership team to shape the company's financial strategy, build strong governance frameworks, support strategic initiatives, and create scalable systems for sustainable growth.",
-      "Gaurav believes that the role of finance extends far beyond numbers. His approach combines financial discipline with commercial understanding and strategic thinking to enable better decisions and create long-term value for the organization and its stakeholders."
+      "Gaurav Borkar is the Chief Financial Officer at AutoNxt Automation, leading the company's financial strategy, capital allocation, corporate governance, investor relations, and long-term fiscal planning initiatives.",
+      "Holding an MBA in Finance and having completed CFA Level I, Gaurav brings extensive experience in building scalable financial frameworks, optimizing treasury management, and establishing rigorous internal controls.",
+      "He partners closely with executive leadership to evaluate strategic expansions, support fundraising milestones, and align commercial goals with disciplined governance to generate enduring enterprise value."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -102,6 +100,72 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "Leads Strategic Capital Allocation, Treasury & Investor Relations"
     ],
     featured: true
+  },
+  {
+    slug: "amit-kumar-shivhare",
+    name: "Amit Kumar Shivhare",
+    role: "Head – Accounts & Finance",
+    category: "finance",
+    categoryLabel: "Finance & Accounts",
+    qualification: "MBA (Finance) | 15+ Years in Accounts & Finance",
+    email: "amit@autonxt.in",
+    img: "/images/team/team/amit.png",
+    objectPosition: "50% 15%",
+    location: "Thane, Maharashtra, India",
+    expertise: [
+      "Financial Planning & Budgeting",
+      "Fund & Cash-Flow Management",
+      "Compliance & Taxation",
+      "Audits & Management Reporting (MIS)",
+      "Process Improvement & Internal Controls",
+      "Working Capital Optimization"
+    ],
+    shortBio: "Senior Accounts & Finance Leader with 15+ years of progressive experience driving financial strategy, governance and business performance.",
+    fullBio: [
+      "Senior Accounts & Finance Leader with 15+ years of progressive experience driving financial strategy, governance and business performance across EV/automobile manufacturing, technology & publishing, infrastructure and real estate.",
+      "Currently leading the complete finance function of a venture-funded EV startup, with responsibility for financial planning, budgeting, cash-flow and fund management, costing, taxation, compliance, MIS, audits and management reporting.",
+      "Proven ability to establish robust financial controls, optimize working capital and costs, strengthen processes and deliver investor-ready financial insights. Strategic business partner to senior management, combining strong financial acumen, operational leadership and data-driven decision-making to support sustainable growth and profitability."
+    ],
+    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    highlights: [
+      "15+ Years in Accounts & Finance Leadership",
+      "Cross-Sector Expertise in EV/Automobile Manufacturing, Tech, Infrastructure & Real Estate",
+      "Leads Complete Finance Function: Planning, Fund Management, Taxation & Audits"
+    ],
+    featured: false
+  },
+  {
+    slug: "pratik",
+    name: "Pratik",
+    role: "Lead – Corporate Finance & FP&A",
+    category: "finance",
+    categoryLabel: "Finance & Accounts",
+    qualification: "Chartered Accountant (CA)",
+    email: "pratik@autonxt.in",
+    img: "/images/team/team/pratik.png",
+    objectPosition: "50% 16%",
+    location: "Thane, Maharashtra, India",
+    expertise: [
+      "Corporate Finance & FP&A",
+      "Financial Modelling & Projections",
+      "Fundraising & Due Diligence",
+      "Virtual CFO Advisory",
+      "MIS & Performance Management",
+      "Cash Flow & Liquidity Planning"
+    ],
+    shortBio: "Chartered Accountant leading corporate finance, FP&A, fundraising modelling, and strategic financial governance.",
+    fullBio: [
+      "Chartered Accountant with deep expertise in Corporate Finance, FP&A, Virtual CFO advisory, financial modelling, fundraising, business strategy, and performance management across high-growth ventures.",
+      "Partners with leadership to establish scalable financial frameworks, strengthen cash flow visibility, and drive strategic growth. Experienced in translating complex data into actionable business insights through forecasting, budgeting, and executive reporting.",
+      "Successfully contributed to a USD 15 million capital raise by leading investor projections and due diligence. Directs monthly MIS reporting, liquidity optimization, and KPI tracking to support sustainable growth and profitability."
+    ],
+    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    highlights: [
+      "Chartered Accountant (CA) with Deep Corporate Finance & FP&A Acumen",
+      "Contributed to USD 15M Capital Raise via Financial Modelling & Due Diligence",
+      "Drives Scalable Financial Frameworks, Cash Flow Visibility & Strategic MIS"
+    ],
+    featured: false
   },
   {
     slug: "hari-kishan",
@@ -114,11 +178,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Plant Operations", "Production Engineering", "Assembly Automation", "Quality Assurance"],
-    shortBio: "Oversees plant operations, ensuring quality and efficiency in every tractor produced.",
+    shortBio: "Manufacturing veteran orchestrating plant operations, assembly automation, and zero-defect production quality.",
     fullBio: [
-      "Hari Kishan leads plant operations and production facilities at AutoNxt Automation, overseeing end-to-end tractor assembly, chassis fabrication, and plant floor efficiency.",
-      "With decades of industrial engineering and manufacturing leadership, Hari has established state-of-the-art lean production cells, automated end-of-line testing rigs, and rigorous zero-defect quality benchmarks.",
-      "He ensures that every electric tractor rolling off the production line meets heavy-duty agricultural durability standards and stringent functional safety regulations."
+      "Hari Kishan leads plant operations and production facilities at AutoNxt Automation, directing end-to-end tractor assembly, chassis fabrication, robotic workstation integration, and factory floor throughput.",
+      "With decades of industrial engineering and automotive manufacturing leadership, Hari has instituted state-of-the-art lean production cells, standardized assembly procedures, and automated end-of-line testing benches.",
+      "He ensures that every electric tractor manufactured meets rigorous durability benchmarks and heavy-duty agricultural safety standards, maintaining world-class assembly reliability across every commercial batch."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -138,11 +202,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 14%",
     location: "Thane, Maharashtra, India",
     expertise: ["High-Torque EV Powertrains", "PMSM Motor Controllers", "Power Electronics", "Drivetrain Efficiency"],
-    shortBio: "Expert in power electronics, responsible for designing and optimizing the electrical systems powering our tractors.",
+    shortBio: "High-voltage powertrain specialist designing high-torque PMSM motor drives, silicon-carbide inverters, and EV systems.",
     fullBio: [
-      "Sudipto Deb heads high-voltage electric powertrain architecture and motor control systems at AutoNxt Automation.",
-      "His engineering focus centers on high peak-torque delivery at low RPMs, dynamic field-oriented control (FOC) algorithms, and thermal efficiency optimization under relentless agricultural implement loads such as rotavators, disc harrows, and heavy trollies.",
-      "Sudipto leads the integration of silicon-carbide (SiC) inverters, regenerative braking topologies, and high-efficiency multi-ratio reduction gearboxes."
+      "Sudipto Deb leads high-voltage powertrain architecture and motor control engineering at AutoNxt Automation, developing the core electric propulsion systems that drive our zero-emission agricultural tractor platforms.",
+      "His engineering focus centers on high peak-torque delivery at low RPMs, dynamic field-oriented control (FOC) algorithms, and silicon-carbide (SiC) inverter efficiency under demanding heavy-duty farm implement loads.",
+      "Sudipto spearheads regenerative braking integration and high-efficiency reduction gearboxes, achieving over 92% peak system energy efficiency under grueling multi-season agricultural operations in diverse soil conditions."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -162,11 +226,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "45% 20%",
     location: "Thane, Maharashtra, India",
     expertise: ["Chassis Dynamics", "3D CAD & FEA Analysis", "ROPS/FOPS Safety", "Hydraulic Architecture"],
-    shortBio: "Mechanical design innovator, crafting robust and efficient tractor structures for diverse agricultural needs.",
+    shortBio: "Mechanical innovator engineering modular chassis dynamics, electro-hydraulic systems, and certified ROPS structures.",
     fullBio: [
-      "Vamsi Atluri is the lead mechanical innovator behind AutoNxt's modular tractor chassis, electro-hydraulic implement hitch systems, and structural safety frameworks.",
-      "Using finite element analysis (FEA) and multi-body dynamics simulation, Vamsi designs ultra-durable, low-center-of-gravity chassis capable of withstanding severe torsional stresses across varied soil profiles.",
-      "He also champions Roll-Over Protective Structures (ROPS) compliance, ergonomic operator comfort, and tool-free maintenance access."
+      "Vamsi Atluri is the lead mechanical innovator behind AutoNxt's modular tractor chassis architecture, electro-hydraulic implement hitch systems, and heavy-duty structural safety platforms for modern agricultural needs.",
+      "Utilizing advanced finite element analysis (FEA) and multi-body dynamics simulations, Vamsi designs ultra-durable, low-center-of-gravity chassis capable of withstanding severe torsional stresses across varied soil profiles.",
+      "He champions international Roll-Over Protective Structure (ROPS) certifications, operator ergonomics, and tool-free serviceability, delivering heavy-duty structural reliability with supreme operator comfort."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -186,11 +250,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Autonomous Robotics", "LiDAR/Camera Fusion", "Path Planning Algorithms", "Smart Agriculture"],
-    shortBio: "Automation expert focused on integrating smart technologies for seamless and reliable tractor performance.",
+    shortBio: "Robotics pioneer developing RTK-GNSS autonomy, multi-sensor perception, and intelligent path planning algorithms.",
     fullBio: [
-      "Dr. Dharmateja Adapa spearheads robotics research, autonomous vehicle intelligence, and smart farming perception systems at AutoNxt Automation.",
-      "His work bridges advanced sensor fusion (RTK-GNSS, solid-state LiDAR, stereoscopic vision) and deep reinforcement learning to achieve centimeter-level autonomous furrow guidance, crop row navigation, and dynamic obstacle evasion.",
-      "Dr. Dharmateja's algorithms enable full hands-free farming cycles, drastically cutting operational time, fuel costs, and driver fatigue."
+      "Dr. Dharmateja Adapa spearheads robotics research, autonomous vehicle intelligence, and smart farming perception systems at AutoNxt Automation, pioneering hands-free agricultural operations across Indian farmlands.",
+      "His research bridges advanced sensor fusion combining RTK-GNSS, solid-state LiDAR, and stereoscopic vision with deep reinforcement learning algorithms to achieve centimeter-accurate furrow tracking and dynamic obstacle evasion.",
+      "Dr. Dharmateja's autonomous guidance software enables full hands-free plowing and spraying cycles, dramatically reducing operator fatigue, optimizing field coverage, and cutting operational energy costs for farming communities."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -210,11 +274,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 25%",
     location: "Thane, Maharashtra, India",
     expertise: ["Vehicle Control Units (VCU)", "AUTOSAR Architecture", "CAN-FD Protocols", "Real-Time Embedded Systems"],
-    shortBio: "Leads embedded systems development, ensuring reliable and efficient hardware-software integration.",
+    shortBio: "Embedded architect designing Vehicle Control Units (VCU), real-time RTOS firmware, and CAN-FD communications.",
     fullBio: [
-      "Tejesh Madireddy architects the digital central nervous system of AutoNxt electric tractors, leading Vehicle Control Unit (VCU) hardware and firmware design.",
-      "His embedded architecture manages multi-node high-speed CAN networks, driver-by-wire subsystems, isolation monitoring, and safety-critical real-time operating systems (RTOS).",
-      "Tejesh ensures seamless synchronization between the high-voltage battery management system, motor inverter, and autonomous compute platform."
+      "Tejesh Madireddy architects the digital central nervous system of AutoNxt electric tractors, heading the design and firmware implementation of proprietary high-performance Vehicle Control Units (VCU) and compute nodes.",
+      "His embedded architecture oversees high-speed CAN-FD communication buses, drive-by-wire subsystems, isolation fault monitoring, and safety-critical real-time operating systems (RTOS) engineered for harsh farm environments.",
+      "Tejesh ensures synchronized coordination between high-voltage battery management systems, motor inverters, and autonomous modules, while embedding secure Over-The-Air (OTA) telemetry for continuous fleet optimization."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -234,11 +298,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Autonomous Controls", "Actuator Automation", "Computer Vision", "Agricultural Automation"],
-    shortBio: "Specialist in automation, developing advanced control systems for autonomous tractor operation.",
+    shortBio: "Automation specialist engineering electro-mechanical actuators, precision control loops, and computer vision.",
     fullBio: [
-      "Aswanth Mulupuri is dedicated to developing precision control loops, smart electro-mechanical actuators, and perception subsystems for automated field tasks.",
-      "He integrates vision-based furrow following, automated implement depth modulation, and intelligent headland turning algorithms that execute flawless maneuvers at field boundaries.",
-      "His work ensures smooth transitions between autonomous and manual operating modes for operators of all skill levels."
+      "Aswanth Mulupuri specializes in developing precision control loops, smart electro-mechanical actuators, and computer vision perception algorithms for automated tractor field operations at AutoNxt Automation.",
+      "He integrates camera-guided crop row following, automated implement depth modulation, and intelligent headland turning algorithms that execute precise boundary maneuvers without requiring manual driver steering intervention.",
+      "His on-field validation ensures seamless switching between autonomous modes and manual operator controls, empowering farmers of all skill levels to achieve consistent agricultural precision and enhanced productivity."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -258,11 +322,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Thermal Management", "Liquid Cooling Systems", "Powertrain Optimization", "High-Voltage Testing"],
-    shortBio: "Works on power train systems, optimizing performance and efficiency.",
+    shortBio: "Thermal engineer optimizing liquid cooling systems, high-voltage battery enclosures, and inverter heat dynamics.",
     fullBio: [
-      "Ajinkya Delvi focuses on active thermal management, cooling loop design, and electrical efficiency tuning across the tractor powertrain.",
-      "He develops high-capacity liquid cooling circuits that maintain motor controllers and high-voltage battery modules within optimal thermal windows even during peak 50°C Indian summer ambient conditions.",
-      "His thermal models prevent powertrain derating and ensure relentless peak power output throughout full-day agricultural duty cycles."
+      "Ajinkya Delvi specializes in active thermal management, cooling loop design, and electrical efficiency tuning across high-voltage powertrain systems and battery packs for AutoNxt electric tractor platforms.",
+      "He designs high-capacity closed-loop liquid cooling circuits that maintain motor controllers and lithium battery modules within optimal temperature thresholds, even during extreme 50°C Indian summer field conditions.",
+      "Through computational fluid dynamics (CFD) modeling and field validation, Ajinkya prevents powertrain thermal derating, ensuring relentless peak torque delivery across demanding full-day commercial agricultural cycles."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -282,11 +346,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 16%",
     location: "Thane, Maharashtra, India",
     expertise: ["Field Durability", "Vibration & Stress Testing", "ARAI Homologation", "Environmental Validation"],
-    shortBio: "Responsible for rigorous testing and validation, guaranteeing the reliability and safety of our products.",
+    shortBio: "Durability engineer leading multi-terrain field trials, environmental stress tests, and ARAI homologation mandates.",
     fullBio: [
-      "Khushpreet Singh directs accelerated testing, durability validation, and field certification protocols for AutoNxt electric tractors.",
-      "He subjects tractor prototypes to grueling multi-axis vibration rigs, deep mud and water submersion tests, high-voltage interlock stress, and thousands of hours of continuous plowing trials.",
-      "Khushpreet ensures that every design milestone conforms fully to national CMVR and ARAI homologation mandates."
+      "Khushpreet Singh directs accelerated testing, durability validation, and field certification protocols at AutoNxt Automation, guaranteeing the uncompromised reliability and safety of every production electric tractor.",
+      "He subjects vehicle prototypes to grueling multi-axis vibration rigs, deep mud and water submersion tests, high-voltage interlock checks, and thousands of hours of continuous plowing across aggressive soil profiles.",
+      "Khushpreet leads regulatory certification and homologation compliance under AIS-004 and AIS-048 standards, ensuring that every tractor engineered by AutoNxt delivers world-class build quality and farmer confidence."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -306,11 +370,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 16%",
     location: "Thane / Mumbai, India",
     expertise: ["Commercial Strategy", "Dealer Network Expansion", "Corporate Partnerships", "Fleet Sales"],
-    shortBio: "Focused on identifying new opportunities and fostering relationships to accelerate company expansion.",
+    shortBio: "Commercial growth leader driving pan-India dealer network onboarding, fleet partnerships, and customer financing.",
     fullBio: [
-      "Swapnesh Jahagirdar leads commercial partnerships, institutional client engagements, and dealership network development at AutoNxt Automation.",
-      "He collaborates closely with agribusiness conglomerates, agricultural universities, farm equipment dealers, and state procurement agencies to accelerate the adoption of electric tractors.",
-      "Swapnesh crafts customer financing solutions and operational lease models that maximize return on investment for smallholder and commercial farmers."
+      "Swapnesh Jahagirdar leads commercial partnerships, institutional client engagements, and dealership network onboarding at AutoNxt Automation, accelerating nationwide market adoption of high-performance electric tractors.",
+      "He collaborates closely with agribusiness conglomerates, agricultural universities, farm equipment channel partners, and government procurement agencies to establish robust distribution and regional service networks.",
+      "Swapnesh structures innovative customer financing models and operational lease solutions that maximize return on investment for smallholder farmers and commercial fleets, making sustainable clean mobility accessible to all."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -330,11 +394,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 18%",
     location: "New Delhi / Thane, India",
     expertise: ["Automotive R&D Strategy", "EV Policy & Standards", "Powertrain Industrialization", "Global OEM Best Practices"],
-    shortBio: "Former Executive Advisor & Engineering Head at Maruti Suzuki. Guiding AutoNxt in automotive architecture, systems engineering, and mass-market scalability.",
+    shortBio: "Former Maruti Suzuki R&D Executive Director guiding AutoNxt in automotive architecture and mass-market scalability.",
     fullBio: [
-      "Mr. I.V. Rao is a luminary in the Indian automotive industry, having served as Executive Director and Head of Engineering & R&D at Maruti Suzuki India for over four decades.",
-      "Currently a Senior Distinguished Fellow at TERI, Mr. Rao guides AutoNxt on vehicle validation, component localization, homologation compliance, and automotive supply chain resilience.",
-      "His strategic guidance empowers AutoNxt to deliver automotive-grade engineering rigor and scale electric tractor platforms across both domestic and international agricultural markets."
+      "Mr. I.V. Rao is a luminary in the Indian automotive industry with over 40 years of pioneering engineering leadership, having served as Executive Director and Head of Engineering & R&D at Maruti Suzuki India.",
+      "Currently a Senior Distinguished Fellow at TERI, Mr. Rao advises AutoNxt Automation on vehicle systems validation, component localization, homologation compliance, and resilient Tier-1 automotive supply ecosystems.",
+      "His strategic mentorship empowers AutoNxt to apply automotive-grade engineering rigor, accelerate vehicle validation, and scale high-torque electric tractor platforms across domestic and global agricultural markets."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -354,11 +418,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 16%",
     location: "Mumbai / Thane, India",
     expertise: ["Financial Governance", "Tier-1 Vendor Supply Ecosystems", "Operational Sourcing", "Capital Efficiency"],
-    shortBio: "Veteran financial strategist advising on capital allocation, venture scale, and sustainable commercial expansion.",
+    shortBio: "Automotive supply chain veteran advising on capital efficiency, global procurement, and vendor cost structures.",
     fullBio: [
-      "Ashish Mehta advises AutoNxt Automation on financial structuring, capital allocation, global supply chain governance, and strategic procurement.",
-      "With decades of executive experience across Tier-1 automotive and industrial supply chains, Ashish ensures AutoNxt optimizes bill-of-materials costs while securing dependable access to premium automotive-grade components.",
-      "His strategic financial oversight supports AutoNxt's rapid manufacturing ramp-up and long-term capital sustainability."
+      "Ashish Mehta advises AutoNxt Automation on financial structuring, global supply chain governance, capital allocation, and strategic procurement for sustainable commercial manufacturing scale.",
+      "With decades of executive leadership across Tier-1 automotive manufacturing and industrial supply networks, Ashish guides AutoNxt in optimizing bill-of-materials costs while securing premium automotive-grade components.",
+      "His strategic financial oversight and direct-vendor sourcing frameworks support AutoNxt's rapid manufacturing ramp-up, high component localization, and long-term financial margin resilience."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -378,11 +442,11 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     objectPosition: "50% 16%",
     location: "Bengaluru / Thane, India",
     expertise: ["Venture Capital Strategy", "International Go-to-Market", "DeepTech Scaling", "Corporate Governance"],
-    shortBio: "Global strategy expert helping accelerate product-market fit, enterprise sales pipelines, and high-impact partnerships.",
+    shortBio: "Global venture advisor accelerating product-market fit, international market entry, and high-impact partnerships.",
     fullBio: [
-      "Swadeep Pillarisetti provides strategic counsel to AutoNxt on fundraising, venture capital dynamics, corporate expansion, and international market entry.",
-      "With an extensive track record as a DeepTech investor and growth advisor, Swadeep helps align AutoNxt's commercial roadmap with global sustainability and agricultural transformation trends.",
-      "He actively mentors executive leadership on global governance, venture partnerships, and technology scaling."
+      "Swadeep Pillarisetti provides strategic counsel to AutoNxt Automation on venture capital dynamics, international market entry, corporate governance, and high-impact commercial partnerships.",
+      "With an extensive track record as a DeepTech investor and corporate growth advisor, Swadeep helps align AutoNxt's commercial roadmap with global sustainability trends and clean agricultural transformation.",
+      "He actively mentors executive leadership on strategic capital structuring, enterprise sales pipelines, and technology scaling, ensuring AutoNxt's mission achieves lasting global market impact."
     ],
     linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
     highlights: [
@@ -425,12 +489,37 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       categoryLabel: "वित्त एवं रणनीति",
       qualification: "एमबीए (फाइनेंस) | सीएफए लेवल I",
       location: "ठाणे, महाराष्ट्र, भारत",
-      shortBio: "वित्तीय प्रबंधन, व्यापार रणनीति, फंड जुटाने, कॉर्पोरेट गवर्नेंस और परिचालन उत्कृष्टता में व्यापक अनुभव वाले कुशल वित्त पेशेवर।",
+      shortBio: "पूंजी आवंटन, कॉर्पोरेट गवर्नेंस, निवेशक संबंध और वित्तीय योजना का नेतृत्व करने वाले रणनीतिक वित्त लीडर।",
       fullBio: [
-        "गौरव बोरकर वित्तीय प्रबंधन, व्यापार रणनीति, फंड जुटाने, कॉर्पोरेट गवर्नेंस, अनुपालन और परिचालन उत्कृष्टता में व्यापक अनुभव के साथ एक कुशल वित्त पेशेवर और रणनीतिक व्यापार लीडर हैं।",
-        "वे फाइनेंस में एमबीए हैं और उन्होंने सीएफए लेवल I सफलतापूर्वक पूरा किया है, जो वित्तीय विश्लेषण, निवेश प्रबंधन और कॉर्पोरेट फाइनेंस में उनकी मजबूत नींव को दर्शाता है।",
-        "वित्त और वाणिज्यिक कार्यों में गहन अनुभव के साथ, गौरव ने स्केलेबल वित्तीय प्रणालियों के निर्माण, आंतरिक नियंत्रण को मजबूत करने और रणनीतिक व्यापार निर्णयों को चलाने में नेतृत्व टीमों के साथ मिलकर काम किया है।",
-        "AutoNxt Automation में मुख्य वित्तीय अधिकारी (CFO) के रूप में, गौरव कंपनी की वित्तीय रणनीति को आकार देने, मजबूत गवर्नेंस फ्रेमवर्क बनाने और सतत विकास के लिए स्केलेबल सिस्टम तैयार करने के लिए नेतृत्व टीम के साथ साझेदारी करते हैं।"
+        "गौरव बोरकर AutoNxt Automation में मुख्य वित्तीय अधिकारी (CFO) हैं, जो कंपनी की वित्तीय रणनीति, पूंजी आवंटन, कॉर्पोरेट प्रशासन और दीर्घकालिक वित्तीय योजनाओं का नेतृत्व करते हैं।",
+        "फाइनेंस में एमबीए और सीएफए लेवल I योग्यता के साथ, गौरव स्केलेबल वित्तीय सिस्टम बनाने, ट्रेजरी प्रबंधन को अनुकूलित करने और मजबूत आंतरिक नियंत्रण स्थापित करने में व्यापक विशेषज्ञता लाते हैं।",
+        "वे रणनीतिक विस्तार का मूल्यांकन करने, धन जुटाने के मील के पत्थरों का समर्थन करने और स्थायी मूल्य सृजन के लिए अनुशासित कॉर्पोरेट प्रशासन के साथ काम करते हैं।"
+      ]
+    },
+    "amit-kumar-shivhare": {
+      name: "अमित कुमार शिवहरे",
+      role: "हेड – अकाउंट्स एंड फाइनेंस (Head – Accounts & Finance)",
+      categoryLabel: "वित्त एवं लेखा",
+      qualification: "एमबीए (फाइनेंस) | 15+ वर्षों का अनुभव",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "ईवी विनिर्माण, प्रौद्योगिकी और बुनियादी ढांचे में वित्तीय रणनीति, शासन और व्यावसायिक प्रदर्शन का नेतृत्व करने वाले वरिष्ठ वित्त लीडर।",
+      fullBio: [
+        "ईवी/ऑटोमोबाइल विनिर्माण, प्रौद्योगिकी और प्रकाशन, बुनियादी ढांचे और रियल एस्टेट में वित्तीय रणनीति, शासन और व्यावसायिक प्रदर्शन को आगे बढ़ाने में 15+ वर्षों के प्रगतिशील अनुभव के साथ वरिष्ठ लेखा और वित्त लीडर।",
+        "वर्तमान में एक वेंचर-वित्त पोषित ईवी स्टार्टअप के संपूर्ण वित्त कार्य का नेतृत्व कर रहे हैं, जिसमें वित्तीय योजना, बजट, नकदी प्रवाह और फंड प्रबंधन, लागत, कराधान, अनुपालन, एमआईएस, ऑडिट और प्रबंधन रिपोर्टिंग की जिम्मेदारी शामिल है।",
+        "मजबूत वित्तीय नियंत्रण स्थापित करने, कार्यशील पूंजी और लागत को अनुकूलित करने, प्रक्रियाओं को मजबूत करने और निवेशक-तैयार वित्तीय अंतर्दृष्टि प्रदान करने की सिद्ध क्षमता। सतत विकास और लाभप्रदता का समर्थन करने के लिए मजबूत वित्तीय सूझबूझ, परिचालन नेतृत्व और डेटा-संचालित निर्णय लेने वाले वरिष्ठ प्रबंधन के रणनीतिक व्यापार भागीदार।"
+      ]
+    },
+    "pratik": {
+      name: "प्रतीक",
+      role: "लीड – कॉर्पोरेट फाइनेंस एंड एफपीएंडए (Lead – Corporate Finance & FP&A)",
+      categoryLabel: "वित्त एवं लेखा",
+      qualification: "चार्टर्ड अकाउंटेंट (CA)",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "कॉर्पोरेट वित्त, एफपीएंडए, वित्तीय मॉडलिंग और रणनीतिक वित्तीय शासन का नेतृत्व करने वाले चार्टर्ड अकाउंटेंट।",
+      fullBio: [
+        "कॉर्पोरेट वित्त, एफपीएंडए, वर्चुअल सीएफओ सलाहकार, वित्तीय मॉडलिंग, फंड जुटाने, व्यापार रणनीति और प्रदर्शन प्रबंधन में गहन विशेषज्ञता वाले चार्टर्ड अकाउंटेंट।",
+        "स्केलेबल वित्तीय ढांचे स्थापित करने, नकदी प्रवाह दृश्यता को मजबूत करने और रणनीतिक विकास को आगे बढ़ाने के लिए नेतृत्व के साथ साझेदारी करते हैं। पूर्वानुमान, बजट और रिपोर्टिंग के माध्यम से जटिल डेटा को कार्रवाई योग्य अंतर्दृष्टि में अनुवाद करते हैं।",
+        "वित्तीय मॉडलिंग और उचित परिश्रम का नेतृत्व करके 15 मिलियन अमरीकी डालर की पूंजी जुटाने में सफलतापूर्वक योगदान दिया। सतत विकास और लाभप्रदता का समर्थन करने के लिए मासिक एमआईएस रिपोर्टिंग और तरलता अनुकूलन का निर्देशन करते हैं।"
       ]
     },
     "hari-kishan": {
@@ -544,12 +633,37 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       categoryLabel: "वित्त आणि धोरण",
       qualification: "एमबीए (फायनान्स) | सीएफए लेव्हल I",
       location: "ठाणे, महाराष्ट्र, भारत",
-      shortBio: "आर्थिक व्यवस्थापन, व्यवसाय धोरण, भांडवल उभारणी, कॉर्पोरेट गव्हर्नन्स आणि ऑपरेशनल उत्कृष्टतेचा प्रदीर्घ अनुभव असलेले ज्येष्ठ वित्त तज्ज्ञ.",
+      shortBio: "भांडवल वाटप, कॉर्पोरेट गव्हर्नन्स, गुंतवणूकदार संबंध आणि वित्तीय नियोजनाचे नेतृत्व करणारे रणनीतिक वित्त नेते.",
       fullBio: [
-        "गौरव बोरकर हे आर्थिक व्यवस्थापन, व्यवसाय धोरण, भांडवल उभारणी, कॉर्पोरेट गव्हर्नन्स, अनुपालन आणि ऑपरेशनल उत्कृष्टतेमध्ये प्रदीर्घ अनुभव असलेले ज्येष्ठ वित्त तज्ज्ञ आणि रणनीतिक व्यवसाय नेते आहेत.",
-        "त्यांनी फायनान्समध्ये एमबीए केले असून सीएफए लेव्हल I यशस्वीरित्या पूर्ण केले आहे, जे त्यांचे आर्थिक विश्लेषण आणि कॉर्पोरेट फायनान्समधील सखोल ज्ञान दर्शवते.",
-        "वित्त आणि व्यावसायिक कार्यांमधील समृद्ध अनुभवासह, गौरव यांनी स्केलेबल फायनान्शियल सिस्टिम्स तयार करण्यात, अंतर्गत नियंत्रण बळकट करण्यात आणि धोरणात्मक निर्णय घेण्यात नेतृत्व संघासोबत काम केले आहे.",
-        "AutoNxt Automation मध्ये मुख्य आर्थिक अधिकारी (CFO) म्हणून, गौरव कंपनीच्या आर्थिक रणनीतीला आकार देण्यासाठी, मजबूत गव्हर्नन्स फ्रेमवर्क उभारण्यासाठी आणि शाश्वत वाढीसाठी नेतृत्व संघासोबत कार्यरत आहेत."
+        "गौरव बोरकर हे AutoNxt Automation मध्ये मुख्य आर्थिक अधिकारी (CFO) आहेत, जे कंपनीची आर्थिक रणनीती, भांडवल वाटप, कॉर्पोरेट गव्हर्नन्स आणि दीर्घकालीन वित्तीय योजनांचे नेतृत्व करतात.",
+        "फायनान्समध्ये एमबीए आणि सीएफए लेव्हल I सह, गौरव स्केलेबल वित्तीय प्रणाली उभारण्यात, ट्रेजरी व्यवस्थापन आणि मजबूत अंतर्गत नियंत्रणे स्थापित करण्यात सखोल अनुभव आणतात.",
+        "ते धोरणात्मक विस्ताराचे मूल्यांकन करण्यासाठी, निधी उभारणी आणि शाश्वत संस्थात्मक मूल्यासाठी नेतृत्व संघासोबत कार्यरत आहेत."
+      ]
+    },
+    "amit-kumar-shivhare": {
+      name: "अमित कुमार शिवहरे",
+      role: "हेड – अकाउंट्स अँड फायनान्स (Head – Accounts & Finance)",
+      categoryLabel: "वित्त आणि लेखा",
+      qualification: "एमबीए (फायनान्स) | 15+ वर्षांचा अनुभव",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "ईव्ही उत्पादन, तंत्रज्ञान आणि पायाभूत सुविधांमध्ये आर्थिक रणनीती आणि व्यावसायिक कामगिरीचे नेतृत्व करणारे ज्येष्ठ वित्त नेते.",
+      fullBio: [
+        "ईव्ही/ऑटोमोबाईल उत्पादन, तंत्रज्ञान आणि प्रकाशन, पायाभूत सुविधा आणि रिअल इस्टेटमध्ये आर्थिक रणनीती, गव्हर्नन्स आणि व्यवसाय कामगिरीला चालना देण्याचा 15+ वर्षांचा प्रदीर्घ अनुभव असलेले वरिष्ठ लेखा आणि वित्त नेते.",
+        "सध्या व्हेंचर-फंडेड ईव्ही स्टार्टअपच्या संपूर्ण वित्त कार्याचे नेतृत्व करत आहेत, ज्यामध्ये वित्तीय नियोजन, बजेटिंग, रोख प्रवाह आणि निधी व्यवस्थापन, कॉस्टिंग, करप्रणाली, अनुपालन, एमआयएस, ऑडिट आणि व्यवस्थापन अहवालाची जबाबदारी आहे.",
+        "मजबूत वित्तीय नियंत्रणे स्थापित करणे, खेळते भांडवल आणि खर्च ऑप्टिमाइझ करणे आणि गुंतवणूकदार-सज्ज आर्थिक अंतर्दृष्टी प्रदान करण्याची सिद्ध क्षमता. शाश्वत वाढ आणि नफ्याला समर्थन देण्यासाठी वरिष्ठ व्यवस्थापनाचे रणनीतिक व्यवसाय भागीदार."
+      ]
+    },
+    "pratik": {
+      name: "प्रतीक",
+      role: "लीड – कॉर्पोरेट फायनान्स अँड एफपीअँडए (Lead – Corporate Finance & FP&A)",
+      categoryLabel: "वित्त आणि लेखा",
+      qualification: "चार्टर्ड अकाउंटंट (CA)",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "कॉर्पोरेट वित्त, एफपीअँडए, वित्तीय मॉडेलिंग आणि धोरणात्मक वित्तीय प्रशासनाचे नेतृत्व करणारे चार्टर्ड अकाउंटंट.",
+      fullBio: [
+        "कॉर्पोरेट फायनान्स, एफपीअँडए, व्हर्च्युअल सीएफओ सल्लागार, वित्तीय मॉडेलिंग, निधी उभारणी, व्यवसाय धोरण आणि कामगिरी व्यवस्थापनातील सखोल कौशल्य असलेले चार्टर्ड अकाउंटंट.",
+        "मापनक्षम वित्तीय चौकट स्थापित करण्यासाठी, रोख प्रवाह दृश्यमानता मजबूत करण्यासाठी आणि धोरणात्मक वाढीला चालना देण्यासाठी नेतृत्वासोबत भागीदारी करतात. अंदाज, अंदाजपत्रक आणि अहवालाद्वारे कृतीयोग्य अंतर्दृष्टी प्रदान करतात.",
+        "आर्थिक मॉडेलिंगचे नेतृत्व करून USD 15 दशलक्ष भांडवल उभारणीत यशस्वीरित्या योगदान दिले. शाश्वत वाढ आणि नफ्याला समर्थन देण्यासाठी मासिक एमआयएस अहवाल आणि तरलता ऑप्टिमायझेशनचे व्यवस्थापन करतात."
       ]
     },
     "hari-kishan": {
@@ -662,11 +776,37 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       categoryLabel: "ఫైనాన్స్ & స్ట్రాటజీ",
       qualification: "ఫైనాన్స్‌లో ఎంబీఏ | CFA లెవల్ I",
       location: "థానే, మహారాష్ట్ర, భారతదేశం",
-      shortBio: "ఆర్థిక నిర్వహణ, వ్యాపార వ్యూహం, నిధుల సేకరణ, కార్పొరేట్ పాలన మరియు కార్యాచరణ నైపుణ్యంలో అపారమైన అనుభవం కలిగిన సీనియర్ ఫైనాన్స్ ప్రొఫెషనల్.",
+      shortBio: "కార్పొరేట్ పాలన, మూలధన కేటాయింపు, పెట్టుబడిదారుల సంబంధాలు మరియు ఆర్థిక ప్రణాళికలను నడిపించే వ్యూహాత్మక ఫైనాన్స్ లీడర్.",
       fullBio: [
-        "గౌరవ్ బోర్కర్ ఆర్థిక నిర్వహణ, వ్యాపార వ్యూహం, నిధుల సేకరణ, కార్పొరేట్ పాలన మరియు కార్యాచరణ నైపుణ్యంలో విశేష అనుభవం ఉన్న సీనియర్ ఫైనాన్స్ ప్రొఫెషనల్ మరియు వ్యూహాత్మక వ్యాపార నాయకుడు.",
-        "ఆయన ఫైనాన్స్‌లో ఎంబీఏ పూర్తి చేశారు మరియు CFA లెవల్ I విజయవంతంగా ఉత్తీర్ణులయ్యారు.",
-        "AutoNxt Automation లో చీఫ్ ఫైనాన్షియల్ ఆఫీసర్ (CFO) గా, గౌరవ్ కంపెనీ యొక్క ఆర్థిక వ్యూహాన్ని రూపొందించడంలో మరియు స్థిరమైన వృద్ధి కోసం నాయకత్వ బృందంతో కలిసి పనిచేస్తున్నారు."
+        "గౌరవ్ బోర్కర్ AutoNxt Automation లో చీఫ్ ఫైనాన్షియల్ ఆఫీసర్ (CFO) గా కంపెనీ ఆర్థిక వ్యూహం, మూలధన కేటాయింపు మరియు దీర్ఘకాలిక ప్రణాళికలను నడిపిస్తున్నారు.",
+        "ఫైనాన్స్‌లో ఎంబీఏ మరియు CFA లెవల్ I అర్హతతో, గౌరవ్ సమర్థవంతమైన ఆర్థిక వ్యవస్థలను నిర్మించడంలో మరియు అంతర్గత నియంత్రణలను బలోపేతం చేయడంలో అపార అనుభవం కలిగి ఉన్నారు.",
+        "కంపెనీ విస్తరణ, నిధుల సమీకరణ మరియు స్థిరమైన విలువ సృష్టి కోసం ఆయన నాయకత్వ బృందంతో కలిసి పనిచేస్తున్నారు."
+      ]
+    },
+    "amit-kumar-shivhare": {
+      name: "అమిత్ కుమార్ శివహరే",
+      role: "హెడ్ – అకౌంట్స్ & ఫైనాన్స్ (Head – Accounts & Finance)",
+      categoryLabel: "ఫైనాన్స్ & అకౌంట్స్",
+      qualification: "ఎంబీఏ (ఫైనాన్స్) | 15+ సంవత్సరాల అనుభవం",
+      location: "థానే, మహారాష్ట్ర, భారతదేశం",
+      shortBio: "ఈవీ తయారీ, సాంకేతికత మరియు మౌలిక సదుపాయాలలో ఆర్థిక వ్యూహం, పాలన మరియు వ్యాపార పనితీరును నడిపించే సీనియర్ ఫైనాన్స్ లీడర్.",
+      fullBio: [
+        "ఈవీ/ఆటోమొబైల్ తయారీ, సాంకేతికత, మౌలిక సదుపాయాలు మరియు రియల్ ఎస్టేట్ రంగాలలో ఆర్థిక వ్యూహం, పాలన మరియు వ్యాపార పనితీరును ముందుకు తీసుకెళ్లడంలో 15+ సంవత్సరాల అనుభవం కలిగిన సీనియర్ అకౌంట్స్ & ఫైనాన్స్ లీడర్.",
+        "ప్రస్తుతం వెంచర్-ఫండెడ్ ఈవీ స్టార్టప్ యొక్క పూర్తి ఫైనాన్స్ విభాగానికి నాయకత్వం వహిస్తున్నారు; ఆర్థిక ప్రణాళిక, బడ్జెట్, నగదు ప్రవాహం మరియు నిధుల నిర్వహణ, వ్యయం, పన్నులు, చట్టబద్ధమైన నిబంధనలు, MIS మరియు ఆడిట్‌ల బాధ్యత వహిస్తారు.",
+        "బలమైన ఆర్థిక నియంత్రణలను నెలకొల్పడం, నిర్వహణ మూలధనం మరియు ఖర్చులను ఆప్టిమైజ్ చేయడం మరియు పెట్టుబడిదారులకు నివేదికలను అందించడంలో నిరూపితమైన సామర్థ్యం. స్థిరమైన వృద్ధికి తోడ్పడే వ్యూహాత్మక వ్యాపార భాగస్వామి."
+      ]
+    },
+    "pratik": {
+      name: "ప్రతీక్",
+      role: "లీడ్ – కార్పొరేట్ ఫైనాన్స్ & FP&A (Lead – Corporate Finance & FP&A)",
+      categoryLabel: "ఫైనాన్స్ & అకౌంట్స్",
+      qualification: "చార్టర్డ్ అకౌంటెంట్ (CA)",
+      location: "థానే, మహారాష్ట్ర, భారతదేశం",
+      shortBio: "కార్పొరేట్ ఫైనాన్స్, FP&A, ఫైనాన్షియల్ మోడలింగ్ మరియు వ్యూహాత్మక ఫైనాన్స్ గవర్నెన్స్‌కు నాయకత్వం వహిస్తున్న చార్టర్డ్ అకౌంటెంట్.",
+      fullBio: [
+        "కార్పొరేట్ ఫైనాన్స్, FP&A, వర్చువల్ CFO సలహా, ఫైనాన్షియల్ మోడలింగ్, నిధుల సమీకరణ మరియు వ్యాపార వ్యూహాలలో నైపుణ్యం కలిగిన చార్టర్డ్ అకౌంటెంట్.",
+        "నగదు ప్రవాహం మరియు వ్యూహాత్మక వృద్ధిని పెంచడానికి నాయకత్వంతో కలిసి పని చేస్తారు. అంచనాలు మరియు బడ్జెట్ ద్వారా సంక్లిష్ట డేటాను వ్యాపార నిర్ణయాలుగా మార్చడంలో అనుభవం కలదు.",
+        "ఫైనాన్షియల్ మోడలింగ్ మరియు డ్యూ డిలిజెన్స్ ద్వారా USD 15 మిలియన్ల మూలధన సమీకరణకు విజయవంతంగా సహకరించారు. స్థిరమైన వృద్ధి మరియు లాభదాయకతకు తోడ్పడేందుకు MIS రిపోర్టింగ్‌ను నడిపిస్తారు."
       ]
     },
     "hari-kishan": {

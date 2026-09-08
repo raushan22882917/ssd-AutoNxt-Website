@@ -1,5 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo } from "react";
 import { Link } from "wouter";
 import { OptimizedImg } from "@/components/ui/optimized-img";
 import { Button } from "@/components/ui/button";
@@ -28,12 +27,10 @@ import {
 
 export default function TeamDetail({ params }: { params: { slug: string } }) {
   const { t, lang } = useLang();
-  const [revealedContact, setRevealedContact] = useState(false);
   const slug = params?.slug ?? "kaustubh-dhonde";
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-    setRevealedContact(false);
   }, [slug]);
 
   // Localized current member
@@ -100,20 +97,6 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
     if (lang === "te") return `${member.name.toUpperCase()} తో సంప్రదించండి`;
     return `CONTACT ${member.name.toUpperCase()}`;
   }, [member, lang]);
-
-  const revealBtnText = useMemo(() => {
-    if (revealedContact) {
-      if (lang === "hi") return "संपर्क विवरण छिपाएं";
-      if (lang === "mr") return "संपर्क तपशील लपवा";
-      if (lang === "te") return "సంప్రదింపు వివరాలను దాచు";
-      return "Hide contact details";
-    } else {
-      if (lang === "hi") return "संपर्क विवरण दिखाएं";
-      if (lang === "mr") return "संपर्क तपशील दाखवा";
-      if (lang === "te") return "సంప్రదింపు వివరాలను చూపించు";
-      return "Reveal contact details";
-    }
-  }, [revealedContact, lang]);
 
   const exploreTitle = useMemo(() => {
     if (lang === "hi") return "अधिक टीम प्रोफाइल देखें";
@@ -187,19 +170,20 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
         schema={schemas}
       />
 
-      {/* ── BREADCRUMB & BACK NAVIGATION BAR ── */}
-      <section className="pt-24 sm:pt-28 md:pt-32 pb-4 bg-transparent">
-        <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-7xl">
-          <div className="flex items-center justify-between">
+      {/* ── EXECUTIVE PROFILE HERO SECTION (100% SCREEN-FIT FOR ALL MEMBERS) ── */}
+      <section className="pt-20 sm:pt-20 pb-6 md:pb-8 bg-transparent">
+        <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-6xl">
+          {/* Compact Top Navigation Bar */}
+          <div className="flex items-center justify-between pb-2 text-xs">
             <Link
               href="/team/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-primary transition-colors group"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-primary transition-colors group"
             >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-slate-500 group-hover:text-primary" />
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform text-slate-500 group-hover:text-primary" />
               <span>{backText}</span>
             </Link>
 
-            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 font-medium">
+            <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 font-medium">
               <Link href="/" className="hover:text-slate-700 transition-colors">{t.nav.home}</Link>
               <span>/</span>
               <Link href="/team/" className="hover:text-slate-700 transition-colors">{t.nav.team || "Team"}</Link>
@@ -207,21 +191,17 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
               <span className="text-slate-900 font-semibold">{member.name}</span>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── EMERALD VC STYLE EXECUTIVE PROFILE CARD ── */}
-      <section className="pt-2 pb-12 md:pb-16">
-        <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-7xl">
-          <div className="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200/90 relative">
+          {/* Emerald VC Style Executive Profile Card */}
+          <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm border border-slate-200/90 relative">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
 
-              {/* Left Column: Clean Typography & Narrative Profile (7 cols) */}
-              <div className="lg:col-span-7 p-6 sm:p-10 md:p-12 lg:p-14 flex flex-col justify-between relative">
+              {/* Left Column: Clean Typography & Narrative Profile (8 cols) */}
+              <div className="lg:col-span-8 p-5 sm:p-6 md:p-7 flex flex-col justify-start relative">
 
                 {/* Emerald Signature Curved Accent Graphic */}
-                <div className="absolute top-8 -left-3 hidden sm:block pointer-events-none">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div className="absolute top-5 -left-3 hidden sm:block pointer-events-none">
+                  <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                       d="M10 32C10 18.7452 20.7452 8 34 8H36V16C26.0589 16 18 24.0589 18 34V36H10V32Z"
                       fill="#163747"
@@ -229,19 +209,19 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
                   </svg>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-3 lg:space-y-3.5">
                   {/* Name & Title Header */}
                   <div>
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-sans text-slate-900 tracking-tight leading-[1.12] mb-3">
+                    <h1 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold font-sans text-slate-900 tracking-tight leading-tight mb-0.5">
                       {member.name}
                     </h1>
-                    <p className="text-lg sm:text-xl md:text-2xl font-semibold text-[#163747] leading-snug">
+                    <p className="text-sm sm:text-base lg:text-lg font-semibold text-[#163747] leading-snug">
                       {member.role}
                     </p>
                   </div>
 
-                  {/* Clean Narrative Biography */}
-                  <div className="space-y-3.5 text-slate-600 text-[14px] sm:text-[15px] leading-relaxed max-w-xl">
+                  {/* Clean Narrative Biography (Compact 3-paragraph format) */}
+                  <div className="space-y-1.5 text-slate-600 text-[12px] sm:text-[12.5px] lg:text-[13px] leading-relaxed max-w-2xl">
                     {member.fullBio.map((paragraph, idx) => (
                       <p key={idx}>
                         {paragraph}
@@ -249,41 +229,41 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
                     ))}
                   </div>
 
-                  {/* Metadata Grid (Location, Languages, Department) */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-4 border-t border-slate-100 max-w-xl">
+                  {/* Metadata Grid (Location, Languages, Department, Qualification in 1 row) */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 pt-2.5 border-t border-slate-100 max-w-2xl">
                     <div>
-                      <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-900 mb-1">
+                      <span className="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-900 mb-0.5">
                         {locationLabel}
                       </span>
-                      <span className="text-xs sm:text-sm text-slate-600 font-medium">
+                      <span className="text-xs text-slate-600 font-medium leading-tight block">
                         {member.location}
                       </span>
                     </div>
 
                     <div>
-                      <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-900 mb-1">
+                      <span className="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-900 mb-0.5">
                         {languagesLabel}
                       </span>
-                      <span className="text-xs sm:text-sm text-slate-600 font-medium">
+                      <span className="text-xs text-slate-600 font-medium leading-tight block">
                         {languagesVal}
                       </span>
                     </div>
 
-                    <div className="col-span-2 sm:col-span-1">
-                      <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-900 mb-1">
+                    <div>
+                      <span className="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-900 mb-0.5">
                         {departmentLabel}
                       </span>
-                      <span className="text-xs sm:text-sm text-slate-600 font-medium">
+                      <span className="text-xs text-slate-600 font-medium leading-tight block">
                         {member.categoryLabel}
                       </span>
                     </div>
 
                     {member.qualification && (
-                      <div className="col-span-2 sm:col-span-3 pt-2">
-                        <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-900 mb-1">
+                      <div>
+                        <span className="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-900 mb-0.5">
                           {qualificationLabel}
                         </span>
-                        <span className="text-xs sm:text-sm text-slate-600 font-medium">
+                        <span className="text-xs text-slate-600 font-medium leading-tight block">
                           {member.qualification}
                         </span>
                       </div>
@@ -291,23 +271,23 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
                   </div>
                 </div>
 
-                {/* Contact Section (Exact Emerald VC Layout) */}
-                <div className="pt-8 mt-8 border-t border-slate-100">
-                  <span className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-900 mb-3.5">
+                {/* Contact Section */}
+                <div className="pt-2.5 mt-2.5 border-t border-slate-100">
+                  <span className="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-900 mb-1.5">
                     {contactLabel}
                   </span>
 
-                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4">
+                  <div className="flex flex-wrap items-center gap-2">
                     {/* LinkedIn Button */}
                     <a
                       href={member.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#163747] hover:bg-[#0A66C2] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-all shadow-xs hover:scale-105"
+                      className="inline-flex items-center gap-1.5 bg-[#163747] hover:bg-[#0A66C2] text-white text-xs font-semibold px-3 py-1.5 rounded-full transition-all shadow-xs hover:scale-105"
                       title={`Connect with ${member.name} on LinkedIn`}
                     >
-                      <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center">
-                        <Linkedin className="w-2.5 h-2.5 text-white" />
+                      <div className="w-3.5 h-3.5 rounded-full bg-white/20 flex items-center justify-center">
+                        <Linkedin className="w-2 text-white" />
                       </div>
                       <span>LinkedIn</span>
                     </a>
@@ -315,11 +295,11 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
                     {/* Email Button */}
                     <a
                       href={`mailto:${memberEmail}`}
-                      className="inline-flex items-center gap-2 bg-[#163747] hover:bg-[#1f4b61] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-all shadow-xs hover:scale-105"
+                      className="inline-flex items-center gap-1.5 bg-[#163747] hover:bg-[#1f4b61] text-white text-xs font-semibold px-3 py-1.5 rounded-full transition-all shadow-xs hover:scale-105"
                       title={`Send message to ${member.name}`}
                     >
-                      <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center">
-                        <Mail className="w-2.5 h-2.5 text-white" />
+                      <div className="w-3.5 h-3.5 rounded-full bg-white/20 flex items-center justify-center">
+                        <Mail className="w-2 text-white" />
                       </div>
                       <span>{memberEmail}</span>
                     </a>
@@ -327,52 +307,25 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
                     {/* Office Phone Button */}
                     <a
                       href="tel:+912225430000"
-                      className="inline-flex items-center gap-2 bg-[#163747] hover:bg-[#1f4b61] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-all shadow-xs hover:scale-105"
+                      className="inline-flex items-center gap-1.5 bg-[#163747] hover:bg-[#1f4b61] text-white text-xs font-semibold px-3 py-1.5 rounded-full transition-all shadow-xs hover:scale-105"
                       title="Call AutoNxt Office"
                     >
-                      <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center">
-                        <Phone className="w-2.5 h-2.5 text-white" />
+                      <div className="w-3.5 h-3.5 rounded-full bg-white/20 flex items-center justify-center">
+                        <Phone className="w-2 text-white" />
                       </div>
                       <span>Thane HQ</span>
                     </a>
-                  </div>
-
-                  {/* Reveal Contact Details Button */}
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => setRevealedContact(!revealedContact)}
-                      className="inline-flex items-center justify-center px-5 py-2 rounded-full border border-slate-300 text-xs sm:text-[13px] font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-colors cursor-pointer"
-                    >
-                      {revealBtnText}
-                    </button>
-
-                    <AnimatePresence>
-                      {revealedContact && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          className="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5 overflow-hidden"
-                        >
-                          <p><span className="font-bold text-slate-900">Email:</span> <a href={`mailto:${memberEmail}`} className="text-primary hover:underline">{memberEmail}</a></p>
-                          <p><span className="font-bold text-slate-900">LinkedIn:</span> <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{member.linkedinUrl}</a></p>
-                          <p><span className="font-bold text-slate-900">Corporate HQ:</span> AutoNxt Automation Private Limited, Thane West, Maharashtra, India</p>
-                          <p><span className="font-bold text-slate-900">General Inquiries:</span> contact@autonxt.in</p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
                   </div>
                 </div>
 
               </div>
 
-              {/* Right Column: Full-Height Edge-to-Edge Portrait Photo (5 cols) */}
-              <div className="lg:col-span-5 relative w-full min-h-[420px] sm:min-h-[500px] lg:min-h-full overflow-hidden bg-gradient-to-b from-[#9cb0c7] via-[#8ea0b6] to-[#7f91a6]">
+              {/* Right Column: Edge-to-Edge Portrait Photo (4 cols) */}
+              <div className="lg:col-span-4 relative w-full min-h-[260px] sm:min-h-[300px] lg:min-h-0 overflow-hidden bg-gradient-to-b from-[#9cb0c7] via-[#8ea0b6] to-[#7f91a6]">
                 <OptimizedImg
                   src={member.img}
                   alt={member.name}
-                  className="w-full h-full object-cover object-top relative z-10"
+                  className="absolute inset-0 w-full h-full object-cover z-10"
                   style={{ objectPosition: member.objectPosition ?? "50% 15%" }}
                   loading="eager"
                   decoding="async"

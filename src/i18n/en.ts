@@ -1761,6 +1761,8 @@ Google Play developer: autonxtdeveloper`,
       { name: "Kaustubh Dhonde", role: "Chief Executive Officer", bio: "Visionary leader driving AutoNxt's mission to revolutionize agriculture with innovative electric vehicle solutions." },
       { name: "Pankaj Goyal", role: "Co-Founder & COO", bio: "Operational strategist ensuring seamless execution and growth, overseeing day-to-day operations and partnerships." },
       { name: "Gaurav Borkar", role: "Chief Financial Officer", bio: "Seasoned finance professional and strategic business leader driving financial strategy, fundraising, and corporate governance." },
+      { name: "Amit Kumar Shivhare", role: "Head – Accounts & Finance", bio: "Senior Accounts & Finance Leader with 15+ years of progressive experience driving financial strategy, governance and business performance." },
+      { name: "Pratik", role: "Lead – Corporate Finance & FP&A", bio: "Chartered Accountant leading corporate finance, FP&A, fundraising modelling, and strategic financial governance." },
       { name: "Hari Kishan", role: "Plant Head", bio: "Oversees plant operations, ensuring quality and efficiency in every tractor produced." },
       { name: "Sudipto Deb", role: "Lead Power Train Engineer", bio: "Expert in power electronics, responsible for designing and optimizing the electrical systems powering our tractors." },
       { name: "Vamsi Atluri", role: "Lead Mechanical Design Engineer", bio: "Mechanical design innovator, crafting robust and efficient tractor structures for diverse agricultural needs." },
@@ -2221,7 +2223,7 @@ Google Play developer: autonxtdeveloper`,
       dealers: [
         {
           id: "8",
-          dealerName: "One AK – Sales Partner, Maharashtra",
+          dealerName: "One AK Next – Sales Partner, Maharashtra",
           address: "Maharashtra, India",
           state: "Maharashtra"
         },
@@ -2230,12 +2232,6 @@ Google Play developer: autonxtdeveloper`,
           dealerName: "KISAN KALYAN ENTERPRISES",
           address: "SHOP 02, MORE HOUSE GROUND FLOOR, COURT AREA, OPP RAYMOND, BARH, PATNA, Bihar, Patna, 803213",
           state: "Bihar"
-        },
-        {
-          id: "7",
-          dealerName: "SAI SEEMA AUTOMOTIVE",
-          address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
-          state: "Maharashtra"
         }
       ]
     }
@@ -2298,6 +2294,18 @@ Google Play developer: autonxtdeveloper`,
         category: "finance",
         bio: "Seasoned finance professional and strategic leader directing AutoNxt's financial strategy, fundraising, and corporate governance.",
         featured: true
+      },
+      {
+        name: "Amit Kumar Shivhare",
+        role: "Head – Accounts & Finance",
+        category: "finance",
+        bio: "Senior Accounts & Finance Leader with 15+ years of progressive experience driving financial strategy, governance and business performance."
+      },
+      {
+        name: "Pratik",
+        role: "Lead – Corporate Finance & FP&A",
+        category: "finance",
+        bio: "Chartered Accountant leading corporate finance, FP&A, fundraising modelling, and strategic financial governance."
       },
       {
         name: "Hari Kishan",

@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Link } from "wouter";
+import { motion, AnimatePresence } from "framer-motion";
+import { Link, useLocation } from "wouter";
 import {
   Send,
   Loader2,
@@ -19,6 +19,23 @@ import {
   Megaphone,
   TrendingUp,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  Handshake,
+  Award,
+  FileText,
+  Landmark,
+  Users,
+  Tractor,
+  Wrench,
+  Settings,
+  Headphones,
+  MessageCircle,
+  Quote,
+  Star,
+  Globe,
 } from "lucide-react";
 import { submitBooking } from "../api/bookings";
 import { useLang } from "@/contexts/LanguageContext";
@@ -42,21 +59,47 @@ interface AuthorizedDealer {
   state: string;
   lat: number;
   lng: number;
+  image?: string;
+  role?: string;
+  description?: string;
+}
+
+interface PartnerSpotlightInfo {
+  personName: string;
+  entityName: string;
+  designation: string;
+  subtitle: string;
+  location: string;
+  quote: string;
+  quoteAuthor: string;
+  image: string;
+  phone: string;
+  rawPhone: string;
+  email: string;
+  websiteText: string;
+  websiteHref: string;
+  paragraphs: string[];
+  responsibilities: string[];
+  ctaLink: string;
+  ctaText: string;
 }
 
 const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
   {
     id: "8",
     dacNumber: "MH-SP-ONE-AK",
-    dealerName: "One AK – Sales Partner, Maharashtra",
+    dealerName: "One AK Next – Sales Partner, Maharashtra",
     email: "oneaknext@gmail.com",
-    mobile: "",
+    mobile: "9867084149",
     gstNo: "",
     pan: "",
     address: "Maharashtra, India",
     state: "Maharashtra",
     lat: 18.5204,
     lng: 73.8567,
+    image: "/images/team/dealer/sindhe.png",
+    role: "Authorized Sales Partner • Maharashtra",
+    description: "One AK Next is the authorized Sales Partner of AutoNxt Automation for Maharashtra, driving regional dealer network development, government subsidy facilitation, institutional & B2G sales, and clean electric tractor adoption.",
   },
   {
     id: "5",
@@ -70,21 +113,74 @@ const AUTHORIZED_DEALERS: AuthorizedDealer[] = [
     state: "Bihar",
     lat: 25.4804,
     lng: 85.7145,
-  },
-  {
-    id: "7",
-    dacNumber: "MH15DAC12160C20260009",
-    dealerName: "SAI SEEMA AUTOMOTIVE",
-    email: "SAISEEMAAUTOMOTIVE@GMAIL.COM",
-    mobile: "9867084149",
-    gstNo: "27AXRPS5192B1Z0",
-    pan: "AXRPS5192B",
-    address: "GAT NO 579/580 SAI SEEMA AUTOMOTIVE, KOKANGAON NIPHAD, PIMPALGAON BASWANT, Maharashtra, Nashik, 422209",
-    state: "Maharashtra",
-    lat: 20.1741,
-    lng: 73.9844,
+    image: "/images/dealer_partnership.jpg",
+    role: "Authorized Dealership Partner • Bihar",
+    description: "Kisan Kalyan Enterprises is an authorized AutoNxt dealership partner providing electric tractor sales, service support, customer demonstrations, and genuine spare parts across Bihar.",
   },
 ];
+
+const PARTNER_SPOTLIGHTS: Record<string, PartnerSpotlightInfo> = {
+  "8": {
+    personName: "Abhishek Pramod Shinde",
+    entityName: "One AK Next",
+    designation: "One AK Next – Sales Partner, Maharashtra",
+    subtitle: "Authorised AutoNxt Sales Partner",
+    location: "Maharashtra, India",
+    quote:
+      "AutoNxt Automation is not just building electric tractors, it is building a cleaner, smarter, and more sustainable tomorrow.",
+    quoteAuthor: "— Abhishek Pramod Shinde, One AK Next",
+    image: "/images/team/dealer/sindhe.png",
+    phone: "+91 98670 84149",
+    rawPhone: "+919867084149",
+    email: "oneaknext@gmail.com",
+    websiteText: "www.autonxt.in/dealer/one-ak",
+    websiteHref: "/dealer/one-ak",
+    paragraphs: [
+      "One AK Next is an authorized Sales Partner of AutoNxt Automation for the state of Maharashtra, supporting the expansion and adoption of AutoNxt’s electric tractor solutions across the region.",
+      "One AK Next works closely with AutoNxt to develop the Maharashtra market through dealer identification and onboarding, sales network development, customer engagement, and institutional and B2G sales. The team also supports eligible customers and channel partners in navigating applicable government subsidy schemes, documentation, and coordination required for subsidy-related processes.",
+      "With a focus on building a strong local ecosystem for electric tractors, One AK Next helps connect AutoNxt with dealers, government departments, institutions, enterprises, and end customers across Maharashtra, enabling wider adoption of clean, cost-efficient and intelligent electric mobility solutions.",
+    ],
+    responsibilities: [
+      "Dealer Development & Onboarding",
+      "Subsidy Facilitation",
+      "B2G & Institutional Sales",
+      "Market Development",
+      "Customer & Channel Support",
+    ],
+    ctaLink: "/dealer/one-ak",
+    ctaText: "View Partner Profile",
+  },
+  "5": {
+    personName: "Kisan Kalyan Enterprises",
+    entityName: "Kisan Kalyan Enterprises",
+    designation: "Authorized Dealership Partner – Bihar",
+    subtitle: "Authorised AutoNxt Dealership Partner",
+    location: "Barh, Patna, Bihar, India",
+    quote:
+      "Empowering farmers across Bihar with high-torque electric mobility, zero fuel expenses, and dependable local service support.",
+    quoteAuthor: "— Kisan Kalyan Enterprises, Bihar",
+    image: "/images/dealer_partnership.jpg",
+    phone: "+91 92965 41529",
+    rawPhone: "+919296541529",
+    email: "KISANKALYANENTERPRISES1@GMAIL.COM",
+    websiteText: "Barh, Patna, Bihar",
+    websiteHref: "#dealer-directory-section",
+    paragraphs: [
+      "Kisan Kalyan Enterprises is an authorized AutoNxt Dealership Partner for Bihar, spearheading the regional rollout and adoption of high-performance electric tractors for modern farmers.",
+      "The dealership center provides complete sales and after-sales support including customized farmer demonstrations, live haulage trials, fast charging guidance, and genuine AutoNxt parts supply.",
+      "Dedicated to improving farm profitability, Kisan Kalyan Enterprises assists agricultural businesses and rural cooperatives with subsidy navigation, flexible tractor financing, and rapid maintenance service.",
+    ],
+    responsibilities: [
+      "Tractor Sales & Demonstrations",
+      "On-Field Service & Maintenance",
+      "Genuine Spare Parts Supply",
+      "Farmer Financing Assistance",
+      "EV Charging Infrastructure",
+    ],
+    ctaLink: "#dealer-directory-section",
+    ctaText: "View Dealership Hub",
+  },
+};
 
 export default function Dealer() {
   const { t, lang } = useLang();
@@ -103,6 +199,55 @@ export default function Dealer() {
       };
     });
   }, [dir.dealers]);
+
+  const [selectedHeroDealerId, setSelectedHeroDealerId] = useState<string>("8");
+  const [isPaused, setIsPaused] = useState(false);
+
+  // 5-second automatic rotation between partners
+  useEffect(() => {
+    if (activeDealers.length <= 1 || isPaused) return;
+
+    const timer = setInterval(() => {
+      setSelectedHeroDealerId((currentId) => {
+        const currentIndex = activeDealers.findIndex((d) => d.id === currentId);
+        const nextIndex = (currentIndex + 1) % activeDealers.length;
+        return activeDealers[nextIndex].id;
+      });
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [activeDealers, isPaused]);
+
+  const currentHeroDealer = useMemo(() => {
+    return activeDealers.find((d) => d.id === selectedHeroDealerId) || activeDealers[0];
+  }, [activeDealers, selectedHeroDealerId]);
+
+  const currentSpotlight = useMemo(() => {
+    return PARTNER_SPOTLIGHTS[currentHeroDealer?.id] || PARTNER_SPOTLIGHTS["8"];
+  }, [currentHeroDealer]);
+
+  const handleNextPartner = () => {
+    const currentIndex = activeDealers.findIndex((d) => d.id === selectedHeroDealerId);
+    const nextIndex = (currentIndex + 1) % activeDealers.length;
+    setSelectedHeroDealerId(activeDealers[nextIndex].id);
+  };
+
+  const handlePrevPartner = () => {
+    const currentIndex = activeDealers.findIndex((d) => d.id === selectedHeroDealerId);
+    const prevIndex = (currentIndex - 1 + activeDealers.length) % activeDealers.length;
+    setSelectedHeroDealerId(activeDealers[prevIndex].id);
+  };
+
+  const [, setLocation] = useLocation();
+
+  const handleDealerRowClick = (dealer: AuthorizedDealer) => {
+    if (dealer.id === "8") {
+      setLocation("/dealer/one-ak");
+    } else {
+      setSelectedHeroDealerId(dealer.id);
+      focusDealerOnMap(dealer);
+    }
+  };
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedState, setSelectedState] = useState("ALL");
@@ -248,6 +393,22 @@ export default function Dealer() {
     }
   }, [filteredDealers]);
 
+  const focusDealerOnMap = (dealer: AuthorizedDealer) => {
+    const dirEl = document.getElementById("dealer-directory-section");
+    if (dirEl) {
+      dirEl.scrollIntoView({ behavior: "smooth" });
+    }
+    const mapEl = document.getElementById("india-dealer-map") as any;
+    if (mapEl && (window as any).L && mapEl._leaflet_map) {
+      mapEl._leaflet_map.flyTo([dealer.lat, dealer.lng], 9);
+      if (mapEl._dealer_markers && mapEl._dealer_markers[dealer.id]) {
+        setTimeout(() => {
+          mapEl._dealer_markers[dealer.id].openPopup();
+        }, 500);
+      }
+    }
+  };
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -330,7 +491,7 @@ export default function Dealer() {
       />
 
       {/* ── HERO ── */}
-      <section className="bg-background relative overflow-hidden pt-28 pb-20">
+      <section className="bg-background relative overflow-hidden pt-20 lg:pt-22 pb-6 lg:pb-8">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,hsl(0,72%,40%,0.10),transparent_55%)] pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_40%,hsl(214,65%,32%,0.07),transparent_50%)] pointer-events-none" />
         <div
@@ -341,54 +502,236 @@ export default function Dealer() {
             backgroundSize: "60px 60px",
           }}
         />
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="text-left lg:pr-6">
-              <motion.div
-                className="inline-flex items-center gap-2 bg-primary/15 border border-primary/25 rounded-full px-4 py-1.5 mb-6"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                <span className="text-primary text-xs font-bold uppercase tracking-widest">
-                  {dp.badge}
-                </span>
-              </motion.div>
-              <motion.h1
-                className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-[1.06]"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 }}
-              >
-                {dp.title}{" "}
-                <span className="text-primary">{dp.titleHighlight}</span>
-              </motion.h1>
-              <motion.p
-                className="text-muted-foreground text-lg leading-relaxed"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.18 }}
-              >
-                {dp.subtitle}
-              </motion.p>
+        <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-7xl">
+
+          {/* Top Bar: Partner Selector Tabs & 5-Second Rotation Indicator */}
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                Featured Partners:
+              </span>
+              <div className="flex items-center gap-1.5">
+                {activeDealers.map((d) => {
+                  const isActive = d.id === selectedHeroDealerId;
+                  const spot = PARTNER_SPOTLIGHTS[d.id] || PARTNER_SPOTLIGHTS["8"];
+                  return (
+                    <button
+                      key={d.id}
+                      onClick={() => setSelectedHeroDealerId(d.id)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                        isActive
+                          ? "bg-primary text-white shadow-sm"
+                          : "bg-white dark:bg-card border border-slate-200 dark:border-border text-slate-700 dark:text-slate-300 hover:border-primary/50"
+                      }`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-white" : "bg-primary"}`} />
+                      <span>{d.state}: {spot.entityName}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <motion.div
-              className="flex justify-center lg:justify-end w-full"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.25, duration: 0.6 }}
-            >
-              <div className="relative group w-full max-w-full lg:max-w-[640px]">
-                <div className="relative overflow-hidden rounded-3xl transform group-hover:scale-[1.02] transition-all duration-500">
-                  <img
-                    src="/images/dealer_partnership.jpg"
-                    alt="AutoNxt Dealer Partnership"
-                    className="w-full h-auto object-cover rounded-3xl"
-                  />
+            {/* Rotation Controls: Prev, Pause/Play, Next */}
+            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+
+              <button
+                onClick={() => setIsPaused(!isPaused)}
+                title={isPaused ? "Resume auto-rotation" : "Pause auto-rotation"}
+                className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-muted text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+              >
+                {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+              </button>
+
+              <button
+                onClick={handlePrevPartner}
+                title="Previous Partner"
+                className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-muted text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                onClick={handleNextPartner}
+                title="Next Partner"
+                className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-muted text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* ── THE SPLIT HERO SPOTLIGHT CARD (5-SECOND ROTATION & COMPACT VIEWPORT FIT) ── */}
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden"
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentHeroDealer.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.35 }}
+                className="grid grid-cols-1 lg:grid-cols-12 items-stretch"
+              >
+                {/* LEFT SIDE: DEALER IMAGE + QUOTE OVERLAY */}
+                <div className="lg:col-span-5 relative flex flex-col bg-slate-100 dark:bg-muted/20 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-border overflow-hidden">
+                  {/* Photo with Overlaid Quote */}
+                  <div className="relative w-full h-full min-h-[320px] sm:min-h-[380px] lg:min-h-0 flex-1 overflow-hidden group">
+                    <img
+                      src={currentSpotlight.image || currentHeroDealer.image || "/images/team/dealer/sindhe.png"}
+                      alt={currentSpotlight.personName}
+                      className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-700"
+                    />
+
+                    {/* Overlaid Translucent Quote Box (Bottom-Left) */}
+                    <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-[310px] bg-black/70 backdrop-blur-md text-white rounded-xl p-3 sm:p-3.5 border border-white/15 shadow-lg">
+                      <div className="text-2xl font-serif text-white/80 leading-none mb-0.5 select-none">“</div>
+                      <p className="text-xs sm:text-[13px] text-white/95 leading-snug font-medium">
+                        {currentSpotlight.quote}
+                      </p>
+                      <div className="text-[10px] sm:text-[11px] text-white/75 mt-1.5 font-medium tracking-wide">
+                        {currentSpotlight.quoteAuthor}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+
+                {/* RIGHT SIDE: DEALER DETAILS, CONTACT & ACTIONS */}
+                <div className="lg:col-span-7 p-5 sm:p-6 lg:py-5 lg:px-7 flex flex-col justify-between">
+                  <div>
+                    {/* Top Status Row */}
+                    <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 dark:border-border/60">
+                      <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Active Partner</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">
+                        <MapPin className="w-3.5 h-3.5 text-primary" />
+                        <span>{currentSpotlight.location}</span>
+                      </div>
+                    </div>
+
+                    {/* Partner Name & Subtitle */}
+                    <div className="mt-2.5">
+                      <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white font-display tracking-tight leading-tight">
+                        {currentSpotlight.personName}
+                      </h2>
+                      <p className="text-primary font-bold text-sm sm:text-base mt-0.5">
+                        {currentSpotlight.designation}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2.5 mt-1.5">
+                        <span className="text-slate-500 dark:text-slate-400 font-medium text-xs">
+                          {currentSpotlight.subtitle}
+                        </span>
+                        <span className="inline-flex items-center gap-1 bg-red-50 dark:bg-red-950/40 text-primary dark:text-red-400 border border-red-200/80 dark:border-red-900/60 px-2 py-0.5 rounded-md text-[11px] font-bold">
+                          <CheckCircle className="w-3 h-3 fill-primary text-white" />
+                          Verified Partner
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Comprehensive Narrative Text */}
+                    <div className="space-y-2 text-slate-600 dark:text-slate-300 text-xs sm:text-[13px] leading-relaxed mt-3">
+                      {currentSpotlight.paragraphs.map((p, idx) => (
+                        <p key={idx}>{p}</p>
+                      ))}
+                    </div>
+
+                    {/* Key Responsibilities */}
+                    <div className="pt-2.5 mt-2.5 border-t border-slate-200/70 dark:border-border/70">
+                      <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                        <Award className="w-3.5 h-3.5 text-primary shrink-0" />
+                        <span>Key Responsibilities:</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {currentSpotlight.responsibilities.map((resp, idx) => (
+                          <span
+                            key={idx}
+                            className="px-2 py-0.5 rounded-md bg-red-50/70 dark:bg-red-950/30 border border-red-200/60 dark:border-red-900/50 text-[11px] font-medium text-slate-800 dark:text-slate-200"
+                          >
+                            {resp}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Contact Details (Adjusted to Right Side - 2 Rows) */}
+                    <div className="pt-2.5 mt-2.5 border-t border-slate-200/70 dark:border-border/70 text-xs">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
+                        <a
+                          href={`tel:${currentSpotlight.rawPhone}`}
+                          className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-primary transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                          <span className="font-semibold">{currentSpotlight.phone}</span>
+                        </a>
+                        <a
+                          href={`mailto:${currentSpotlight.email}`}
+                          className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-primary transition-colors truncate"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                          <span className="truncate">{currentSpotlight.email}</span>
+                        </a>
+                        <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                          <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+                          <span>{currentSpotlight.location}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                          <Globe className="w-3.5 h-3.5 text-primary shrink-0" />
+                          {currentSpotlight.websiteHref.startsWith("#") ? (
+                            <a
+                              href={currentSpotlight.websiteHref}
+                              className="hover:text-primary transition-colors font-medium truncate"
+                            >
+                              {currentSpotlight.websiteText}
+                            </a>
+                          ) : (
+                            <Link
+                              href={currentSpotlight.websiteHref}
+                              className="hover:text-primary transition-colors font-medium truncate"
+                            >
+                              {currentSpotlight.websiteText}
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Bottom 2 CTA Buttons */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 mt-3 border-t border-slate-200/80 dark:border-border/80">
+                      {currentSpotlight.ctaLink.startsWith("#") ? (
+                        <a
+                          href={currentSpotlight.ctaLink}
+                          className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-2.5 sm:py-3 px-5 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-primary/20 transition-all cursor-pointer text-sm group"
+                        >
+                          <span>{currentSpotlight.ctaText}</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={currentSpotlight.ctaLink}
+                          className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-2.5 sm:py-3 px-5 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-primary/20 transition-all cursor-pointer text-sm group"
+                        >
+                          <span>{currentSpotlight.ctaText}</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                      )}
+
+                      <a
+                        href={`tel:${currentSpotlight.rawPhone}`}
+                        className="w-full bg-white dark:bg-card hover:bg-red-50 dark:hover:bg-red-950/20 text-primary border-2 border-primary font-bold py-2.5 sm:py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer text-sm"
+                      >
+                        <Phone className="w-4 h-4" />
+                        <span>Call Now</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
@@ -396,7 +739,7 @@ export default function Dealer() {
       <BlurDivider />
 
       {/* ── AUTHORIZED DEALERS DIRECTORY ── */}
-      <section className="py-20 bg-muted/20 relative">
+      <section id="dealer-directory-section" className="py-20 bg-muted/20 relative">
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-12">
@@ -462,18 +805,9 @@ export default function Dealer() {
                       {filteredDealers.map((dealer) => (
                         <tr
                           key={`mob-${dealer.id}`}
-                          className="hover:bg-muted/30 transition-colors cursor-pointer"
-                          onClick={() => {
-                            const mapEl = document.getElementById("india-dealer-map") as any;
-                            if (mapEl && (window as any).L && mapEl._leaflet_map) {
-                              mapEl._leaflet_map.flyTo([dealer.lat, dealer.lng], 9);
-                              if (mapEl._dealer_markers && mapEl._dealer_markers[dealer.id]) {
-                                setTimeout(() => {
-                                  mapEl._dealer_markers[dealer.id].openPopup();
-                                }, 300);
-                              }
-                            }
-                          }}
+                          className="hover:bg-red-50/50 dark:hover:bg-red-950/20 transition-colors cursor-pointer"
+                          onClick={() => handleDealerRowClick(dealer)}
+                          title={dealer.id === "8" ? "Click row to view full partner profile" : `Click row to view ${dealer.dealerName} on map`}
                         >
                           {/* Column 1: Dealer Name + Email + Mobile */}
                           <td className="py-3.5 px-3 align-top space-y-2">
@@ -550,18 +884,9 @@ export default function Dealer() {
                       {filteredDealers.map((dealer) => (
                         <tr
                           key={`dt-${dealer.id}`}
-                          className="hover:bg-muted/30 transition-colors group cursor-pointer"
-                          onClick={() => {
-                            const mapEl = document.getElementById("india-dealer-map") as any;
-                            if (mapEl && (window as any).L && mapEl._leaflet_map) {
-                              mapEl._leaflet_map.flyTo([dealer.lat, dealer.lng], 9);
-                              if (mapEl._dealer_markers && mapEl._dealer_markers[dealer.id]) {
-                                setTimeout(() => {
-                                  mapEl._dealer_markers[dealer.id].openPopup();
-                                }, 300);
-                              }
-                            }
-                          }}
+                          className="hover:bg-red-50/50 dark:hover:bg-red-950/20 transition-colors group cursor-pointer"
+                          onClick={() => handleDealerRowClick(dealer)}
+                          title={dealer.id === "8" ? "Click row to view full partner profile" : `Click row to view ${dealer.dealerName} on map`}
                         >
                           {/* Dealer Name */}
                           <td className="py-4 px-3 font-bold text-foreground align-top text-xs">

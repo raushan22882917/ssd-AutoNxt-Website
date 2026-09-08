@@ -123,7 +123,12 @@ export default function Navbar() {
                   : "text-foreground/70"
               )}
               data-testid={`link-nav-${link.href.replace("/", "") || "home"}`}
-              onClick={() => trackClick(link.name)}
+              onClick={() => {
+                trackClick(link.name);
+                if (location === link.href || location === link.href.slice(0, -1)) {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
               onMouseEnter={() => setHoveredIndex(index)}
             >
               <span className="relative z-10">{link.name}</span>
@@ -290,6 +295,9 @@ export default function Navbar() {
               onClick={() => {
                 setMobileMenuOpen(false);
                 trackClick(link.name);
+                if (location === link.href || location === link.href.slice(0, -1)) {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
               }}
               className={cn(
                 "block px-4 py-2.5 rounded-md text-base font-medium",
