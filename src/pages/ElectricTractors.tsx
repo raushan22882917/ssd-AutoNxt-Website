@@ -30,12 +30,12 @@ const CONTENT: Record<string, any> = {
     heroSubtitle: "Explore how electric tractors are transforming agriculture with advanced technology, lower operating costs, reduced maintenance, and sustainable performance. Learn everything you need to know to make informed decisions about the future of farming.",
     bookDemo: "Book a Demo",
     viewModels: "Explore Models",
-    
+
     sectionIntroLabel: "Introduction",
     sectionAdvantagesLabel: "Key Advantages",
     sectionCertLabel: "Certification & Excellence",
     heroBadge: "Zero Emissions · High Power",
-    
+
     whatIsTitle: "What is an Electric Tractor?",
     whatIsP1: "An electric tractor is a battery-powered agricultural and industrial vehicle that functions without a conventional diesel internal combustion engine. Powered by advanced high-torque electric motors (such as Permanent Magnet Synchronous Motors) and high-density rechargeable battery packs, it delivers instant maximum torque at zero RPM. This design ensures highly responsive and precise operation, near-silent performance, and zero direct tailpipe emissions.",
     whatIsP2: "Built on high-voltage architectures, AutoNXT electric tractors achieve high efficiency with zero exhaust fumes, minimal moving parts, and whisper-quiet operation. This transition doesn't just protect the environment — it drastically improves driver comfort and lowers running costs to a fraction of a diesel equivalent.",
@@ -200,7 +200,7 @@ const CONTENT: Record<string, any> = {
     ctaTitle: "Experience the Power in Person",
     ctaDesc: "Book a live test drive or schedule a demo at your farm to see how much you can save with AutoNxt.",
     ctaButton: "Book Test Drive Now",
-    
+
     // Savings Calculator & Pricing Section (CHANGE 3 & 4)
     calculatorTitle: "Electric Tractor Running Cost Calculator",
     calculatorSubtitle: "See how much you can save by switching from a traditional diesel tractor to an AutoNXT electric tractor.",
@@ -247,12 +247,12 @@ const CONTENT: Record<string, any> = {
     heroSubtitle: "जानें कि कैसे इलेक्ट्रिक ट्रैक्टर उन्नत प्रौद्योगिकी, कम परिचालन लागत, कम रखरखाव और टिकाऊ प्रदर्शन के साथ कृषि को बदल रहे हैं। खेती के भविष्य के बारे में सूचित निर्णय लेने के लिए वह सब कुछ सीखें जो आपको जानना आवश्यक है।",
     bookDemo: "डेमो बुक करें",
     viewModels: "मॉडल देखें",
-    
+
     sectionIntroLabel: "परिचय",
     sectionAdvantagesLabel: "प्रमुख लाभ",
     sectionCertLabel: "प्रमाणीकरण और उत्कृष्टता",
     heroBadge: "शून्य उत्सर्जन · उच्च शक्ति",
-    
+
     whatIsTitle: "इलेक्ट्रिक ट्रैक्टर क्या है?",
     whatIsP1: "एक इलेक्ट्रिक ट्रैक्टर एक आधुनिक उपयोगिता वाहन है जो पारंपरिक आंतरिक दहन (डीजल) इंजन को एक उन्नत बैटरी-संचालित इलेक्ट्रिक motor ड्राइवट्रेन से बदल देता है। जीवाश्म ईंधन जलाने के बजाय, यह उच्च प्रदर्शन वाले लिथियम-आयन सेल में संग्रहीत स्वच्छ ऊर्जा का उपयोग करता है।",
     whatIsP2: "उच्च-वोल्टेज आर्किटेक्चर पर निर्मित, ऑटोनेक्स्ट इलेक्ट्रिक ट्रैक्टर शून्य निकास धुएं, न्यूनतम गतिशील भागों और बेहद शांत संचालन के साथ उच्च दक्षता प्राप्त करते हैं। यह बदलाव न केवल पर्यावरण की रक्षा करता है बल्कि चालक के स्वास्थ्य में भी सुधार करता है।",
@@ -453,12 +453,12 @@ const CONTENT: Record<string, any> = {
     heroSubtitle: "प्रगत तंत्रज्ञान, कमी ऑपरेटिंग खर्च, कमी देखभाल आणि शाश्वत कामगिरीसह इलेक्ट्रिक ट्रॅक्टर शेतीमध्ये कशी क्रांती घडवत आहेत ते जाणून घ्या. शेतीच्या भविष्याबद्दल माहितीपूर्ण निर्णय घेण्यासाठी आवश्यक असलेली प्रत्येक गोष्ट शिका.",
     bookDemo: "डेमो बुक करा",
     viewModels: "मॉडेल पहा",
-    
+
     sectionIntroLabel: "परिचय",
     sectionAdvantagesLabel: "मुख्य फायदे",
     sectionCertLabel: "प्रमाणीकरण आणि उत्कृष्टता",
     heroBadge: "शून्य उत्सर्जन · उच्च शक्ती",
-    
+
     whatIsTitle: "इलेक्ट्रिक ट्रॅक्टर म्हणजे काय?",
     whatIsP1: "इलेक्ट्रिक ट्रॅक्टर हे एक आधुनिक उपयुक्तता वाहन आहे जे पारंपारिक अंतर्गत ज्वलन (डिझेल) इंजिनला प्रगत बॅटरी-चालित इलेक्ट्रिक मोटर ड्राइव्हट्रेनसह बदलते. जीवाश्म इंधन जाळण्याऐवजी, ते स्वच्छ उर्जेचा वापर करते.",
     whatIsP2: "हाय-व्होल्टेज आर्किटेक्चरवर तयार केलेले, ऑटोनेक्स्ट इलेक्ट्रिक ट्रॅक्टर शून्य एक्झॉस्ट धूर, किमान हलणारे भाग आणि अत्यंत शांत ऑपरेशनसह उच्च कार्यक्षमता प्राप्त करतात. यामुळे धावण्याचा खर्चही मोठ्या प्रमाणात कमी होतो.",
@@ -678,12 +678,12 @@ const CONTENT: Record<string, any> = {
     heroSubtitle: "అధునాతన సాంకేతికత, తక్కువ నిర్వహణ ఖర్చులు, తక్కువ మెయింటెనెన్స్ మరియు స్థిరమైన పనితీరుతో ఎలక్ట్రిక్ ట్రాక్టర్లు వ్యవసాయాన్ని ఎలా మారుస్తున్నాయో తెలుసుకోండి. వ్యవసాయం భవిష్యత్తు గురించి సమాచారంతో కూడిన నిర్ణయాలు తీసుకోవడానికి మీకు తెలుసుకోవలసిన ప్రతిదీ నేర్చుకోండి.",
     bookDemo: "డెమో బుక్ చేయండి",
     viewModels: "మోడల్స్ చూడండి",
-    
+
     sectionIntroLabel: "పరిచయం",
     sectionAdvantagesLabel: "ముఖ్య ప్రయోజనాలు",
     sectionCertLabel: "సర్టిఫికేషన్ & శ్రేష్ఠత",
     heroBadge: "సున్నా ఉద్గారాలు · అధిక శక్తి",
-    
+
     whatIsTitle: "ఎలక్ట్రిక్ ట్రాక్టర్ అంటే ఏమిటి?",
     whatIsP1: "ఎలక్ట్రిక్ ట్రాక్టర్ అనేది సంప్రదాయ డీజిల్ ఇంజిన్‌ను అధునాతన బ్యాటరీ-ఆధారిత ఎలక్ట్రిక్ మోటార్ డ్రైవ్‌ట్రెయిన్‌తో భర్తీ చేసే ఒక ఆధునిక వాహనం. ఇది శిలాజ ఇంధనాలను ఉపయోగించకుండా, బ్యాటరీలో నిల్వ చేయబడిన స్వచ్ఛమైన విద్యుత్ శక్తిని ఉపయోగిస్తుంది.",
     whatIsP2: "ఆటోనెక్స్ట్ ఎలక్ట్రిక్ ట్రాక్టర్లు సున్నా పొగలు, కనీస కదిలే భాగాలు మరియు నిశ్శబ్ద ఆపరేషన్‌తో అధిక సామర్థ్యాన్ని సాధిస్తాయి. ఇది పర్యావరణాన్ని రక్షించడమే కాకుండా, రన్నింగ్ ఖర్చులను భారీగా తగ్గిస్తుంది.",
@@ -981,7 +981,7 @@ export default function ElectricTractors() {
       desc: t.tractorDetailPage?.tractors?.x45c2?.desc,
       specs: [
         { label: content.labelPower || "Power", value: "32 kW (45HP Equiv)" },
-        { label: content.labelBattery || "Battery Capacity", value: ">38.4 kWh" },
+        { label: content.labelBattery || "Battery Capacity", value: "38.4 kWh" },
         { label: content.labelRange || "Range", value: "60 km" }
       ],
       glowColor: "rgba(5,150,105,0.15)",
@@ -997,7 +997,7 @@ export default function ElectricTractors() {
       desc: t.tractorDetailPage?.tractors?.h55c2?.desc,
       specs: [
         { label: content.labelPower || "Power", value: "45 kW (55HP Equiv)" },
-        { label: content.labelBattery || "Battery Capacity", value: "66 kWh" },
+        { label: content.labelBattery || "Battery Capacity", value: "63.89 kwh" },
         { label: content.labelRange || "Range", value: "80 km" }
       ],
       glowColor: "rgba(30,64,175,0.15)",
@@ -1010,7 +1010,7 @@ export default function ElectricTractors() {
     {
       model: "H55C2",
       power: "45 kW (55 HP Equivalent)",
-      battery: "66 kWh (LFP Liquid Cooled)",
+      battery: "63.89 kwh (LFP Liquid Cooled)",
       range: "80 km (with Rated Load)",
       transmission: "Constant Mesh (Carraro) (8F + 2R)",
       charging: "AC Fast 13.2 kW / DC Fast 40kW",
@@ -1020,7 +1020,7 @@ export default function ElectricTractors() {
     {
       model: "X45C2",
       power: "32 kW (45 HP Equivalent)",
-      battery: ">38.4 kWh (LFP04 Prismatic)",
+      battery: "38.4 kWh (LFP04 Prismatic)",
       range: "60 km (with Rated Load)",
       transmission: "Constant Mesh (Carraro) (8F + 2R)",
       charging: "AC Slow 6.6 kW / AC Fast 13.2 kW",
@@ -1074,9 +1074,9 @@ export default function ElectricTractors() {
 
   return (
     <div className="w-full min-h-screen bg-background text-foreground pt-16">
-      <SEO 
-        title={content.metaTitle} 
-        description={content.metaDesc} 
+      <SEO
+        title={content.metaTitle}
+        description={content.metaDesc}
         keywords={content.metaKeywords}
         url="/electric-tractors"
         schema={pageSchemas}
@@ -1104,9 +1104,9 @@ export default function ElectricTractors() {
         <div className="relative w-full aspect-[1675/939] px-4 sm:px-0 sm:absolute sm:inset-0 sm:aspect-auto sm:h-full z-0">
           {/* Top gradient for desktop */}
           <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent pointer-events-none z-10 rounded-t-xl sm:rounded-t-none" />
-          <img 
-            src="/images/hero/image2.webp" 
-            alt="AutoNxt Electric Tractors" 
+          <img
+            src="/images/hero/image2.webp"
+            alt="AutoNxt Electric Tractors"
             className="w-full h-full object-cover object-center rounded-2xl sm:rounded-none"
             {...{ fetchpriority: "high" }}
             decoding="async"
@@ -1691,7 +1691,7 @@ export default function ElectricTractors() {
                   <div className="bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border border-emerald-500/20 rounded-2xl p-6 text-center shadow-inner relative overflow-hidden group">
                     {/* Pulsing light */}
                     <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                    
+
                     <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
                       {content.annualSavings}
                     </p>
@@ -1755,7 +1755,7 @@ export default function ElectricTractors() {
                 <Sparkles className="w-5 h-5 text-primary animate-pulse" />
                 <span>{content.priceDependsTitle}</span>
               </h3>
-              
+
               <ul className="space-y-4">
                 {content.priceDependsItems?.map((item: string, i: number) => (
                   <li key={i} className="flex gap-3 items-center">

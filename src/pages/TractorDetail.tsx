@@ -69,7 +69,7 @@ const H55C2_FULL_SPECS = [
   { label: "Motor Power", value: "45 kW (55 HP Equivalent)" },
   { label: "Motor Type", value: "PMSM (Permanent Magnet Synchronous Motor)" },
   { label: "Max Torque", value: "410 NM" },
-  { label: "Battery Pack Capacity", value: "66 kWh (LFP Liquid Cooled Battery)" },
+  { label: "Battery Pack Capacity", value: "63.89 kwh (LFP Liquid Cooled Battery)" },
   { label: "(Lithium Ferro Phosphate) LFP", value: "" },
   { label: "Charger (AC)", value: "AC Fast - 13.2 kW (off-board, optional), III Phase Charger" },
   { label: "DC Fast Charger", value: "DC Fast - 40kV (off-board, optional), III Phase Charger, DUAL Gun Double Clutch" },
@@ -166,7 +166,7 @@ const getHighlightsData = (slug: string, lang: string = "en") => {
     return [
       { label: "Power Equivalent", value: "55 HP", desc: "45 kW PMSM Motor" },
       { label: "Top Speed", value: "35 km/h", desc: "1.9 - 35 km/h Range" },
-      { label: "LFP Battery", value: "66 kWh", desc: "Liquid Cooled LFP" },
+      { label: "LFP Battery", value: "63.89 kwh", desc: "Liquid Cooled LFP" },
       { label: "Fast Charging", value: "40 kW", desc: "DC Fast Charger Support" },
       { label: "Warranty", value: "5 Yrs / 1500", desc: "Battery Warranty" },
       { label: "Max Payload", value: "18 Tons", desc: "Heavy Haulage Ready" }
@@ -206,7 +206,7 @@ const getFAQsData = (slug: string, lang: string = "en") => {
     return [
       {
         question: `How long does the AutoNxt ${modelName} run on a single charge?`,
-        answer: `The AutoNxt ${modelName} has an 80 km range on road haulage under rated loads and handles continuous field operations powered by its 66 kWh liquid-cooled LFP battery. Actual range depends on soil conditions, implement type, and tractor load.`
+        answer: `The AutoNxt ${modelName} has an 80 km range on road haulage under rated loads and handles continuous field operations powered by its 63.89 kwh liquid-cooled LFP battery. Actual range depends on soil conditions, implement type, and tractor load.`
       },
       {
         question: `Can the ${modelName} operate standard PTO implements?`,
@@ -218,7 +218,7 @@ const getFAQsData = (slug: string, lang: string = "en") => {
       },
       {
         question: `What battery technology is used in the ${modelName}?`,
-        answer: `The ${modelName} uses a 66 kWh Lithium Iron Phosphate (LFP) battery with an active liquid cooling system, ensuring stable power delivery under heavy load and extreme temperatures. IP67 rated.`
+        answer: `The ${modelName} uses a 63.89 kwh Lithium Iron Phosphate (LFP) battery with an active liquid cooling system, ensuring stable power delivery under heavy load and extreme temperatures. IP67 rated.`
       },
       {
         question: `What warranty is included with the ${modelName}?`,
@@ -639,8 +639,8 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
                     key={gi}
                     onClick={() => setActiveSpecGroup(gi)}
                     className={`flex-1 min-w-[120px] px-4 py-3.5 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border-b-2 transition-all ${isActive
-                        ? "border-primary text-primary bg-card"
-                        : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/10"
+                      ? "border-primary text-primary bg-card"
+                      : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/10"
                       }`}
                   >
                     <IconComponent className="w-4 h-4 shrink-0" />
@@ -872,9 +872,9 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
             <div className="prose prose-neutral max-w-none text-muted-foreground text-sm space-y-4 leading-relaxed">
               <p>
                 {tractorKey === "h55c2" ? (
-                  translate("The AutoNxt H55C2 is AutoNxt's most powerful zero-emission electric tractor, built for large-scale agriculture and heavy industrial operations. With a 45 kW PMSM motor, 66 kWh liquid-cooled LFP battery, and Carraro constant mesh transmission, it delivers 410 NM of peak torque and an 80 km range under rated load. Designed to replace the heaviest diesel tractors while eliminating fuel costs and reducing maintenance by up to 90%.", lang)
+                  translate("The AutoNxt H55C2 is AutoNxt's most powerful zero-emission electric tractor, built for large-scale agriculture and heavy industrial operations. With a 45 kW PMSM motor, 63.89 kwh liquid-cooled LFP battery, and Carraro constant mesh transmission, it delivers 410 NM of peak torque and an 80 km range under rated load. Designed to replace the heaviest diesel tractors while eliminating fuel costs and reducing maintenance by up to 90%.", lang)
                 ) : tractorKey === "x45c2" ? (
-                  translate("The AutoNxt X45C2 is designed for high-efficiency commercial farming and industrial haulage. With a 32 kW PMSM motor, >38.4 kWh LFP04 Prismatic battery, and Carraro constant mesh transmission, it delivers 223 NM of peak torque and a 60 km range on rated load. Dual charging support — onboard 6.6 kW AC slow and optional 13.2 kW AC fast off-board — enables continuous commercial operation.", lang)
+                  translate("The AutoNxt X45C2 is designed for high-efficiency commercial farming and industrial haulage. With a 32 kW PMSM motor, 38.4 kWh LFP04 Prismatic battery, and Carraro constant mesh transmission, it delivers 223 NM of peak torque and a 60 km range on rated load. Dual charging support — onboard 6.6 kW AC slow and optional 13.2 kW AC fast off-board — enables continuous commercial operation.", lang)
                 ) : (
                   translate("The AutoNxt X45H2 is a revolution in heavy-duty agricultural machinery. As India's premier high-performance electric tractor, it is specifically engineered to replace heavy 45 HP diesel tractors while reducing operational costs by up to 80%. Designed for progressive farmers, municipal corporations, and heavy industrial applications, the X45H2 features a powerful 32 kW PMSM motor and a liquid-cooled LFP battery pack that delivers consistent, high-torque output for tilling, ploughing, and haulage.", lang)
                 )}

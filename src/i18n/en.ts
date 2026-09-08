@@ -209,7 +209,7 @@ export const en = {
         desc: "45HP heavy-duty performance with zero emissions — high efficiency and long battery life.",
         specs: [
           { label: "Motor", value: "32 kW" },
-          { label: "Battery", value: ">38.4 kWh" },
+          { label: "Battery", value: "38.4 kWh" },
           { label: "Range", value: "60 km" },
         ],
       },
@@ -217,10 +217,10 @@ export const en = {
         name: "AutoNxt H55C2",
         type: "55HP Electric Tractor",
         tag: "High Performance",
-        desc: "High-performance 55HP electric tractor with 66 kWh liquid-cooled LFP battery, Carraro transmission, and 80 km range.",
+        desc: "High-performance 55HP electric tractor with 63.89 kwh liquid-cooled LFP battery, Carraro transmission, and 80 km range.",
         specs: [
           { label: "Motor", value: "45 kW" },
-          { label: "Battery", value: "66 kWh" },
+          { label: "Battery", value: "63.89 kwh" },
           { label: "Range", value: "80 km" },
         ],
       },
@@ -524,10 +524,10 @@ export const en = {
       h55c2: {
         badge: "High Performance",
         type: "55HP Electric Tractor",
-        desc: "High-performance 55HP electric tractor with 66 kWh LFP liquid-cooled battery, Carraro transmission, 410 NM torque, and 80 km range for demanding agricultural and industrial operations.",
+        desc: "High-performance 55HP electric tractor with 63.89 kwh LFP liquid-cooled battery, Carraro transmission, 410 NM torque, and 80 km range for demanding agricultural and industrial operations.",
         specs: {
           power: "45 kW",
-          battery: "66 kWh LFP",
+          battery: "63.89 kwh LFP",
           range: "80 km",
           charging: "AC Fast 13.2 kW / DC Fast 40kW DUAL Gun"
         }
@@ -538,7 +538,7 @@ export const en = {
         desc: "High-efficiency 45HP electric tractor for commercial farming with water-cooled PMSM motor, 60 km range, smart telematics, and onboard fast charging.",
         specs: {
           power: "32 kW",
-          battery: ">38.4 kWh LFP",
+          battery: "38.4 kWh LFP",
           range: "60 km",
           charging: "AC Slow 6.6 kW / AC Fast 13.2 kW"
         }
@@ -728,13 +728,13 @@ export const en = {
         badge: "High Performance",
         badgeColor: "bg-accent",
         tagline: "High-Performance Electric Power for Demanding Agricultural & Industrial Operations",
-        desc: "The H55C2 brings AutoNxt's most powerful zero-emission electric drivetrain to large-scale agriculture and industrial operations. With a 45 kW PMSM motor and 66 kWh LFP liquid-cooled battery, it delivers 410 NM of torque and an 80 km range with rated load. Built for India's most demanding farming and industrial environments.",
+        desc: "The H55C2 brings AutoNxt's most powerful zero-emission electric drivetrain to large-scale agriculture and industrial operations. With a 45 kW PMSM motor and 63.89 kwh LFP liquid-cooled battery, it delivers 410 NM of torque and an 80 km range with rated load. Built for India's most demanding farming and industrial environments.",
         image: "/3dmodel/h55c2.glb",
         glbSrc: "/3dmodel/h55c2.glb",
         status: "available",
         specs: [
           { label: "Motor Power", value: "45 kW (55 HP Equivalent)" },
-          { label: "Battery Capacity", value: "66 kWh (LFP Liquid Cooled)" },
+          { label: "Battery Capacity", value: "63.89 kwh (LFP Liquid Cooled)" },
           { label: "Charger (AC)", value: "AC Fast - 13.2 kW (off-board, optional) III Phase" },
           { label: "DC Fast Charger", value: "DC Fast - 40kW (off-board, optional) DUAL Gun" },
           { label: "Gear", value: "8F + 2R" },
@@ -751,7 +751,7 @@ export const en = {
         features: [
           {
             title: "Liquid-Cooled LFP Battery Pack",
-            desc: "Advanced 66 kWh LFP battery with liquid cooling ensures stable power delivery even under heavy load and extreme temperatures, designed for continuous operation in demanding industrial and agricultural environments."
+            desc: "Advanced 63.89 kwh LFP battery with liquid cooling ensures stable power delivery even under heavy load and extreme temperatures, designed for continuous operation in demanding industrial and agricultural environments."
           },
           {
             title: "Carraro Constant Mesh Transmission",
@@ -764,7 +764,7 @@ export const en = {
         ],
         battery: [
           { label: "Chemistry", value: "Lithium Iron Phosphate (LFP)" },
-          { label: "Capacity", value: "66 kWh (Liquid Cooled)" },
+          { label: "Capacity", value: "63.89 kwh (Liquid Cooled)" },
           { label: "Cell Cycle Life", value: "1,500+ charging-discharge cycles" },
           { label: "Warranty", value: "5 years / 1500 charging cycles (whichever is earlier)" },
           { label: "IP Rating", value: "IP67" },
@@ -788,7 +788,7 @@ export const en = {
         ],
         highlights: [
           "Most powerful electric tractor in AutoNxt's lineup",
-          "66 kWh liquid-cooled LFP battery — 80 km range with rated load",
+          "63.89 kwh liquid-cooled LFP battery — 80 km range with rated load",
           "410 NM peak torque with Carraro transmission",
           "Dual charging: AC Fast 13.2 kW + DC Fast 40 kW DUAL Gun",
           "2800 kg hydraulic lifting capacity",
@@ -802,13 +802,13 @@ export const en = {
         badge: "High Efficiency",
         badgeColor: "bg-emerald-700",
         tagline: "Commercial Grade High-Efficiency Electric Tractor",
-        desc: "The X45C2 is AutoNxt's high-efficiency agricultural and industrial electric tractor. Engineered for commercial farming and medium-duty industrial tasks, it features a 32 kW PMSM motor, a >38.4 kWh LFP battery pack, and a 60 km range on rated load. Built for demanding environments with zero direct emissions.",
+        desc: "The X45C2 is AutoNxt's high-efficiency agricultural and industrial electric tractor. Engineered for commercial farming and medium-duty industrial tasks, it features a 32 kW PMSM motor, a 38.4 kWh LFP battery pack, and a 60 km range on rated load. Built for demanding environments with zero direct emissions.",
         image: "/3dmodel/x45.glb",
         glbSrc: "/3dmodel/x45.glb",
         status: "available",
         specs: [
           { label: "Motor Power", value: "32 kW (45 HP)" },
-          { label: "Battery Capacity", value: ">38.4 kWh (LFP)" },
+          { label: "Battery Capacity", value: "38.4 kWh (LFP)" },
           { label: "Range", value: "60 km with Rated Load" },
           { label: "Charge Time", value: "AC Slow 6.6 kW / AC Fast 13.2 kW" },
           { label: "Max Torque", value: "223 NM" },
@@ -823,7 +823,7 @@ export const en = {
         features: [
           {
             title: "LFP04 Prismatic Battery Pack",
-            desc: "Advanced Lithium Ferro Phosphate (LFP) chemistry with >38.4 kWh capacity and 1500+ long-life charging cycles, offering stable power delivery even in extreme climates."
+            desc: "Advanced Lithium Ferro Phosphate (LFP) chemistry with 38.4 kWh capacity and 1500+ long-life charging cycles, offering stable power delivery even in extreme climates."
           },
           {
             title: "Remote Fleet Telematics",
@@ -836,7 +836,7 @@ export const en = {
         ],
         battery: [
           { label: "Chemistry", value: "Lithium Iron Phosphate (LFP04 Prismatic)" },
-          { label: "Capacity", value: ">38.4 kWh" },
+          { label: "Capacity", value: "38.4 kWh" },
           { label: "Cell Cycle Life", value: "1500 charging–discharge cycles" },
           { label: "Warranty", value: "5 years / 1500 charging-discharge cycles (whichever is earlier)" },
           { label: "Onboard Charger", value: "Yes — 6.6 kW (inbuilt)" },
@@ -974,10 +974,10 @@ export const en = {
         hp: "55HP Equivalent",
         status: "available",
         statusLabel: "Available Now",
-        desc: "High-performance 55HP equivalent electric tractor with 66 kWh liquid-cooled LFP battery, Carraro transmission, 410 NM torque, and 80 km range. Built for heavy agricultural and industrial operations.",
+        desc: "High-performance 55HP equivalent electric tractor with 63.89 kwh liquid-cooled LFP battery, Carraro transmission, 410 NM torque, and 80 km range. Built for heavy agricultural and industrial operations.",
         specs: [
           { label: "Motor", value: "45 kW" },
-          { label: "Battery", value: "66 kWh" },
+          { label: "Battery", value: "63.89 kwh" },
           { label: "Range", value: "80 km" },
         ],
         accentBg: "bg-accent/5",
@@ -994,7 +994,7 @@ export const en = {
         desc: "High-efficiency 45HP electric tractor with advanced features for medium-scale operations. A perfect balance of reliability and zero-emission sustainability.",
         specs: [
           { label: "Motor", value: "32 kW" },
-          { label: "Battery", value: ">38.4 kWh" },
+          { label: "Battery", value: "38.4 kWh" },
           { label: "Range", value: "60 km" },
         ],
         accentBg: "bg-primary/5",

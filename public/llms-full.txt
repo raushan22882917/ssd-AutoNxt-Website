@@ -77,7 +77,7 @@ Official URL: https://www.autonxt.in/product/x45c2/
 * Motor Power: 32 kW (45 HP Equivalent)
 * Max Drivetrain Torque: 223 Nm
 * Peak Drivetrain Efficiency: 96%
-* Battery Capacity: >38.4 kWh
+* Battery Capacity: 38.4 kWh
 * Battery Chemistry: Lithium Iron Phosphate (LFP04 Prismatic)
 * Battery IP Rating: IP67 Waterproofed
 * Onboard Charger: Inbuilt 6.6 kW AC Onboard
@@ -108,7 +108,7 @@ Official URL: https://www.autonxt.in/product/h55c2/
 * Max Torque: 410 Nm
 * Peak Drivetrain Efficiency: 96%
 * Rated RPM: 2200 RPM
-* Battery Capacity: 66 kWh
+* Battery Capacity: 63.89 kwh
 * Battery Chemistry: Lithium Iron Phosphate (LFP) with active liquid cooling
 * Battery IP Rating: IP67 Waterproofed
 * Charger (AC): AC Fast - 13.2 kW (optional off-board, 3 Phase)
