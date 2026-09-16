@@ -137,7 +137,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
   {
     slug: "pratik",
     name: "Pratik",
-    role: "Lead – Corporate Finance & FP&A",
+    role: "Head of FP&A",
     category: "finance",
     categoryLabel: "Finance & Accounts",
     qualification: "Chartered Accountant (CA)",
@@ -511,7 +511,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     },
     "pratik": {
       name: "प्रतीक",
-      role: "लीड – कॉर्पोरेट फाइनेंस एंड एफपीएंडए (Lead – Corporate Finance & FP&A)",
+      role: "हेड ऑफ एफपीएंडए (Head of FP&A)",
       categoryLabel: "वित्त एवं लेखा",
       qualification: "चार्टर्ड अकाउंटेंट (CA)",
       location: "ठाणे, महाराष्ट्र, भारत",
@@ -655,7 +655,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     },
     "pratik": {
       name: "प्रतीक",
-      role: "लीड – कॉर्पोरेट फायनान्स अँड एफपीअँडए (Lead – Corporate Finance & FP&A)",
+      role: "हेड ऑफ एफपीअँडए (Head of FP&A)",
       categoryLabel: "वित्त आणि लेखा",
       qualification: "चार्टर्ड अकाउंटंट (CA)",
       location: "ठाणे, महाराष्ट्र, भारत",
@@ -798,7 +798,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     },
     "pratik": {
       name: "ప్రతీక్",
-      role: "లీడ్ – కార్పొరేట్ ఫైనాన్స్ & FP&A (Lead – Corporate Finance & FP&A)",
+      role: "హెడ్ ఆఫ్ FP&A (Head of FP&A)",
       categoryLabel: "ఫైనాన్స్ & అకౌంట్స్",
       qualification: "చార్టర్డ్ అకౌంటెంట్ (CA)",
       location: "థానే, మహారాష్ట్ర, భారతదేశం",
