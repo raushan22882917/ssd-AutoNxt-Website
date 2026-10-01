@@ -4,6 +4,7 @@ import { useGLTF, OrbitControls, ContactShadows, Bounds, useBounds } from "@reac
 import type { Group } from "three";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/contexts/LanguageContext";
+import { getModelUrl } from "@/lib/modelUrls";
 const defaultTractor = "/images/product-ev-platform.webp";
 
 /* ── Wire Draco decoder into useGLTF's loader once at module level ── */
@@ -86,7 +87,8 @@ function ScreenshotCapture({ src, fallback, onCapture }: { src: string; fallback
 
 /* ── Animated GLB model ── */
 function TractorModel({ src, rotate }: { src: string; rotate: boolean }) {
-  const { scene } = useGLTF(src, true, true);
+  const modelUrl = getModelUrl(src);
+  const { scene } = useGLTF(modelUrl, true, true);
   const ref = useRef<Group>(null);
 
   useFrame((state) => {
