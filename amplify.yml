@@ -5,6 +5,7 @@ frontend:
       commands:
         - npm ci
         - npx playwright install chromium
+        - node scripts/download-3d-models.mjs
     build:
       commands:
         - npm run build

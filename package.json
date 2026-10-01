@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/download-3d-models.mjs",
+    "prebuild": "node scripts/download-3d-models.mjs",
+    "sync:models": "node scripts/download-3d-models.mjs",
     "build": "vite build && node scripts/prerender.mjs && node scripts/validate-schemas.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
