@@ -20,19 +20,19 @@ import {
 import { BlurDivider } from "@/components/ui/blur-divider"
 
 
-// Facility — garage-entry is the LCP image (6.7 MB → ~120 KB WebP)
-const facilityGarage = "/images/facility/garage-entry.jpg"
-const facilityLeft   = "/images/facility/left-wall.jpg"
-const facilityRight  = "/images/facility/right-wall.jpg"
+// Facility — garage-entry WebP
+const facilityGarage = "/images/facility/garage-entry.webp"
+const facilityLeft   = "/images/facility/left-wall.webp"
+const facilityRight  = "/images/facility/right-wall.webp"
 
 // Events
-const fieldImg1 = "/images/events/event-1.jpg"
-const fieldImg2 = "/images/events/event-2.jpg"
-const fieldImg3 = "/images/events/AutoNxt-Launch-3.jpg"
-const fieldImg4 = "/images/events/a4dfa761e10a3f20a4dfa761e10a3f20autonextelectractor2023.png"
-const fieldImg5 = "/images/events/event-5.jpg"
-const fieldImg6 = "/images/events/event-6.jpg"
-const fieldImg7 = "/images/events/event-7.jpg"
+const fieldImg1 = "/images/events/event-1.webp"
+const fieldImg2 = "/images/events/event-2.webp"
+const fieldImg3 = "/images/events/AutoNxt-Launch-3.webp"
+const fieldImg4 = "/images/events/a4dfa761e10a3f20a4dfa761e10a3f20autonextelectractor2023.webp"
+const fieldImg5 = "/images/events/event-5.webp"
+const fieldImg6 = "/images/events/event-6.webp"
+const fieldImg7 = "/images/events/event-7.webp"
 
 const JOURNEY_PATH_D =
   "M 100 220 C 200 220, 200 80, 300 80 C 400 80, 400 220, 500 220 C 600 220, 600 80, 700 80 C 800 80, 800 220, 900 220 C 1000 220, 1000 80, 1100 80"

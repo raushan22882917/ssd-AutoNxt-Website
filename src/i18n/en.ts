@@ -901,7 +901,7 @@ export const en = {
         desc: "Revolutionise biomass collection, processing, and transportation with zero emissions and low operating costs for a greener future.",
         detail: "AutoNxt Electric Tractors redefine efficiency in biomass operations. Designed for biomass collection, processing, and transportation, our tractors deliver reliability and sustainability in every cycle.",
         bg: "bg-lime-700",
-        img: "/images/doubletrolleysidedroneview.png",
+        img: "/images/doubletrolleysidedroneview.webp",
       },
       {
         title: "Cement Manufacturing",
@@ -910,7 +910,7 @@ export const en = {
         desc: "Optimise material handling, transportation, and site maintenance in cement plants — reducing downtime and enhancing productivity.",
         detail: "Experience the power of AutoNxt Electric Tractors in cement manufacturing. Our tractors optimise material handling, transportation, and site maintenance with zero emissions and advanced features.",
         bg: "bg-orange-700",
-        img: "/images/cement_industry.png",
+        img: "/images/cement_industry.webp",
       },
       {
         title: "Construction Industry",
@@ -919,7 +919,7 @@ export const en = {
         desc: "Unmatched versatility and power for site preparation, material handling, and equipment transportation — greener construction ahead.",
         detail: "AutoNxt Electric Tractors are the future of construction. With unmatched versatility and power, they excel in site preparation, material handling, and equipment transportation.",
         bg: "bg-yellow-700",
-        img: "/images/construction_industry.png",
+        img: "/images/construction_industry.webp",
       },
       {
         title: "Defence",
@@ -928,7 +928,7 @@ export const en = {
         desc: "Superior performance and rugged durability for military logistics, base maintenance, and all-terrain operations with remote operation options.",
         detail: "AutoNxt Electric Tractors offer superior performance and rugged durability for defence applications. From logistics support to base maintenance, they excel in the most demanding military environments.",
         bg: "bg-slate-700",
-        img: "/images/implements.png",
+        img: "/images/implements.webp",
       },
       {
         title: "Airport Operations",
@@ -946,7 +946,7 @@ export const en = {
         desc: "From material handling to logistics, our tractors streamline metal manufacturing operations while minimising environmental impact.",
         detail: "AutoNxt Electric Tractors redefine efficiency in metal manufacturing. From material handling to logistics, our tractors streamline operations while minimising environmental impact.",
         bg: "bg-slate-600",
-        img: "/images/videos/loaders-grabbers-thumbnail.png",
+        img: "/images/videos/loaders-grabbers-thumbnail.webp",
       },
     ],
     tractors: [
@@ -1038,7 +1038,7 @@ export const en = {
         tagline: "Zero-Emission Biomass Collection & Processing",
         desc: "India generates over 500 million tonnes of agricultural biomass annually. AutoNxt electric tractors are purpose-engineered for the unique demands of biomass collection, baling, transportation, and processing — delivering higher uptime, lower per-tonne cost, and zero exhaust emissions inside storage and processing facilities.",
         bg: "bg-lime-700",
-        image: "/images/doubletrolleysidedroneview.png",
+        image: "/images/doubletrolleysidedroneview.webp",
         applications: [
           {
             title: "Biomass Haulage",
@@ -1078,7 +1078,7 @@ export const en = {
         tagline: "Cleaner, Quieter Cement Plant Operations",
         desc: "Cement plants are dust-heavy, noise-intensive, and fuel-dependent environments. AutoNxt electric tractors transform internal logistics — from raw material handling to clinker transportation — reducing operational emissions and dramatically cutting fuel costs at scale.",
         bg: "bg-orange-700",
-        image: "/images/cement_industry.png",
+        image: "/images/cement_industry.webp",
         applications: [
           {
             title: "Raw Material Logistics",
@@ -1109,7 +1109,7 @@ export const en = {
         tagline: "Sustainable Power for India's Building Boom",
         desc: "India's construction sector adds millions of square metres of floor space every year. AutoNxt electric tractors bring zero-emission, high-torque performance to site preparation, material transport, and equipment positioning — reducing a site's carbon footprint while cutting fuel costs.",
         bg: "bg-yellow-700",
-        image: "/images/construction_industry.png",
+        image: "/images/construction_industry.webp",
         applications: [
           {
             title: "Material Haulage",
@@ -1135,7 +1135,7 @@ export const en = {
         tagline: "Silent. Rugged. Mission-Ready.",
         desc: "Defence and paramilitary operations demand equipment that is reliable under pressure, operable in austere environments, and increasingly — low acoustic and thermal signature. AutoNxt electric tractors are engineered for base logistics, airfield support, and all-terrain utility with remote operation capability on the roadmap.",
         bg: "bg-slate-700",
-        image: "/images/implements.png",
+        image: "/images/implements.webp",
         applications: [
           {
             title: "Base Logistics",
@@ -1187,7 +1187,7 @@ export const en = {
         tagline: "Heavy-Duty Electric Logistics for Metal Plants",
         desc: "Metal manufacturing facilities — from steel mills to aluminium smelters and metal fabrication plants — require intensive internal logistics. AutoNxt electric tractors handle heavy material haulage with high sustained torque, while eliminating diesel exhaust fumes in enclosed factory environments where worker health is paramount.",
         bg: "bg-slate-600",
-        image: "/images/videos/loaders-grabbers-thumbnail.png",
+        image: "/images/videos/loaders-grabbers-thumbnail.webp",
         applications: [
           {
             title: "Coil & Sheet Haulage",

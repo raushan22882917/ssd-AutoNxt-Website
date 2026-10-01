@@ -14,15 +14,15 @@ import { useLang } from "@/contexts/LanguageContext";
 
 const TAB_SHOWCASE_IMAGES = [
   {
-    images: ["/images/mobile/dahbaord.png"],
+    images: ["/images/mobile/dahbaord.webp"],
     alt: "NXT-Fleet web dashboard",
   },
   {
-    images: ["/images/mobile/phone1.png", "/images/mobile/phone2.png"],
+    images: ["/images/mobile/phone1.webp", "/images/mobile/phone2.webp"],
     alt: "AutoNxt mobile app",
   },
   {
-    images: ["/images/mobile/ttab.png"],
+    images: ["/images/mobile/ttab.webp"],
     alt: "AutoNxt tablet automation dashboard",
   },
 ] as const;

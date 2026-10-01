@@ -99,7 +99,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     driveFileId: "1nH1ByfiDkhX2zdHQH1-RsRhJhffmpHv3",
     description: "Explore how the AutoNXT tractor handles sugar cane haulage, supporting efficient transportation during harvesting operations.",
-    thumbnail: "/images/videos/sugarcane-haulage-thumbnail.png",
+    thumbnail: "/images/videos/sugarcane-haulage-thumbnail.webp",
     uploadDate: "2024-12-10"
   },
   {
@@ -107,7 +107,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     driveFileId: "1hMm1AWh5ZlZU4KrwOlGjQU_FUrqYH50r",
     description: "Experience the X45H2 Electric Tractor operating a square baler, showcasing its application in baling and forage management.",
-    thumbnail: "/images/videos/square-baler-thumbnail.png",
+    thumbnail: "/images/videos/square-baler-thumbnail.webp",
     uploadDate: "2025-04-09"
   },
   {
@@ -115,7 +115,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     driveFileId: "1lnV_4ak7SZ5lspGYiS1XsMhEHugV-ixg",
     description: "Watch the AutoNXT tractor perform silage baling, demonstrating its role in efficient forage harvesting operations.",
-    thumbnail: "/images/videos/silage-baler-thumbnail.png",
+    thumbnail: "/images/videos/silage-baler-thumbnail.webp",
     uploadDate: "2025-05-07"
   },
   {
@@ -123,7 +123,7 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     driveFileId: "1kZcl2PuWE8hWT5udTjOuymeSkXZuzj_S",
     description: "See precision spraying operations designed for vineyards and plantations, helping support effective crop care and field management.",
-    thumbnail: "/images/videos/spraying-thumbnail.png",
+    thumbnail: "/images/videos/spraying-thumbnail.webp",
     uploadDate: "2025-06-03"
   },
   {
@@ -131,14 +131,14 @@ const VIDEOS_DATA = [
     category: "Agriculture & Farming",
     driveFileId: "1an1w-hYSLyNUc67wAbqxgGrSuCF3JhRG",
     description: "A widescreen demonstration of the X45H2 carrying out ploughing operations in real farming conditions.",
-    thumbnail: "/images/videos/ploughing-thumbnail.jpg",
+    thumbnail: "/images/videos/ploughing-thumbnail.webp",
     uploadDate: "2025-06-22"
   },
   {
     title: "X45H2 Puddling in Rain and Flooded Fields",
     category: "Agriculture & Farming",
     description: "Watch as our AutoNxt Electric Tractor X45H2 takes on challenging puddling activities in the middle of heavy rains and flooded fields.",
-    thumbnail: "/images/videos/puddling-thumbnail.png",
+    thumbnail: "/images/videos/puddling-thumbnail.webp",
     driveFileId: "19prtbGWkdRHF3mESggZf-N0Aso7Nr3pM",
     uploadDate: "2024-09-11"
   },
@@ -146,7 +146,7 @@ const VIDEOS_DATA = [
     title: "Tug of War: Electric 45HP vs Diesel 47HP",
     category: "Agriculture & Farming",
     description: "A tug of war match between a diesel 47HP tractor versus our own AutoNxt Electric 45HP Tractor, demonstrating the superior torque and efficiency of the electric powertrain.",
-    thumbnail: "/images/videos/tug-of-war-thumbnail.png",
+    thumbnail: "/images/videos/tug-of-war-thumbnail.webp",
     driveFileId: "1JBjB8NrtRT7xFiN8bf-YSYbUKUW4fW0T",
     uploadDate: "2024-01-04"
   },
@@ -154,7 +154,7 @@ const VIDEOS_DATA = [
     title: "Swappable Battery Trials & High Load Pulling",
     category: "Agriculture & Farming",
     description: "Our customers love the trials with swappable battery modules. Our 45HP electric tractor pulls a load that normally requires two 50HP diesel tractors.",
-    thumbnail: "/images/videos/swappable-battery-thumbnail.png",
+    thumbnail: "/images/videos/swappable-battery-thumbnail.webp",
     driveFileId: "1edBES-it9UyRNpyi5NyfgDdd00Gl33Bv",
     uploadDate: "2022-11-14"
   },
@@ -162,7 +162,7 @@ const VIDEOS_DATA = [
     title: "UP Farmer Trial Feedback",
     category: "Agriculture & Farming",
     description: "Farmer in Uttar Pradesh, after test driving our 45HP Electric Tractor, sharing his candid feedback about the power and immediate torque.",
-    thumbnail: "/images/videos/up-farmer-feedback-thumbnail.png",
+    thumbnail: "/images/videos/up-farmer-feedback-thumbnail.webp",
     driveFileId: "1oNQDsXqK3GH0jbx08i2SrLlDCKhkGHfp",
     uploadDate: "2023-06-22"
   },
@@ -170,7 +170,7 @@ const VIDEOS_DATA = [
     title: "Sugarcane Transport at Jaywant Sugar Mill",
     category: "Agriculture & Farming",
     description: "AutoNxt Electric Tractor successfully hauls 25 tonnes of sugarcane payload, demonstrating an impressive operational savings of ₹40 per km.",
-    thumbnail: "/images/videos/jaywant-thumbnail.png",
+    thumbnail: "/images/videos/jaywant-thumbnail.webp",
     driveFileId: "1-igS6bThfp5QkyQazySNAT5cFiTBcNq9",
     uploadDate: "2025-01-10"
   },
@@ -178,7 +178,7 @@ const VIDEOS_DATA = [
     title: "35 Tonnes Trolley Haulage Performance",
     category: "Agriculture & Farming",
     description: "Hauling a humongous trolley with net weight of 35 Tonnes! Electric Powertrain is capable of generating higher torque and delivering more efficiency to heavy haulage activities.",
-    thumbnail: "/images/videos/haulage-thumbnail.png",
+    thumbnail: "/images/videos/haulage-thumbnail.webp",
     driveFileId: "1cF8E-ugmEZqyuAMQ3ZuCFwXCHQU1kRtU",
     uploadDate: "2024-02-02"
   },
@@ -186,7 +186,7 @@ const VIDEOS_DATA = [
     title: "Efficiency Loading Trial",
     category: "Agriculture & Farming",
     description: "Unleashing the power of green innovation, loading up on efficiency with our electric tractor and loader.",
-    thumbnail: "/images/videos/efficiency-loading-thumbnail.png",
+    thumbnail: "/images/videos/efficiency-loading-thumbnail.webp",
     driveFileId: "1_7h4GtC9_6LxUp1ZhbrRQLwgqJSZwqt6",
     uploadDate: "2023-11-25"
   },
@@ -197,14 +197,14 @@ const VIDEOS_DATA = [
     category: "Waste Management & Recycling",
     driveFileId: "1uqQZaxdVrwdd9too3DmOK3csLcEVzrFN",
     description: "See the AutoNXT tractor supporting waste management operations through material handling and recycling applications.",
-    thumbnail: "/images/videos/waste-management-thumbnail.png",
+    thumbnail: "/images/videos/waste-management-thumbnail.webp",
     uploadDate: "2025-05-18"
   },
   {
     title: "45HP Electric Tractor with Loader in Biomass Operations",
     category: "Waste Management & Recycling",
     description: "AutoNxt 45HP Electric tractors with loaders redefining sustainability in agriculture, handling biomass and field tasks efficiently.",
-    thumbnail: "/images/videos/biomass-operations-thumbnail.png",
+    thumbnail: "/images/videos/biomass-operations-thumbnail.webp",
     driveFileId: "15jgNuusRuhcH1nm5SVmzc8Z3y4_vRrQ2",
     uploadDate: "2024-02-15"
   },
@@ -212,7 +212,7 @@ const VIDEOS_DATA = [
     title: "Biomass Loader Action Showcase",
     category: "Waste Management & Recycling",
     description: "Watch our Electric Tractor and loader in action, loading biomass and operating efficiently in the field.",
-    thumbnail: "/images/videos/biomass-action-showcase-thumbnail.png",
+    thumbnail: "/images/videos/biomass-action-showcase-thumbnail.webp",
     driveFileId: "1xVWp3ou8mmFuAlxrC37W1EUPTa6nokPH",
     uploadDate: "2023-10-31"
   },
@@ -223,7 +223,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "1Dzb_F1EVGKpud98QYfPs-nXuKneyb3nx",
     description: "Highlights from the AutoNXT showcase at the Breathe Event in New Delhi, featuring the company's technology and innovations.",
-    thumbnail: "/images/videos/breathe-event-thumbnail.png",
+    thumbnail: "/images/videos/breathe-event-thumbnail.webp",
     uploadDate: "2024-11-11"
   },
   {
@@ -263,7 +263,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "1hRkVRJ9hE8TijabwJyv4j1YOI6MAaL1X",
     description: "The final demonstration showcasing the autonomous operation of the AutoNXT Driverless Tractor.",
-    thumbnail: "/images/videos/driverless-tractor-thumbnail.png",
+    thumbnail: "/images/videos/driverless-tractor-thumbnail.webp",
     uploadDate: "2024-11-21"
   },
   {
@@ -271,7 +271,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "1YHX1ceFbJihyYAACplhSM5GdoDom6XWA",
     description: "See loader and grabber attachments in action, demonstrating material handling and operational versatility.",
-    thumbnail: "/images/videos/loaders-grabbers-thumbnail.png",
+    thumbnail: "/images/videos/loaders-grabbers-thumbnail.webp",
     uploadDate: "2024-11-23"
   },
   {
@@ -279,7 +279,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "18O4IDvdeC9t-1A7GpCsmoxg3T91DomjT",
     description: "Experience key moments from the AutoNXT exhibition held in Nashik, featuring product showcases and demonstrations.",
-    thumbnail: "/images/videos/nashik-exhibition-thumbnail.png",
+    thumbnail: "/images/videos/nashik-exhibition-thumbnail.webp",
     uploadDate: "2024-11-29"
   },
   {
@@ -287,7 +287,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "12u8mcIM9qNiE6WyBm0tV0-Z2RfFH7sGZ",
     description: "Highlights from the AutoNXT exhibition in Nagpur, showcasing innovation and customer engagement.",
-    thumbnail: "/images/videos/nagpur-exhibition-thumbnail.png",
+    thumbnail: "/images/videos/nagpur-exhibition-thumbnail.webp",
     uploadDate: "2024-11-30"
   },
   {
@@ -303,7 +303,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "1St52AnKsDdEZ9a_xycRU8jzdIqKHEiT6",
     description: "Highlights from AutoNXT's participation at the NFCSF event in New Delhi.",
-    thumbnail: "/images/videos/nfcsf-thumbnail.png",
+    thumbnail: "/images/videos/nfcsf-thumbnail.webp",
     uploadDate: "2025-01-04"
   },
   {
@@ -311,7 +311,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "13KvUqON6JbiZyTC7mNEL5Zbb7XmKd8Yx",
     description: "A horizontal-format demonstration of the 20-foot grabber attachment in operation.",
-    thumbnail: "/images/videos/twenty-feet-grabber-thumbnail.jpg",
+    thumbnail: "/images/videos/twenty-feet-grabber-thumbnail.webp",
     uploadDate: "2025-09-04"
   },
   {
@@ -319,7 +319,7 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "19hpw5mTjFCv05FUy9g5CsaG5jKh1ndUn",
     description: "An updated introduction showcasing AutoNXT's automation solutions and technological advancements.",
-    thumbnail: "/images/videos/automation-intro-thumbnail.png",
+    thumbnail: "/images/videos/automation-intro-thumbnail.webp",
     uploadDate: "2026-03-30"
   },
   {
@@ -327,14 +327,14 @@ const VIDEOS_DATA = [
     category: "Industrial Automation, Logistics & Heavy Machinery",
     driveFileId: "1jIvrGstyHt07ZRvz58XtVFOl0nYFUsSK",
     description: "A showcase presentation created for exhibitions, highlighting AutoNXT's products, innovations, and technology.",
-    thumbnail: "/images/videos/showcase-av-thumbnail.jpg",
+    thumbnail: "/images/videos/showcase-av-thumbnail.webp",
     uploadDate: "2026-03-30"
   },
   {
     title: "Stubble Management with 21ft Telescopic Loader",
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "Watch our Electric Tractors with 21 feet telescopic loaders take on the heavy lifting of round bales, empowering clients to tackle stubble burning.",
-    thumbnail: "/images/videos/stubble-management-thumbnail.png",
+    thumbnail: "/images/videos/stubble-management-thumbnail.webp",
     driveFileId: "1CJXOxp4ul8y3zDcVhJzSoTWTk4qCLN0E",
     uploadDate: "2024-11-07"
   },
@@ -342,7 +342,7 @@ const VIDEOS_DATA = [
     title: "Loader & Backhoe Attachment Demo",
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "AutoNxt Electric Tractor with Loader & Backhoe attachment handling utility work, trenching, and material movement with up to 4x lower operating costs vs diesel.",
-    thumbnail: "/images/videos/loader-backhoe-thumbnail.png",
+    thumbnail: "/images/videos/loader-backhoe-thumbnail.webp",
     driveFileId: "1rdQul58zuTqyNdrthhxXOf7CuGTewKRS",
     uploadDate: "2026-06-25"
   },
@@ -350,7 +350,7 @@ const VIDEOS_DATA = [
     title: "World's First Electric & Autonomous Aero Tiller",
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "Presenting the World's First Electric & Autonomous Aero Tiller by AutoNxt—designed to automate some of the most hazardous and human-exposure intensive industrial operations like waste management and biomass processing.",
-    thumbnail: "/images/videos/aero-tiller-thumbnail.png",
+    thumbnail: "/images/videos/aero-tiller-thumbnail.webp",
     driveFileId: "1mg8Z4SGg5eKc1XLbJByn2u1vTlk9dhgh",
     uploadDate: "2026-05-20"
   },
@@ -358,7 +358,7 @@ const VIDEOS_DATA = [
     title: "Round Bale Catcher Attachment for Biomass Logistics",
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "Watch the AutoNXT Electric Tractor with Round Bale Catcher attachment lift and move heavy round bales, offering zero tailpipe emissions in CBG and biomass yards.",
-    thumbnail: "/images/videos/round-bale-catcher-thumbnail.png",
+    thumbnail: "/images/videos/round-bale-catcher-thumbnail.webp",
     driveFileId: "1ME3xv2SoMQpszSSbE_aVwtATBOCU9Vv3",
     uploadDate: "2025-09-20"
   },
@@ -366,7 +366,7 @@ const VIDEOS_DATA = [
     title: "9 Hours Continuous Work with 20ft Telehandler & Grabber",
     category: "Industrial Automation, Logistics & Heavy Machinery",
     description: "AutoNxt X45H2 (45HP) Electric Tractor demonstrating 9 hours of continuous operation with a 20ft Telehandler & Grabber Bucket at a biomass plant.",
-    thumbnail: "/images/videos/nine-hours-telehandler-thumbnail.png",
+    thumbnail: "/images/videos/nine-hours-telehandler-thumbnail.webp",
     driveFileId: "1w1j_aRJ-vH9Kc67RdsYUfN5YrpLQb71D",
     uploadDate: "2025-09-04"
   },
@@ -374,7 +374,7 @@ const VIDEOS_DATA = [
     title: "AutoNxt Electric Tractor in Action",
     category: "Agriculture & Farming",
     description: "Watch the AutoNXT electric tractor demonstration in real farm and industrial operations, showcasing high-torque performance.",
-    thumbnail: "/images/videos/tractor-in-action-thumbnail.png",
+    thumbnail: "/images/videos/tractor-in-action-thumbnail.webp",
     embedUrl: "https://www.youtube.com/embed/3PVEHTybb_o",
     uploadDate: "2024-11-14"
   },
