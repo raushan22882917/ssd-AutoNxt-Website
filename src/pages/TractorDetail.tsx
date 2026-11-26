@@ -11,6 +11,7 @@ import {
   getWebPageSchema,
   getBreadcrumbSchema,
   getProductSchema,
+  getFAQSchema,
   getVideoObjectSchema
 } from "@/lib/schema";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -466,7 +467,14 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
     getWebSiteSchema(),
     getWebPageSchema(`/product/${slug}`, `${tractor.name} — ${tractor.type} Specifications & Demo`, tractor.desc, "WebPage", `https://www.autonxt.in/product/${slug}#product`, lang),
     productSchema,
-    breadcrumbSchema
+    breadcrumbSchema,
+    {
+      "@id": `https://www.autonxt.in/product/${slug}/#faq`,
+      ...getFAQSchema(
+        getFAQsData(slug, lang).map((faq) => ({ q: translate(faq.question, lang), a: translate(faq.answer, lang) })),
+        lang
+      )
+    }
   ];
 
   return (
@@ -1023,24 +1031,6 @@ export default function TractorDetail({ params }: { params: { slug: string } }) 
             })}
           </div>
 
-          {/* Dynamic FAQ Page Schema injection */}
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": getFAQsData(slug, lang).map((faq) => ({
-                  "@type": "Question",
-                  "name": faq.question,
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": faq.answer
-                  }
-                }))
-              })
-            }}
-          />
         </div>
       </section>
 

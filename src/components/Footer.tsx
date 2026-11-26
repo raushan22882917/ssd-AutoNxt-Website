@@ -148,6 +148,8 @@ export default function Footer() {
             <Link href="/terms" className="hover:text-white transition-colors">{t.common.termsConditions}</Link>
             <Link href="/account-deletion" className="hover:text-white transition-colors">{t.common.accountDeletion}</Link>
             <Link href="/careers" className="hover:text-white transition-colors">{t.common.careers}</Link>
+            <Link href="/faq/" className="hover:text-white transition-colors">FAQ</Link>
+            <Link href="/blog/electric-vs-diesel-tractor/" className="hover:text-white transition-colors">Electric vs Diesel Tractor</Link>
           </div>
           <p className="text-center lg:text-right">{t.common.madeIn}</p>
         </div>

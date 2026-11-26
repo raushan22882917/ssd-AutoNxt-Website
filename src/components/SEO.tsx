@@ -11,6 +11,8 @@ interface SEOProps {
   robots?: string;
   schema?: Record<string, any> | Array<Record<string, any>>;
   twitterCard?: string;
+  // Set false for English-only pages so hreflang alternates don't point at untranslated duplicates
+  alternates?: boolean;
 }
 
 function cleanSchema(obj: any): any {
@@ -60,7 +62,8 @@ export default function SEO({
   type = "website",
   robots = "index, follow",
   schema,
-  twitterCard = "summary_large_image"
+  twitterCard = "summary_large_image",
+  alternates = true
 }: SEOProps) {
   const { lang } = useLang();
 
@@ -99,7 +102,9 @@ export default function SEO({
       if (parts.length > 1 && parts[0].trim().length <= 58) {
         fullTitle = parts[0].trim();
       } else {
-        fullTitle = fullTitle.substring(0, 55).trim() + "...";
+        // Cut at a word boundary and drop dangling separators instead of appending "..."
+        const cut = fullTitle.substring(0, 58);
+        fullTitle = cut.substring(0, cut.lastIndexOf(" ")).replace(/[\s&|—–:,-]+$/, "").trim();
       }
     }
     document.title = fullTitle;
@@ -207,7 +212,7 @@ export default function SEO({
     existingAlternates.forEach(el => el.remove());
 
     // Insert new alternates
-    alternatesList.forEach(item => {
+    if (alternates) alternatesList.forEach(item => {
       const link = document.createElement("link");
       link.setAttribute("rel", "alternate");
       link.setAttribute("hreflang", item.hreflang);
@@ -250,7 +255,7 @@ export default function SEO({
         schemaScript.remove();
       }
     }
-  }, [title, description, keywords, image, url, type, robots, schemaString, twitterCard, lang]);
+  }, [title, description, keywords, image, url, type, robots, schemaString, twitterCard, lang, alternates]);
 
   // Clean up schema and alternates on component unmount
   useEffect(() => {

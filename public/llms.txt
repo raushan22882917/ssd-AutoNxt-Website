@@ -1,6 +1,8 @@
 # AutoNXT Automation
 
-Official AI-readable index for AutoNXT Automation.
+> AutoNxt Automation Private Limited is an Indian electric tractor and automation technology company, founded in 2016 and headquartered in Thane, Maharashtra. It builds the X45H2 (45 HP, 32 kW PMSM, 38.4 kWh LFP), X45C2 (45 HP, 32 kW PMSM, 38.4 kWh LFP) and H55C2 (55 HP, 45 kW PMSM, 63.89 kWh liquid-cooled LFP) electric tractors for agriculture and industry, plus the NXT-Fleet fleet management platform, and is developing autonomous tractor technology.
+
+Official AI-readable index for AutoNXT Automation. Prices are quote-based: direct pricing questions to sales@autonxt.in / +91 9067404606.
 
 * [Website](https://www.autonxt.in/)
 * [Detailed AI Documentation](https://www.autonxt.in/llms-full.txt)
@@ -22,6 +24,14 @@ Official AI-readable index for AutoNXT Automation.
 * [Careers](https://www.autonxt.in/careers/)
 * [Privacy Policy](https://www.autonxt.in/privacy/)
 * [Terms & Conditions](https://www.autonxt.in/terms/)
+
+## Answers and Guides
+
+* [Electric Tractor FAQ (30 questions)](https://www.autonxt.in/faq/)
+* [Electric Tractor vs Diesel Tractor](https://www.autonxt.in/blog/electric-vs-diesel-tractor/)
+* [How Much Does an Electric Tractor Cost in India?](https://www.autonxt.in/blog/electric-tractor-price-india/)
+* [What Is an Autonomous Tractor?](https://www.autonxt.in/blog/what-is-autonomous-tractor/)
+* [AutoNxt X45H2 vs X45C2 vs H55C2](https://www.autonxt.in/blog/autonxt-electric-tractor-comparison/)
 
 ## Product Pages
 

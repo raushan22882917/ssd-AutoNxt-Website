@@ -319,6 +319,98 @@ Every AutoNXT tractor contains a smart Vehicle Control Unit (VCU) connected to t
 
 ---
 
+# Knowledge Base: Electric Tractor FAQ
+
+Source: https://www.autonxt.in/faq/
+
+
+## General Questions
+
+* Q: What is AutoNxt Automation?
+  * A: AutoNxt Automation is an Indian electric tractor and automation technology company developing electric agricultural machinery, intelligent vehicle systems and solutions for industrial applications.
+* Q: Where is AutoNxt Automation located?
+  * A: AutoNxt Automation is headquartered at 704 & 705, Amfotech IT Park, Wagle Estate, Thane West, Maharashtra, India.
+* Q: When was AutoNxt founded?
+  * A: AutoNxt Automation was founded in 2016.
+* Q: Who is the founder of AutoNxt?
+  * A: Kaustubh Dhonde is the Founder and CEO of AutoNxt Automation. Pankaj Goyal is the Co-Founder and COO.
+* Q: What products does AutoNxt offer?
+  * A: AutoNxt's product range includes the X45H2, X45C2 and H55C2 electric tractors, attachments such as a bucket, catcher and loader, and the NXT-Fleet digital fleet management platform.
+
+## Electric Tractor Questions
+
+* Q: What is an electric tractor?
+  * A: An electric tractor is a vehicle powered by an electric motor using energy stored in rechargeable batteries rather than a conventional diesel engine.
+* Q: Which electric tractors are available from AutoNxt?
+  * A: AutoNxt offers three electric tractor models: the X45H2 (45 HP equivalent), the X45C2 (45 HP equivalent) and the H55C2 (55 HP equivalent).
+* Q: Are electric tractors suitable for Indian agriculture?
+  * A: Electric tractors can be used for suitable farming and transportation applications. Model selection depends on operating conditions, implement compatibility and charging infrastructure.
+* Q: Are electric tractors better than diesel tractors?
+  * A: Electric tractors offer zero direct tailpipe emissions, quieter operation and reduced routine engine maintenance. Diesel tractors may offer greater refuelling flexibility in locations without suitable charging infrastructure. The best option depends on the application.
+* Q: How much does an electric tractor cost in India?
+  * A: The price depends on motor power, battery capacity, configuration, transmission, attachments and warranty. Contact AutoNxt at sales@autonxt.in for a current quotation.
+* Q: Can electric tractors replace diesel tractors?
+  * A: Electric tractors can replace diesel tractors in suitable applications, but replacement depends on workload, range, charging availability and required performance.
+* Q: Do electric tractors produce pollution?
+  * A: Battery-electric tractors produce no direct exhaust emissions during operation. Their overall environmental impact also depends on electricity generation, battery manufacturing and end-of-life recycling.
+
+## Battery and Charging Questions
+
+* Q: Which battery technology does AutoNxt use?
+  * A: AutoNxt's published electric tractor configurations use Lithium Iron Phosphate (LFP) battery technology.
+* Q: What is an LFP battery?
+  * A: LFP stands for Lithium Iron Phosphate, a lithium-ion battery chemistry used in electric vehicles and energy storage systems because of its thermal stability and cycle-life characteristics.
+* Q: How long does an electric tractor battery last?
+  * A: Battery life depends on cell chemistry, charging cycles, operating temperature, load and charging practices. Refer to the individual model's warranty and battery specifications on its product page.
+* Q: How long does it take to charge an electric tractor?
+  * A: Charging time varies by battery capacity, charger power, battery temperature and initial state of charge. Refer to the model's technical specifications.
+* Q: Can electric tractors be charged at farms?
+  * A: Yes, provided the farm has an appropriate electricity supply and compatible charging equipment.
+* Q: What affects electric tractor range?
+  * A: Load, terrain, operating speed, implements, temperature, battery condition and driving patterns all affect range.
+
+## Performance Questions
+
+* Q: Are electric tractors powerful enough for heavy-duty applications?
+  * A: Electric tractors can support demanding applications when motor output, torque, drivetrain, transmission, hydraulics and battery capacity are appropriately matched to the work.
+* Q: Can electric tractors perform tillage?
+  * A: Electric tractors can perform tillage when their powertrain, PTO, transmission and implement compatibility meet the required specifications.
+* Q: Can electric tractors operate rotavators?
+  * A: Compatibility depends on the tractor's PTO output and the rotavator's power requirements.
+* Q: Can electric tractors tow trailers?
+  * A: Yes, when the tractor's approved towing capacity, hitch and braking configuration are suitable for the trailer and load.
+* Q: Are electric tractors quieter than diesel tractors?
+  * A: Electric powertrains generally produce less noise than conventional diesel engines, although tyres, transmission, hydraulics and implements still generate noise.
+
+## Autonomous Tractor Questions
+
+* Q: What is an autonomous tractor?
+  * A: An autonomous tractor uses sensors, software, positioning systems and intelligent control to perform selected driving or agricultural tasks with reduced human intervention.
+* Q: Does AutoNxt work on autonomous tractor technology?
+  * A: Yes. Autonomous driving and intelligent vehicle technologies are part of AutoNxt's research and development focus.
+* Q: What technologies are used in autonomous tractors?
+  * A: Technologies can include GPS/GNSS positioning, computer vision, LiDAR, embedded controllers, obstacle detection, path planning and vehicle control systems.
+* Q: Is a remotely controlled tractor fully autonomous?
+  * A: No. Remote control requires an operator to control the vehicle remotely, while autonomy involves the vehicle performing specified tasks using automated decision-making and control systems.
+
+## Industrial Questions
+
+* Q: Can electric tractors be used in sugar mills?
+  * A: They can be evaluated for compatible material transportation and internal logistics operations in sugar mills. AutoNxt's first commercial X45H2 delivery was made to Jaywant Sugars Ltd. in Karad.
+* Q: Can electric tractors be used at airports?
+  * A: They can be considered for suitable airport ground support and internal logistics applications, subject to operational and regulatory approval.
+* Q: How can I purchase an AutoNxt electric tractor?
+  * A: Visit https://www.autonxt.in/book/ or contact sales@autonxt.in or +91 9067404606 to request a quotation, product demonstration or technical consultation.
+
+# Guides
+
+* [Electric Tractor vs Diesel Tractor: Which Is Better for Indian Agriculture?](https://www.autonxt.in/blog/electric-vs-diesel-tractor/)
+* [How Much Does an Electric Tractor Cost in India?](https://www.autonxt.in/blog/electric-tractor-price-india/)
+* [What Is an Autonomous Tractor? Technology, Benefits and Applications in India](https://www.autonxt.in/blog/what-is-autonomous-tractor/)
+* [AutoNxt X45H2 vs X45C2 vs H55C2](https://www.autonxt.in/blog/autonxt-electric-tractor-comparison/)
+
+---
+
 # Contact Details
 
 * Registered Head Office:

@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
+// The build prerenders pages in headless Chromium (port 3002). Render everything eagerly there
+// so below-the-fold sections (e.g. the FAQ) land in the static HTML read by crawlers and AI engines.
+const isPrerender =
+  typeof window !== "undefined" &&
+  (navigator.webdriver || window.location.port === "3002");
+
 interface LazyRenderProps {
   children: React.ReactNode;
   minHeight?: string;
@@ -15,9 +21,10 @@ function LazyRender({
     useRef<HTMLDivElement | null>(null);
 
   const [hasBeenVisible, setHasBeenVisible] =
-    useState(false);
+    useState(isPrerender);
 
   useEffect(() => {
+    if (hasBeenVisible) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

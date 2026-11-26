@@ -17,6 +17,7 @@ import {
 } from "@/lib/schema";
 import { OptimizedImg } from "@/components/ui/optimized-img";
 import { BlurDivider } from "@/components/ui/blur-divider";
+import { TRACTOR_MODELS, SPEC_CHAPTERS, brochurePath } from "@/data/tractorModels";
 
 // Organized public image paths
 const tractor1 = "/images/products/x45h2.webp";
@@ -154,6 +155,39 @@ export default function Product() {
       accentColor: "text-emerald-600 dark:text-emerald-400",
       glowColor: "rgba(5,150,105,0.15)",
     },
+  ];
+
+  // Models from the official spec sheet that don't have a hand-written card above.
+  const listedSlugs = ["x45h2", "h55c2", "x45c2"];
+  const specSheetTractors = TRACTOR_MODELS.filter((m) => !listedSlugs.includes(m.slug)).map((m) => {
+    const v = (chapterId: string, label: string) =>
+      SPEC_CHAPTERS.find((c) => c.id === chapterId)?.rows.find((r) => r.label === label)?.values[m.col] ?? "";
+    return {
+      slug: m.slug as string,
+      name: m.name,
+      fullName: m.fullName,
+      type: m.badge,
+      badge: `${m.hp} HP`,
+      badgeGrad: m.badgeGrad,
+      status: m.statusLabel,
+      available: m.status === "in-production" || m.status === "certified",
+      image: m.image,
+      glb: undefined as string | undefined,
+      description: m.tagline,
+      specs: [
+        { icon: Zap, label: t.productPage.specs.power, value: v("motor", "Motor power") },
+        { icon: BatteryCharging, label: t.productPage.specs.battery, value: v("battery", "Battery voltage / capacity").replace(" (approx.)", "") },
+        { icon: Activity, label: t.productPage.specs.range, value: v("battery", "Single-charge range (continuous)") },
+        { icon: Clock, label: t.productPage.specs.charging, value: v("battery", "Charging time (fast / slow)") },
+      ],
+      cardGrad: m.cardGrad,
+      accentColor: m.accentColor,
+      glowColor: m.glowColor,
+    };
+  });
+  const allTractors = [
+    ...tractors.map((x) => ({ ...x, available: true, glb: x.glb as string | undefined })),
+    ...specSheetTractors,
   ];
 
   const attachments = [
@@ -400,7 +434,7 @@ export default function Product() {
             {showTractors && (
               <motion.div key="tractors" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mb-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {tractors.map((tractor, i) => (
+                  {allTractors.map((tractor, i) => (
                     <motion.div
                       key={tractor.slug}
                       className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 flex flex-col"
@@ -423,13 +457,13 @@ export default function Product() {
                           {tractor.badge}
                         </span>
                         {/* Available Now badge */}
-                        <span className="absolute top-4 right-4 z-10 flex items-center gap-1.5 text-[9px] font-bold text-white bg-emerald-600 rounded-full px-2.5 py-1 shadow-sm shadow-emerald-600/30">
-                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                        <span className={`absolute top-4 right-4 z-10 flex items-center gap-1.5 text-[9px] font-bold text-white rounded-full px-2.5 py-1 shadow-sm ${tractor.available ? "bg-emerald-600 shadow-emerald-600/30" : "bg-zinc-600"}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full bg-white ${tractor.available ? "animate-pulse" : ""}`} />
                           {tractor.status}
                         </span>
 
                         {/* 3D toggle button */}
-                        <button
+                        {tractor.glb && <button
                           onClick={() => toggle3D(tractor.slug)}
                           className={`absolute bottom-4 right-4 z-10 flex items-center gap-1 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1.5 rounded-full border transition-all ${show3D[tractor.slug]
                             ? "bg-primary/20 border-primary/40 text-primary"
@@ -440,9 +474,9 @@ export default function Product() {
                             ? <><ImageOff className="w-2.5 h-2.5" /> 2D</>
                             : <><Box className="w-2.5 h-2.5" /> 3D</>
                           }
-                        </button>
+                        </button>}
 
-                        {show3D[tractor.slug] ? (
+                        {show3D[tractor.slug] && tractor.glb ? (
                           <Suspense fallback={
                             <OptimizedImg src={tractor.image} alt={`${tractor.fullName} — ${tractor.type}`} className="h-36 w-full object-contain" width={800} height={566} />
                           }>
@@ -499,26 +533,9 @@ export default function Product() {
                               </Link>
                             </Button>
                             <Button asChild size="sm" variant="secondary" className="text-[11px] font-semibold h-9 flex-1 bg-muted/60 hover:bg-muted text-foreground border border-border">
-                              <a
-                                href={
-                                  tractor.slug === "h55c2" ? "/brochures/H55C2 Brochure.pdf" :
-                                    tractor.slug === "x45c2" ? "/brochures/X45C2 Brochure.pdf" :
-                                      tractor.slug === "x45h2" ? "#" :
-                                        `/brochures/${tractor.slug}-brochure.pdf`
-                                }
-                                download={
-                                  tractor.slug === "h55c2" ? "H55C2 Brochure.pdf" :
-                                    tractor.slug === "x45c2" ? "X45C2 Brochure.pdf" :
-                                      tractor.slug === "x45h2" ? undefined :
-                                        `${tractor.slug}-brochure.pdf`
-                                }
-                                onClick={tractor.slug === "x45h2" ? (e) => {
-                                  e.preventDefault();
-                                  alert(lang === "hi" ? "जल्द ही उपलब्ध" : lang === "mr" ? "लवकरच उपलब्ध" : lang === "te" ? "త్వరలో అందుబాటులో" : "Available Soon");
-                                } : undefined}
-                              >
-                                {lang === "hi" ? "ब्रोशर डाउनलोड" : lang === "mr" ? "माहितीपुस्तिका" : lang === "te" ? "బ్రోచర్" : "Brochure"}
-                              </a>
+                              <Link href={brochurePath(tractor.slug)}>
+                                {lang === "hi" ? "ब्रोशर देखें" : lang === "mr" ? "माहितीपुस्तिका" : lang === "te" ? "బ్రోచర్" : "Brochure"}
+                              </Link>
                             </Button>
                           </div>
                         </div>
@@ -530,6 +547,12 @@ export default function Product() {
                   <Button asChild size="lg" variant="outline" className="flex-1 sm:flex-initial h-9 sm:h-12 px-2.5 sm:px-8 text-[11px] sm:text-sm font-semibold rounded-xl border-primary text-primary hover:bg-primary hover:text-white transition-colors">
                     <Link href="/electric-tractors" className="inline-flex items-center justify-center whitespace-nowrap">
                       {lang === "hi" ? "इलेक्ट्रिक ट्रैक्टर" : lang === "mr" ? "इलेक्ट्रिक ट्रॅक्टर" : lang === "te" ? "ఎలక్ట్రిక్ ట్రాక్టర్లు" : "Electric Tractors"}
+                      <ArrowRight className="ml-1 sm:ml-2 w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" className="flex-1 sm:flex-initial h-9 sm:h-12 px-2.5 sm:px-8 text-[11px] sm:text-sm font-semibold rounded-xl bg-primary text-white hover:bg-primary/90">
+                    <Link href="/product/specs" className="inline-flex items-center justify-center whitespace-nowrap">
+                      Compare all 8 models
                       <ArrowRight className="ml-1 sm:ml-2 w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                     </Link>
                   </Button>

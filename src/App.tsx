@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/contexts/LanguageProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageLoader from "@/components/PageLoader";
+import { getModel } from "@/data/tractorModels";
 
 const AiChat = lazy(() => import("@/components/AiChat"));
 
@@ -33,6 +34,12 @@ const AccountDeletion = lazy(() => import("@/pages/AccountDeletion"));
 const IndustryDetail = lazy(() => import("@/pages/IndustryDetail"));
 const TractorDetail = lazy(() => import("@/pages/TractorDetail"));
 const AttachmentDetail = lazy(() => import("@/pages/AttachmentDetail"));
+const SpecBrowser = lazy(() => import("@/pages/SpecBrowser"));
+const ModelSpecPage = lazy(() => import("@/pages/ModelSpecPage"));
+const Brochure = lazy(() => import("@/pages/Brochure"));
+const PartnerDetail = lazy(() => import("@/pages/PartnerDetail"));
+const Faq = lazy(() => import("@/pages/Faq"));
+const Guide = lazy(() => import("@/pages/Guide"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const queryClient = new QueryClient();
@@ -56,11 +63,22 @@ function ScrollToTop() {
   return null;
 }
 
+// Models with a hand-written page keep TractorDetail; the rest render from the spec-sheet data.
+const TRACTOR_DETAIL_SLUGS = ["x45h2", "x45c2", "h55c2"];
+function ProductRoute({ params }: { params: { slug: string } }) {
+  return TRACTOR_DETAIL_SLUGS.includes(params.slug) || !getModel(params.slug)
+    ? <TractorDetail params={params} />
+    : <ModelSpecPage params={params} />;
+}
+
 function Router() {
+  const [location] = useLocation();
+  // The digital brochure is a full-screen, print-ready experience: no site header/footer.
+  const bare = location.startsWith("/product/brochure/");
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <ScrollToTop />
-      <Navbar />
+      {!bare && <Navbar />}
       <Suspense fallback={<PageSkeleton />}>
         <main className="flex-1 w-full">
           <Switch>
@@ -79,10 +97,16 @@ function Router() {
             <Route path="/book" component={Book} />
             <Route path="/news" component={News} />
             <Route path="/blog" component={Blog} />
+            <Route path="/blog/:slug" component={Guide} />
+            <Route path="/faq" component={Faq} />
             <Route path="/ev-blog" component={EvBlog} />
             <Route path="/industry/:slug" component={IndustryDetail} />
             <Route path="/product/attachment/:slug" component={AttachmentDetail} />
-            <Route path="/product/:slug" component={TractorDetail} />
+            <Route path="/product/brochure/:slug" component={Brochure} />
+            <Route path="/partners/:slug" component={PartnerDetail} />
+            <Route path="/product/specs" component={SpecBrowser} />
+            <Route path="/product/specs/:slug" component={ModelSpecPage} />
+            <Route path="/product/:slug" component={ProductRoute} />
             <Route path="/careers" component={Careers} />
             <Route path="/privacy" component={Privacy} />
             <Route path="/terms" component={Terms} />
@@ -91,7 +115,7 @@ function Router() {
             <Route component={NotFound} />
           </Switch>
         </main>
-        <Footer />
+        {!bare && <Footer />}
       </Suspense>
     </div>
   );

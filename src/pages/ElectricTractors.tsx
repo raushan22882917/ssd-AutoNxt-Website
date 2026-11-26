@@ -1092,9 +1092,10 @@ export default function ElectricTractors() {
               {content.heroBadge}
             </span>
           </div>
-          <h1 className="font-display text-2xl font-bold leading-tight text-foreground mb-3">
+          {/* Mobile copy of the hero title; the desktop block holds the page's single <h1> */}
+          <p role="heading" aria-level={1} className="font-display text-2xl font-bold leading-tight text-foreground mb-3">
             {content.heroTitle}
-          </h1>
+          </p>
           <p className="text-muted-foreground text-xs leading-relaxed">
             {content.heroSubtitle}
           </p>
@@ -1790,26 +1791,24 @@ export default function ElectricTractors() {
                 <div key={i} className="border border-border bg-card rounded-2xl overflow-hidden">
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : i)}
+                    aria-expanded={isOpen}
                     className="w-full flex items-center justify-between p-5 text-left font-bold text-foreground text-sm sm:text-base hover:bg-muted/20 transition-colors"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown className={`w-5 h-5 text-muted-foreground shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0 }}
-                        animate={{ height: "auto" }}
-                        exit={{ height: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="p-5 pt-0 border-t border-border text-muted-foreground text-xs sm:text-sm leading-relaxed">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Answer stays mounted (collapsed) so crawlers and answer engines can read it */}
+                  <motion.div
+                    initial={false}
+                    animate={{ height: isOpen ? "auto" : 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="p-5 pt-0 border-t border-border text-muted-foreground text-xs sm:text-sm leading-relaxed">
+                      {faq.a}
+                    </div>
+                  </motion.div>
                 </div>
               );
             })}

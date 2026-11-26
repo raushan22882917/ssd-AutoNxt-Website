@@ -165,6 +165,7 @@ export default function ContactPage() {
         url="/book"
         schema={bookSchemas}
       />
+      <h1 className="sr-only">{bookMetaTitle.split("|")[0].trim()}</h1>
       {/* CONTACT SECTION */}
       <section className="pt-[76px] pb-8 px-4 bg-white relative overflow-hidden min-h-[calc(100vh-72px)] flex items-center justify-center">
         {/* Subtle dot-matrix engineering pattern */}

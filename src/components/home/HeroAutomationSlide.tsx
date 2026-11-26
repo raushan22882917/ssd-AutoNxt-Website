@@ -70,14 +70,16 @@ export default function HeroAutomationSlide({
 
   // Semantic tag configuration to optimize heading structure
   const DesktopHeadingTag = isFirstSlide ? "h1" : "h2";
-  const MobileHeadingTag = isFirstSlide ? "h1" : "h2";
+  // Mobile copy of the first heading is a role="heading" element so the page has a single <h1>
+  const MobileHeadingTag = isFirstSlide ? "p" : "h2";
+  const mobileHeadingProps = isFirstSlide ? { role: "heading", "aria-level": 1 } : {};
 
   return (
     <div className="flex flex-col sm:block relative w-full h-auto sm:aspect-[1675/939] sm:min-h-[480px] lg:min-h-[540px] overflow-hidden bg-background leading-normal">
       
       {/* ── MOBILE HEADER (Heading + Subheading) ── */}
       <div className="block sm:hidden px-4 pt-2.5 pb-[0.5cm]">
-        <MobileHeadingTag className={headingClass}>
+        <MobileHeadingTag className={headingClass} {...mobileHeadingProps}>
           {content.titlePart1}
           <span className="text-[#0056D2]">{content.titleHighlight}</span>
         </MobileHeadingTag>

@@ -503,6 +503,7 @@ export default function Dealer() {
           }}
         />
         <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-7xl">
+          <h1 className="sr-only">{dp.metaTitle.split("|")[0].trim()}</h1>
 
           {/* Top Bar: Partner Selector Tabs & 5-Second Rotation Indicator */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">

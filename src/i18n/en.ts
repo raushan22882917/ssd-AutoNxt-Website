@@ -20,7 +20,7 @@ export const en = {
   },
   // Home
   home: {
-    metaTitle: "Electric Tractor Manufacturer in India | Autonomous Electric Tractors | AutoNXT",
+    metaTitle: "AutoNxt – Electric Tractor Manufacturer in India",
     // heroBadge: "India's Electric Tractor Pioneer",
     heroTitle1: "Green Technology",
     heroTitleHighlight: "For",

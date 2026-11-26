@@ -327,19 +327,7 @@ export const getProductSchema = (
     "manufacturer": {
       "@id": `${SITE_ORIGIN}/#organization`
     },
-    "offers": {
-      "@type": "Offer",
-      "@id": `${url}#offer`,
-      "url": `${SITE_ORIGIN}/book/`,
-      "priceCurrency": "INR",
-      "price": "0.00",
-      "priceValidUntil": "2027-12-31",
-      "itemCondition": "https://schema.org/NewCondition",
-      "availability": "https://schema.org/InStock",
-      "seller": {
-        "@id": `${SITE_ORIGIN}/#organization`
-      }
-    },
+    // No "offers": prices are quote-based, so we never publish a placeholder price or stock status.
     "additionalProperty": (specs || []).map((spec) => ({
       "@type": "PropertyValue",
       "name": spec.label,

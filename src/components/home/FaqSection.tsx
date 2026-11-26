@@ -45,6 +45,7 @@ function FaqSection() {
                   <button
                     className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
                     onClick={() => setOpenIndex(isOpen ? null : i)}
+                    aria-expanded={isOpen}
                   >
                     <span className="font-semibold text-foreground text-base leading-snug">{faq.q}</span>
                     <ChevronDown
@@ -52,20 +53,18 @@ function FaqSection() {
                     />
                   </button>
 
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <div className="px-6 pb-6 text-muted-foreground text-sm leading-relaxed border-t border-border/60 pt-4">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Answer stays mounted (collapsed) so crawlers and answer engines can read it */}
+                  <motion.div
+                    initial={false}
+                    animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="px-6 pb-6 text-muted-foreground text-sm leading-relaxed border-t border-border/60 pt-4">
+                      {faq.a}
+                    </div>
+                  </motion.div>
                 </motion.div>
               );
             })}

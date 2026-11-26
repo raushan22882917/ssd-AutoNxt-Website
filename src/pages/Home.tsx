@@ -37,6 +37,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
+import { PARTNERS, partnerPath } from "@/data/partners";
 import { ArrowRight, ChevronRight, Zap, BatteryCharging, ShieldCheck, Activity, Hammer, Building2, Shield, PlaneTakeoff, Factory, Leaf, Smartphone, CheckCircle, Monitor, MapPin, Bell, Wrench, Package, Ticket, CalendarDays, QrCode, User, IndianRupee, TrendingUp } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 type HeroOverlaySlide = {
@@ -280,7 +281,7 @@ export default function Home() {
       <BlurDivider />
 
       {/* ── TRUSTED BY ── */}
-      <section className="pt-3 pb-6 md:pt-5 md:pb-10 bg-background">
+      <section id="partners" className="pt-3 pb-6 md:pt-5 md:pb-10 bg-background scroll-mt-24">
         <div className="container mx-auto px-4 md:px-8">
           <motion.p
             className="text-center text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6 md:mb-10"
@@ -290,35 +291,44 @@ export default function Home() {
           >
             {t.home.trustedBy}
           </motion.p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {t.home.partners.map((partnerName, i) => {
-              const meta = PARTNERS_META[i];
-              return (
-                <motion.div
-                  key={i}
-                  className="group flex items-center gap-1.5 bg-card border border-border hover:border-primary/40 hover:shadow-md hover:shadow-primary/5 transition-all duration-200 rounded-xl pl-3 pr-[0.2cm] py-3 cursor-default"
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  data-testid={`logo-partner-${i}`}
-                >
-                  {/* Logo box */}
-                  <div className={`${meta.size} rounded-lg ${meta.logoBg} flex items-center justify-center flex-shrink-0 overflow-hidden p-1.5`}>
-                    <img
-                      src={meta.img}
-                      alt={partnerName}
-                      className="h-full w-full object-contain"
-                      style={meta.blend ? { mixBlendMode: "multiply" } : undefined}
-                    />
-                  </div>
-                  {/* Company name */}
-                  <span className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors leading-tight">
-                    {partnerName}
-                  </span>
-                </motion.div>
-              );
-            })}
+          {/* Infinite marquee: the list is rendered twice and the track slides by exactly one copy. */}
+          <div
+            className="relative overflow-hidden"
+            style={{ maskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)", WebkitMaskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)" }}
+          >
+            <div className="marquee-track partner-marquee flex w-max">
+              {[0, 1].map((copy) => (
+                <ul key={copy} className="flex shrink-0 gap-3 pr-3" aria-hidden={copy === 1 ? true : undefined}>
+                  {t.home.partners.map((partnerName, i) => {
+                    const meta = PARTNERS_META[i];
+                    return (
+                      <li key={i} className="shrink-0" data-testid={copy === 0 ? `logo-partner-${i}` : undefined}>
+                        <Link
+                          href={partnerPath(PARTNERS[i].slug)}
+                          tabIndex={copy === 1 ? -1 : undefined}
+                          aria-label={copy === 0 ? `${partnerName} — how AutoNxt works with them` : undefined}
+                          className="group flex w-64 items-center gap-2 bg-card border border-border hover:border-primary/40 hover:shadow-md hover:shadow-primary/5 hover:-translate-y-0.5 transition-all duration-200 rounded-xl pl-3 pr-3 py-3 cursor-pointer"
+                        >
+                        <div className={`${meta.size} rounded-lg ${meta.logoBg} flex items-center justify-center flex-shrink-0 overflow-hidden p-1.5 group-hover:scale-110 transition-transform duration-300`}>
+                          <img
+                            src={meta.img}
+                            alt={copy === 0 ? partnerName : ""}
+                            loading="lazy"
+                            className="h-full w-full object-contain"
+                            style={meta.blend ? { mixBlendMode: "multiply" } : undefined}
+                          />
+                        </div>
+                        <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors leading-tight">
+                          {partnerName}
+                        </span>
+                          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-primary transition-all" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ))}
+            </div>
           </div>
         </div>
       </section>
