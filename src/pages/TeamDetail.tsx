@@ -71,11 +71,12 @@ export default function TeamDetail({ params }: { params: { slug: string } }) {
   }, [lang]);
 
   const languagesVal = useMemo(() => {
+    if (member?.languages) return member.languages;
     if (lang === "hi") return "अंग्रेजी, हिंदी, मराठी";
     if (lang === "mr") return "इंग्रजी, हिंदी, मराठी";
     if (lang === "te") return "ఇంగ్లీష్, హిందీ, మరాఠీ";
     return "English, Hindi, Marathi";
-  }, [lang]);
+  }, [lang, member?.languages]);
 
   const departmentLabel = useMemo(() => {
     if (lang === "hi" || lang === "mr") return "विभाग";

@@ -13,6 +13,7 @@ export interface TeamMemberProfile {
   linkedinUrl: string;
   highlights: string[];
   qualification?: string;
+  languages?: string;
   email?: string;
   featured?: boolean;
 }
@@ -412,8 +413,9 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     name: "Supriyo Banerjee",
     role: "Chief of Staff",
     category: "service",
-    categoryLabel: "Service & Staff",
+    categoryLabel: "Strategy & Operations",
     qualification: "B.Sc. in Agriculture | MBA in Rural Management",
+    languages: "English, Hindi, Bengali, Odia",
     email: "supriyo@autonxt.in",
     img: "/images/team/team/supriyo.jpg",
     objectPosition: "50% 15%",
@@ -644,8 +646,9 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "supriyo-banerjee": {
       name: "सुप्रियो बनर्जी",
       role: "चीफ ऑफ स्टाफ",
-      categoryLabel: "सर्विस और स्टाफ",
+      categoryLabel: "रणनीति और संचालन",
       qualification: "B.Sc. (कृषि) | MBA (ग्रामीण प्रबंधन)",
+      languages: "अंग्रेजी, हिंदी, बंगाली, ओडिया",
       location: "ठाणे, महाराष्ट्र, भारत",
       shortBio: "AutoNxt Automation में रणनीतिक पहलों, व्यवसाय संचालन और संगठन-व्यापी निष्पादन का नेतृत्व करने वाले चीफ ऑफ स्टाफ।"
     },
@@ -803,8 +806,9 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "supriyo-banerjee": {
       name: "सुप्रियो बॅनर्जी",
       role: "चीफ ऑफ स्टाफ",
-      categoryLabel: "सर्व्हिस आणि स्टाफ",
+      categoryLabel: "धोरण आणि ऑपरेशन्स",
       qualification: "B.Sc. (कृषी) | MBA (ग्रामीण व्यवस्थापन)",
+      languages: "इंग्रजी, हिंदी, बंगाली, ओडिया",
       location: "ठाणे, महाराष्ट्र, भारत",
       shortBio: "AutoNxt Automation मध्ये धोरणात्मक उपक्रम, व्यवसाय ऑपरेशन्स आणि संस्था-व्यापी अंमलबजावणीचे नेतृत्व करणारे चीफ ऑफ स्टाफ."
     },
@@ -961,8 +965,9 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "supriyo-banerjee": {
       name: "సుప్రియో బెనర్జీ",
       role: "చీఫ్ ఆఫ్ స్టాఫ్",
-      categoryLabel: "సర్వీస్ & స్టాఫ్",
+      categoryLabel: "వ్యూహం & ఆపరేషన్స్",
       qualification: "B.Sc. (వ్యవసాయం) | MBA (రూరల్ మేనేజ్‌మెంట్)",
+      languages: "ఇంగ్లీష్, హిందీ, బెంగాలీ, ఒడియా",
       location: "థానే, మహారాష్ట్ర, భారతదేశం",
       shortBio: "AutoNxt Automation లో వ్యూహాత్మక కార్యక్రమాలు, వ్యాపార కార్యకలాపాలు మరియు సంస్థాగత అమలుకు నాయకత్వం వహిస్తున్న చీఫ్ ఆఫ్ స్టాఫ్."
     },
@@ -1006,6 +1011,7 @@ export function getLocalizedTeamMember(slug: string, lang: string = "en"): TeamM
     role: localized.role ?? base.role,
     categoryLabel: localized.categoryLabel ?? base.categoryLabel,
     qualification: localized.qualification ?? base.qualification,
+    languages: localized.languages ?? base.languages,
     location: localized.location ?? base.location,
     shortBio: localized.shortBio ?? base.shortBio,
     fullBio: localized.fullBio ?? base.fullBio,
