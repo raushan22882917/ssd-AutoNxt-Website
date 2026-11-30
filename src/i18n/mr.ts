@@ -2176,6 +2176,7 @@ export const mr: typeof en = {
       service: "सीईओ कार्यालय",
       powertrain: "पॉवरट्रेन आणि बॅटरी",
       robotics: "रोबोटिक्स आणि सॉफ्टवेअर",
+      software: "सॉफ्टवेअर",
       manufacturing: "उत्पादन आणि प्रकल्प",
       advisors: "सल्लागार मंडळ"
     },

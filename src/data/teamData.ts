@@ -2,7 +2,7 @@ export interface TeamMemberProfile {
   slug: string;
   name: string;
   role: string;
-  category: "leadership" | "finance" | "sales" | "service" | "powertrain" | "robotics" | "manufacturing" | "advisors";
+  category: "leadership" | "finance" | "sales" | "service" | "powertrain" | "robotics" | "software" | "manufacturing" | "advisors";
   categoryLabel: string;
   img: string;
   objectPosition?: string;
@@ -316,8 +316,8 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     slug: "raushan-kumar",
     name: "Raushan Kumar",
     role: "Software Developer",
-    category: "robotics",
-    categoryLabel: "Robotics & Software",
+    category: "software",
+    categoryLabel: "Software",
     email: "raushan@autonxt.in",
     img: "/images/team/team/raushan.jpg",
     objectPosition: "50% 18%",
@@ -618,7 +618,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "raushan-kumar": {
       name: "रौशन कुमार",
       role: "सॉफ्टवेयर डेवलपर",
-      categoryLabel: "रोबोटिक्स और सॉफ्टवेयर",
+      categoryLabel: "सॉफ्टवेयर",
       location: "ठाणे, महाराष्ट्र, भारत",
       shortBio: "AutoNxt के लिए डिजिटल प्लेटफॉर्म, कनेक्टेड व्हीकल डैशबोर्ड और स्केलेबल वेब एप्लिकेशन बनाने वाले सॉफ्टवेयर डेवलपर।"
     },
@@ -778,7 +778,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "raushan-kumar": {
       name: "रौशन कुमार",
       role: "सॉफ्टवेअर डेव्हलपर",
-      categoryLabel: "रोबोटिक्स आणि सॉफ्टवेअर",
+      categoryLabel: "सॉफ्टवेअर",
       location: "ठाणे, महाराष्ट्र, भारत",
       shortBio: "AutoNxt साठी डिजिटल प्लॅटफॉर्म, कनेक्टेड व्हेइकल डॅशबोर्ड आणि स्केलेबल वेब अॅप्लिकेशन्स तयार करणारे सॉफ्टवेअर डेव्हलपर."
     },
@@ -937,7 +937,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "raushan-kumar": {
       name: "రౌషన్ కుమార్",
       role: "సాఫ్ట్‌వేర్ డెవలపర్",
-      categoryLabel: "రోబోటిక్స్ & సాఫ్ట్‌వేర్",
+      categoryLabel: "సాఫ్ట్‌వేర్",
       location: "థానే, మహారాష్ట్ర, భారతదేశం",
       shortBio: "AutoNxt కోసం డిజిటల్ ప్లాట్‌ఫామ్‌లు, కనెక్టెడ్ వెహికల్ డాష్‌బోర్డ్‌లు మరియు స్కేలబుల్ వెబ్ అప్లికేషన్‌లను నిర్మించే సాఫ్ట్‌వేర్ డెవలపర్."
     },

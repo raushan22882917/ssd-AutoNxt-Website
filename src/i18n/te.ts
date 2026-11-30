@@ -2210,6 +2210,7 @@ export const te: typeof en = {
       service: "సీఈఓ కార్యాలయం",
       powertrain: "పవర్‌ట్రైన్ & బ్యాటరీ",
       robotics: "రోబోటిక్స్ & సాఫ్ట్‌వేర్",
+      software: "సాఫ్ట్‌వేర్",
       manufacturing: "ప్లాంట్ & తయారీ",
       advisors: "సలహాదారుల బోర్డు"
     },

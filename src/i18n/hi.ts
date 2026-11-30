@@ -2167,6 +2167,7 @@ export const hi: typeof en = {
       service: "सीईओ कार्यालय",
       powertrain: "पावरट्रेन और बैटरी",
       robotics: "रोबोटिक्स और सॉफ्टवेयर",
+      software: "सॉफ्टवेयर",
       manufacturing: "संयंत्र और विनिर्माण",
       advisors: "सलाहकार बोर्ड"
     },

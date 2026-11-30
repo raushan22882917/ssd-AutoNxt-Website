@@ -2259,6 +2259,7 @@ Google Play developer: autonxtdeveloper`,
       service: "Office of the CEO",
       powertrain: "Powertrain & Battery",
       robotics: "Robotics & Software",
+      software: "Software",
       manufacturing: "Plant & Manufacturing",
       advisors: "Advisory Board"
     },

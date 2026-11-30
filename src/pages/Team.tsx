@@ -59,6 +59,7 @@ export default function Team() {
     { key: "service", label: (tp.categories?.service || "OFFICE OF THE CEO").toUpperCase() },
     { key: "powertrain", label: (tp.categories?.powertrain || "POWERTRAIN & BATTERY").toUpperCase() },
     { key: "robotics", label: (tp.categories?.robotics || "ROBOTICS & SOFTWARE").toUpperCase() },
+    { key: "software", label: (tp.categories?.software || "SOFTWARE").toUpperCase() },
     { key: "manufacturing", label: (tp.categories?.manufacturing || "PLANT & MANUFACTURING").toUpperCase() },
   ], [tp]);
 
