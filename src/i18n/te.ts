@@ -2207,6 +2207,7 @@ export const te: typeof en = {
       leadership: "నాయకత్వం",
       finance: "ఫైనాన్స్ & స్ట్రాటజీ",
       sales: "సేల్స్ బృందం",
+      service: "సర్వీస్",
       powertrain: "పవర్‌ట్రైన్ & బ్యాటరీ",
       robotics: "రోబోటిక్స్ & సాఫ్ట్‌వేర్",
       manufacturing: "ప్లాంట్ & తయారీ",

@@ -2,7 +2,7 @@ export interface TeamMemberProfile {
   slug: string;
   name: string;
   role: string;
-  category: "leadership" | "finance" | "sales" | "powertrain" | "robotics" | "manufacturing" | "advisors";
+  category: "leadership" | "finance" | "sales" | "service" | "powertrain" | "robotics" | "manufacturing" | "advisors";
   categoryLabel: string;
   img: string;
   objectPosition?: string;
@@ -60,7 +60,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "Bringing extensive operational leadership, Pankaj has established high-throughput assembly protocols, lean manufacturing cells, and resilient Tier-1 supply lines that achieve stringent automotive-grade quality benchmarks.",
       "He actively steers commercial fleet deliveries, institutional alliances, and pan-India dealership expansion, ensuring seamless operational execution as AutoNxt transitions clean mobility into mass agricultural adoption."
     ],
-    linkedinUrl: "https://www.linkedin.com/in/pankaj-goyal-89196b1b/",
+    linkedinUrl: "https://www.linkedin.com/in/pankaj-goyal-84a8033/",
     highlights: [
       "Architect of AutoNxt's High-Throughput Assembly Protocols",
       "Formulated Scalable Pan-India Distribution & Dealership Networks",
@@ -93,7 +93,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "Holding an MBA in Finance and having completed CFA Level I, Gaurav brings extensive experience in building scalable financial frameworks, optimizing treasury management, and establishing rigorous internal controls.",
       "He partners closely with executive leadership to evaluate strategic expansions, support fundraising milestones, and align commercial goals with disciplined governance to generate enduring enterprise value."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/gaurav-shashikant-borkar-919ba234/",
     highlights: [
       "Holds an MBA in Finance & Completed CFA Level I",
       "Architects Scalable Corporate Financial Systems & Governance Frameworks",
@@ -126,7 +126,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "Currently leading the complete finance function of a venture-funded EV startup, with responsibility for financial planning, budgeting, cash-flow and fund management, costing, taxation, compliance, MIS, audits and management reporting.",
       "Proven ability to establish robust financial controls, optimize working capital and costs, strengthen processes and deliver investor-ready financial insights. Strategic business partner to senior management, combining strong financial acumen, operational leadership and data-driven decision-making to support sustainable growth and profitability."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/amit-shivhare-33a031184/",
     highlights: [
       "15+ Years in Accounts & Finance Leadership",
       "Cross-Sector Expertise in EV/Automobile Manufacturing, Tech, Infrastructure & Real Estate",
@@ -159,7 +159,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "Partners with leadership to establish scalable financial frameworks, strengthen cash flow visibility, and drive strategic growth. Experienced in translating complex data into actionable business insights through forecasting, budgeting, and executive reporting.",
       "Successfully contributed to a USD 15 million capital raise by leading investor projections and due diligence. Directs monthly MIS reporting, liquidity optimization, and KPI tracking to support sustainable growth and profitability."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/pratikoswal18/",
     highlights: [
       "Chartered Accountant (CA) with Deep Corporate Finance & FP&A Acumen",
       "Contributed to USD 15M Capital Raise via Financial Modelling & Due Diligence",
@@ -184,7 +184,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "With decades of industrial engineering and automotive manufacturing leadership, Hari has instituted state-of-the-art lean production cells, standardized assembly procedures, and automated end-of-line testing benches.",
       "He ensures that every electric tractor manufactured meets rigorous durability benchmarks and heavy-duty agricultural safety standards, maintaining world-class assembly reliability across every commercial batch."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/hari-kishan-7b5a1424/",
     highlights: [
       "Industrialized AutoNxt Electric Tractor Assembly Facility",
       "Pioneered Automated End-of-Line Dynamic Dyno Testing",
@@ -208,7 +208,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "His engineering focus centers on high peak-torque delivery at low RPMs, dynamic field-oriented control (FOC) algorithms, and silicon-carbide (SiC) inverter efficiency under demanding heavy-duty farm implement loads.",
       "Sudipto spearheads regenerative braking integration and high-efficiency reduction gearboxes, achieving over 92% peak system energy efficiency under grueling multi-season agricultural operations in diverse soil conditions."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/sudipto-deb-3a5506189/",
     highlights: [
       "Engineered High-Torque Low-RPM Powertrain for Heavy Implements",
       "Achieved 92%+ Peak System Energy Efficiency Under Heavy Field Loads",
@@ -232,7 +232,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "Utilizing advanced finite element analysis (FEA) and multi-body dynamics simulations, Vamsi designs ultra-durable, low-center-of-gravity chassis capable of withstanding severe torsional stresses across varied soil profiles.",
       "He champions international Roll-Over Protective Structure (ROPS) certifications, operator ergonomics, and tool-free serviceability, delivering heavy-duty structural reliability with supreme operator comfort."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/vamsi-atluri-0b1878195/",
     highlights: [
       "Designed Low-Center-of-Gravity High-Durability Chassis Platform",
       "Certified ROPS & FOPS Structural Operator Safety Cages",
@@ -256,7 +256,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "His research bridges advanced sensor fusion combining RTK-GNSS, solid-state LiDAR, and stereoscopic vision with deep reinforcement learning algorithms to achieve centimeter-accurate furrow tracking and dynamic obstacle evasion.",
       "Dr. Dharmateja's autonomous guidance software enables full hands-free plowing and spraying cycles, dramatically reducing operator fatigue, optimizing field coverage, and cutting operational energy costs for farming communities."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/dharmateja-adapa-4791149b/",
     highlights: [
       "Developed Centimeter-Precision RTK-GNSS Autonomous Steering",
       "Integrated Multi-Sensor Obstacle Perception & Fail-Safe Emergency Braking",
@@ -280,7 +280,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "His embedded architecture oversees high-speed CAN-FD communication buses, drive-by-wire subsystems, isolation fault monitoring, and safety-critical real-time operating systems (RTOS) engineered for harsh farm environments.",
       "Tejesh ensures synchronized coordination between high-voltage battery management systems, motor inverters, and autonomous modules, while embedding secure Over-The-Air (OTA) telemetry for continuous fleet optimization."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/tejesh-madireddy-1aa023206/",
     highlights: [
       "Engineered Proprietary High-Performance AutoNxt VCU Firmware",
       "Implemented Robust Dual-Channel Safety Fault Isolation",
@@ -304,11 +304,35 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "He integrates camera-guided crop row following, automated implement depth modulation, and intelligent headland turning algorithms that execute precise boundary maneuvers without requiring manual driver steering intervention.",
       "His on-field validation ensures seamless switching between autonomous modes and manual operator controls, empowering farmers of all skill levels to achieve consistent agricultural precision and enhanced productivity."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/saiaswanth/",
     highlights: [
       "Engineered Automated Headland Turn & Furrow Tracking Loops",
       "Integrated Real-Time Electro-Mechanical Steering Actuators",
       "Validated Multi-Terrain Autonomous Field Traversals"
+    ]
+  },
+  {
+    slug: "raushan-kumar",
+    name: "Raushan Kumar",
+    role: "Software Developer",
+    category: "robotics",
+    categoryLabel: "Robotics & Software",
+    email: "raushan@autonxt.in",
+    img: "/images/team/team/raushan.jpg",
+    objectPosition: "50% 18%",
+    location: "Thane, Maharashtra, India",
+    expertise: ["Full-Stack Development", "Connected Fleet Software", "Cloud & APIs", "Web Platforms"],
+    shortBio: "Software developer building digital platforms, connected vehicle dashboards, and scalable web applications for AutoNxt.",
+    fullBio: [
+      "Raushan Kumar is a Software Developer at AutoNxt Automation, designing and building scalable web platforms, customer-facing digital experiences, and connected software tools that support electric and autonomous tractor operations.",
+      "He works across modern frontend and backend stacks to deliver responsive interfaces, real-time telemetry integrations, and streamlined digital workflows for farmers, dealers, and internal engineering teams.",
+      "Through clean software architecture and reliable cloud integrations, Raushan helps bridge AutoNxt's on-field electric mobility hardware with intuitive, data-driven digital products."
+    ],
+    linkedinUrl: "https://www.linkedin.com/in/raushan2288/",
+    highlights: [
+      "Built Scalable Web Platforms & Digital Customer Experiences",
+      "Engineered Full-Stack Applications & Cloud API Integrations",
+      "Supports Connected Mobility & Fleet Software Workflows"
     ]
   },
   {
@@ -328,7 +352,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "He designs high-capacity closed-loop liquid cooling circuits that maintain motor controllers and lithium battery modules within optimal temperature thresholds, even during extreme 50°C Indian summer field conditions.",
       "Through computational fluid dynamics (CFD) modeling and field validation, Ajinkya prevents powertrain thermal derating, ensuring relentless peak torque delivery across demanding full-day commercial agricultural cycles."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/ajinkyadalvi17071995/",
     highlights: [
       "Designed Closed-Loop Thermal Balancing for Heavy Agricultural Loads",
       "Validated Continuous Maximum Torque Operation at 50°C Ambient Heat",
@@ -352,7 +376,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "He subjects vehicle prototypes to grueling multi-axis vibration rigs, deep mud and water submersion tests, high-voltage interlock checks, and thousands of hours of continuous plowing across aggressive soil profiles.",
       "Khushpreet leads regulatory certification and homologation compliance under AIS-004 and AIS-048 standards, ensuring that every tractor engineered by AutoNxt delivers world-class build quality and farmer confidence."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/khushpreet-singh-695665132/",
     highlights: [
       "Executed 10,000+ Hours of Harsh Soil Accelerated Durability Trials",
       "Led Ingress Protection (IP67) & Extreme Submersion Verification",
@@ -376,11 +400,35 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
       "He collaborates closely with agribusiness conglomerates, agricultural universities, farm equipment channel partners, and government procurement agencies to establish robust distribution and regional service networks.",
       "Swapnesh structures innovative customer financing models and operational lease solutions that maximize return on investment for smallholder farmers and commercial fleets, making sustainable clean mobility accessible to all."
     ],
-    linkedinUrl: "https://www.linkedin.com/company/autonxt-automation",
+    linkedinUrl: "https://www.linkedin.com/in/swapnesh-jahagirdar-07918145/",
     highlights: [
       "Spearheads Pan-India Dealership Onboarding & Training Programs",
       "Established Pilot Partnerships with Key Agribusiness Leaders",
       "Drives Institutional Fleet Procurement & Subsidy Frameworks"
+    ]
+  },
+  {
+    slug: "supriyo-banerjee",
+    name: "Supriyo Banerjee",
+    role: "Chief of Service",
+    category: "service",
+    categoryLabel: "Service & Operations",
+    email: "supriyo@autonxt.in",
+    img: "/images/team/team/supriyo.jpg",
+    objectPosition: "50% 15%",
+    location: "Thane, Maharashtra, India",
+    expertise: ["After-Sales Service", "Fleet Uptime", "Customer Operations", "Dealer Support"],
+    shortBio: "Chief of Service leading nationwide after-sales operations, dealer service readiness, and maximum fleet uptime.",
+    fullBio: [
+      "Supriyo Banerjee serves as Chief of Service at AutoNxt Automation, overseeing end-to-end after-sales service operations, field support engineering, and customer satisfaction across India.",
+      "He builds and scales responsive service networks, technician training programs, and spare-parts logistics so farmers and commercial fleet operators experience minimal downtime.",
+      "By aligning dealer service readiness with telemetry-driven preventive maintenance, Supriyo ensures every AutoNxt electric tractor delivers dependable performance throughout its lifecycle."
+    ],
+    linkedinUrl: "https://www.linkedin.com/in/supriyo-banerjee-3729b2226/",
+    highlights: [
+      "Leads Nationwide After-Sales Service & Field Support Operations",
+      "Builds Dealer Service Readiness & Technician Enablement Programs",
+      "Drives High Fleet Uptime & Preventive Maintenance Workflows"
     ]
   },
   {
@@ -564,6 +612,13 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       location: "ठाणे, महाराष्ट्र, भारत",
       shortBio: "स्वायत्त ट्रैक्टर संचालन के लिए उन्नत नियंत्रण प्रणाली विकसित करने वाले स्वचालन विशेषज्ञ।"
     },
+    "raushan-kumar": {
+      name: "रौशन कुमार",
+      role: "सॉफ्टवेयर डेवलपर",
+      categoryLabel: "रोबोटिक्स और सॉफ्टवेयर",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "AutoNxt के लिए डिजिटल प्लेटफॉर्म, कनेक्टेड व्हीकल डैशबोर्ड और स्केलेबल वेब एप्लिकेशन बनाने वाले सॉफ्टवेयर डेवलपर।"
+    },
     "ajinkya-delvi": {
       name: "अजिंक्य डेलवी",
       role: "पावर ट्रेन इंजीनियर",
@@ -584,6 +639,13 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       categoryLabel: "सेल्स टीम",
       location: "ठाणे / मुंबई, भारत",
       shortBio: "कंपनी के विस्तार में तेजी लाने के लिए नए अवसरों की पहचान और संबंधों को बढ़ावा देने पर केंद्रित।"
+    },
+    "supriyo-banerjee": {
+      name: "सुप्रियो बनर्जी",
+      role: "चीफ ऑफ सर्विस",
+      categoryLabel: "सर्विस और संचालन",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "राष्ट्रव्यापी आफ्टर-सेल्स सेवा संचालन, डीलर सर्विस तैयारी और अधिकतम फ्लीट अपटाइम का नेतृत्व करने वाले चीफ ऑफ सर्विस।"
     },
     "iv-rao": {
       name: "आईवी-राव",
@@ -708,6 +770,13 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       location: "ठाणे, महाराष्ट्र, भारत",
       shortBio: "स्वायत्त ट्रॅक्टर चालनासाठी प्रगत नियंत्रण प्रणाली विकसित करणारे ऑटोमेशन स्पेशालिस्ट."
     },
+    "raushan-kumar": {
+      name: "रौशन कुमार",
+      role: "सॉफ्टवेअर डेव्हलपर",
+      categoryLabel: "रोबोटिक्स आणि सॉफ्टवेअर",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "AutoNxt साठी डिजिटल प्लॅटफॉर्म, कनेक्टेड व्हेइकल डॅशबोर्ड आणि स्केलेबल वेब अॅप्लिकेशन्स तयार करणारे सॉफ्टवेअर डेव्हलपर."
+    },
     "ajinkya-delvi": {
       name: "अजिंक्य डेलवी",
       role: "पॉवर ट्रेन इंजिनिअर",
@@ -728,6 +797,13 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       categoryLabel: "सेल्स टीम",
       location: "ठाणे / मुंबई, भारत",
       shortBio: "कंपनीचा विस्तार गतिमान करण्यासाठी नवीन व्यावसायिक संधी शोधणे आणि संबंध वृद्धिंगत करणे यावर लक्ष केंद्रित."
+    },
+    "supriyo-banerjee": {
+      name: "सुप्रियो बॅनर्जी",
+      role: "चीफ ऑफ सर्व्हिस",
+      categoryLabel: "सर्व्हिस आणि ऑपरेशन्स",
+      location: "ठाणे, महाराष्ट्र, भारत",
+      shortBio: "देशभरातील आफ्टर-सेल्स सेवा कामकाज, डीलर सर्व्हिस तयारी आणि कमाल फ्लीट अपटाइमचे नेतृत्व करणारे चीफ ऑफ सर्व्हिस."
     },
     "iv-rao": {
       name: "आयव्ही-राव",
@@ -851,6 +927,13 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       location: "థానే, మహారాష్ట్ర, భారతదేశం",
       shortBio: "స్వయంప్రతిపత్త ట్రాక్టర్ల నిర్వహణ కోసం అధునాతన నియంత్రణ వ్యవస్థలను అభివృద్ధి చేసే ఆటోమేషన్ స్పెషలిస్ట్."
     },
+    "raushan-kumar": {
+      name: "రౌషన్ కుమార్",
+      role: "సాఫ్ట్‌వేర్ డెవలపర్",
+      categoryLabel: "రోబోటిక్స్ & సాఫ్ట్‌వేర్",
+      location: "థానే, మహారాష్ట్ర, భారతదేశం",
+      shortBio: "AutoNxt కోసం డిజిటల్ ప్లాట్‌ఫామ్‌లు, కనెక్టెడ్ వెహికల్ డాష్‌బోర్డ్‌లు మరియు స్కేలబుల్ వెబ్ అప్లికేషన్‌లను నిర్మించే సాఫ్ట్‌వేర్ డెవలపర్."
+    },
     "ajinkya-delvi": {
       name: "అజింక్య దెల్వి",
       role: "పవర్ ట్రైన్ ఇంజనీర్",
@@ -871,6 +954,13 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
       categoryLabel: "సేల్స్ టీమ్",
       location: "థానే / ముంబై, భారతదేశం",
       shortBio: "కంపెనీ విస్తరణను వేగవంతం చేయడానికి కొత్త వ్యాపార అవకాశాలను గుర్తించడం మరియు సంబంధాలను పెంపొందించడంపై దృష్టి సారిస్తారు."
+    },
+    "supriyo-banerjee": {
+      name: "సుప్రియో బెనర్జీ",
+      role: "చీఫ్ ఆఫ్ సర్వీస్",
+      categoryLabel: "సర్వీస్ & ఆపరేషన్స్",
+      location: "థానే, మహారాష్ట్ర, భారతదేశం",
+      shortBio: "దేశవ్యాప్తంగా ఆఫ్టర్-సేల్స్ సర్వీస్ కార్యకలాపాలు, డీలర్ సర్వీస్ సంసిద్ధత మరియు గరిష్ట ఫ్లీట్ అప్‌టైమ్‌కు నాయకత్వం వహిస్తున్న చీఫ్ ఆఫ్ సర్వీస్."
     },
     "iv-rao": {
       name: "ఐవీ-రావు",
