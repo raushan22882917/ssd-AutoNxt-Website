@@ -2164,7 +2164,7 @@ export const hi: typeof en = {
       leadership: "नेतृत्व",
       finance: "वित्त एवं रणनीति",
       sales: "सेल्स टीम",
-      service: "रणनीति और संचालन",
+      service: "सीईओ कार्यालय",
       powertrain: "पावरट्रेन और बैटरी",
       robotics: "रोबोटिक्स और सॉफ्टवेयर",
       manufacturing: "संयंत्र और विनिर्माण",

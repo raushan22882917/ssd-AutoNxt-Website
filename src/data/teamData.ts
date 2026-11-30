@@ -413,7 +413,7 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
     name: "Supriyo Banerjee",
     role: "Chief of Staff",
     category: "service",
-    categoryLabel: "Strategy & Operations",
+    categoryLabel: "Office of the CEO",
     qualification: "B.Sc. in Agriculture | MBA in Rural Management",
     languages: "English, Hindi, Bengali, Odia",
     email: "supriyo@autonxt.in",
@@ -646,7 +646,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "supriyo-banerjee": {
       name: "सुप्रियो बनर्जी",
       role: "चीफ ऑफ स्टाफ",
-      categoryLabel: "रणनीति और संचालन",
+      categoryLabel: "सीईओ कार्यालय",
       qualification: "B.Sc. (कृषि) | MBA (ग्रामीण प्रबंधन)",
       languages: "अंग्रेजी, हिंदी, बंगाली, ओडिया",
       location: "ठाणे, महाराष्ट्र, भारत",
@@ -806,7 +806,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "supriyo-banerjee": {
       name: "सुप्रियो बॅनर्जी",
       role: "चीफ ऑफ स्टाफ",
-      categoryLabel: "धोरण आणि ऑपरेशन्स",
+      categoryLabel: "सीईओ कार्यालय",
       qualification: "B.Sc. (कृषी) | MBA (ग्रामीण व्यवस्थापन)",
       languages: "इंग्रजी, हिंदी, बंगाली, ओडिया",
       location: "ठाणे, महाराष्ट्र, भारत",
@@ -965,7 +965,7 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     "supriyo-banerjee": {
       name: "సుప్రియో బెనర్జీ",
       role: "చీఫ్ ఆఫ్ స్టాఫ్",
-      categoryLabel: "వ్యూహం & ఆపరేషన్స్",
+      categoryLabel: "సీఈఓ కార్యాలయం",
       qualification: "B.Sc. (వ్యవసాయం) | MBA (రూరల్ మేనేజ్‌మెంట్)",
       languages: "ఇంగ్లీష్, హిందీ, బెంగాలీ, ఒడియా",
       location: "థానే, మహారాష్ట్ర, భారతదేశం",
