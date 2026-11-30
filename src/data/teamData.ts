@@ -410,25 +410,26 @@ export const TEAM_MEMBERS: TeamMemberProfile[] = [
   {
     slug: "supriyo-banerjee",
     name: "Supriyo Banerjee",
-    role: "Chief of Service",
+    role: "Chief of Staff",
     category: "service",
-    categoryLabel: "Service & Operations",
+    categoryLabel: "Service & Staff",
+    qualification: "B.Sc. in Agriculture | MBA in Rural Management",
     email: "supriyo@autonxt.in",
     img: "/images/team/team/supriyo.jpg",
     objectPosition: "50% 15%",
     location: "Thane, Maharashtra, India",
-    expertise: ["After-Sales Service", "Fleet Uptime", "Customer Operations", "Dealer Support"],
-    shortBio: "Chief of Service leading nationwide after-sales operations, dealer service readiness, and maximum fleet uptime.",
+    expertise: ["Strategic Project Management", "Business Operations", "Process Improvement", "Cross-Functional Coordination", "Stakeholder Management"],
+    shortBio: "Chief of Staff driving strategic initiatives, business operations, and organisation-wide execution at AutoNxt Automation.",
     fullBio: [
-      "Supriyo Banerjee serves as Chief of Service at AutoNxt Automation, overseeing end-to-end after-sales service operations, field support engineering, and customer satisfaction across India.",
-      "He builds and scales responsive service networks, technician training programs, and spare-parts logistics so farmers and commercial fleet operators experience minimal downtime.",
-      "By aligning dealer service readiness with telemetry-driven preventive maintenance, Supriyo ensures every AutoNxt electric tractor delivers dependable performance throughout its lifecycle."
+      "Supriyo Banerjee serves as Chief of Staff at AutoNxt Automation, working closely with the leadership team to drive strategic initiatives, strengthen business operations and ensure effective organisation-wide execution.",
+      "With a B.Sc. in Agriculture and an MBA in Rural Management, he brings an interdisciplinary perspective that combines agricultural knowledge, rural business understanding and management expertise. His work spans strategic project management, business operations, process improvement, cross-functional coordination, PR and marketing initiatives, and stakeholder management.",
+      "Working at the intersection of business strategy and organisational execution, Supriyo collaborates with leadership and functional teams to translate business priorities into actionable initiatives, enhance operational efficiency, strengthen organisational alignment and support sustainable business growth."
     ],
     linkedinUrl: "https://www.linkedin.com/in/supriyo-banerjee-3729b2226/",
     highlights: [
-      "Leads Nationwide After-Sales Service & Field Support Operations",
-      "Builds Dealer Service Readiness & Technician Enablement Programs",
-      "Drives High Fleet Uptime & Preventive Maintenance Workflows"
+      "Drives Strategic Initiatives & Organisation-Wide Execution",
+      "Leads Cross-Functional Coordination, PR & Marketing Initiatives",
+      "Strengthens Business Operations, Process Improvement & Stakeholder Alignment"
     ]
   },
   {
@@ -642,10 +643,11 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     },
     "supriyo-banerjee": {
       name: "सुप्रियो बनर्जी",
-      role: "चीफ ऑफ सर्विस",
-      categoryLabel: "सर्विस और संचालन",
+      role: "चीफ ऑफ स्टाफ",
+      categoryLabel: "सर्विस और स्टाफ",
+      qualification: "B.Sc. (कृषि) | MBA (ग्रामीण प्रबंधन)",
       location: "ठाणे, महाराष्ट्र, भारत",
-      shortBio: "राष्ट्रव्यापी आफ्टर-सेल्स सेवा संचालन, डीलर सर्विस तैयारी और अधिकतम फ्लीट अपटाइम का नेतृत्व करने वाले चीफ ऑफ सर्विस।"
+      shortBio: "AutoNxt Automation में रणनीतिक पहलों, व्यवसाय संचालन और संगठन-व्यापी निष्पादन का नेतृत्व करने वाले चीफ ऑफ स्टाफ।"
     },
     "iv-rao": {
       name: "आईवी-राव",
@@ -800,10 +802,11 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     },
     "supriyo-banerjee": {
       name: "सुप्रियो बॅनर्जी",
-      role: "चीफ ऑफ सर्व्हिस",
-      categoryLabel: "सर्व्हिस आणि ऑपरेशन्स",
+      role: "चीफ ऑफ स्टाफ",
+      categoryLabel: "सर्व्हिस आणि स्टाफ",
+      qualification: "B.Sc. (कृषी) | MBA (ग्रामीण व्यवस्थापन)",
       location: "ठाणे, महाराष्ट्र, भारत",
-      shortBio: "देशभरातील आफ्टर-सेल्स सेवा कामकाज, डीलर सर्व्हिस तयारी आणि कमाल फ्लीट अपटाइमचे नेतृत्व करणारे चीफ ऑफ सर्व्हिस."
+      shortBio: "AutoNxt Automation मध्ये धोरणात्मक उपक्रम, व्यवसाय ऑपरेशन्स आणि संस्था-व्यापी अंमलबजावणीचे नेतृत्व करणारे चीफ ऑफ स्टाफ."
     },
     "iv-rao": {
       name: "आयव्ही-राव",
@@ -957,10 +960,11 @@ const TEAM_TRANSLATIONS: Record<string, Record<string, Partial<TeamMemberProfile
     },
     "supriyo-banerjee": {
       name: "సుప్రియో బెనర్జీ",
-      role: "చీఫ్ ఆఫ్ సర్వీస్",
-      categoryLabel: "సర్వీస్ & ఆపరేషన్స్",
+      role: "చీఫ్ ఆఫ్ స్టాఫ్",
+      categoryLabel: "సర్వీస్ & స్టాఫ్",
+      qualification: "B.Sc. (వ్యవసాయం) | MBA (రూరల్ మేనేజ్‌మెంట్)",
       location: "థానే, మహారాష్ట్ర, భారతదేశం",
-      shortBio: "దేశవ్యాప్తంగా ఆఫ్టర్-సేల్స్ సర్వీస్ కార్యకలాపాలు, డీలర్ సర్వీస్ సంసిద్ధత మరియు గరిష్ట ఫ్లీట్ అప్‌టైమ్‌కు నాయకత్వం వహిస్తున్న చీఫ్ ఆఫ్ సర్వీస్."
+      shortBio: "AutoNxt Automation లో వ్యూహాత్మక కార్యక్రమాలు, వ్యాపార కార్యకలాపాలు మరియు సంస్థాగత అమలుకు నాయకత్వం వహిస్తున్న చీఫ్ ఆఫ్ స్టాఫ్."
     },
     "iv-rao": {
       name: "ఐవీ-రావు",

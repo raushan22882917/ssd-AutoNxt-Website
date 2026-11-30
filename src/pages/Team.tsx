@@ -56,7 +56,7 @@ export default function Team() {
     { key: "leadership", label: (tp.categories?.leadership || "LEADERSHIP").toUpperCase() },
     { key: "finance", label: (tp.categories?.finance || "FINANCE & STRATEGY").toUpperCase() },
     { key: "sales", label: (tp.categories?.sales || "SALES TEAM").toUpperCase() },
-    { key: "service", label: (tp.categories?.service || "SERVICE").toUpperCase() },
+    { key: "service", label: (tp.categories?.service || "SERVICE & STAFF").toUpperCase() },
     { key: "powertrain", label: (tp.categories?.powertrain || "POWERTRAIN & BATTERY").toUpperCase() },
     { key: "robotics", label: (tp.categories?.robotics || "ROBOTICS & SOFTWARE").toUpperCase() },
     { key: "manufacturing", label: (tp.categories?.manufacturing || "PLANT & MANUFACTURING").toUpperCase() },

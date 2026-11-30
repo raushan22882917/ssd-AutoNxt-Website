@@ -2173,7 +2173,7 @@ export const mr: typeof en = {
       leadership: "नेतृत्व",
       finance: "वित्त आणि धोरण",
       sales: "सेल्स टीम",
-      service: "सर्व्हिस",
+      service: "सर्व्हिस आणि स्टाफ",
       powertrain: "पॉवरट्रेन आणि बॅटरी",
       robotics: "रोबोटिक्स आणि सॉफ्टवेअर",
       manufacturing: "उत्पादन आणि प्रकल्प",
