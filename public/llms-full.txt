@@ -304,18 +304,18 @@ Every AutoNXT tractor contains a smart Vehicle Control Unit (VCU) connected to t
 
 # Frequently Asked Questions
 
-* Q: What is an electric tractor?
-  * A: An electric tractor is a battery-powered agricultural vehicle that uses electric motors instead of a traditional diesel engine. It delivers zero tailpipe emissions, instant torque, and runs on clean energy stored in rechargeable batteries.
-* Q: How much does an electric tractor cost?
-  * A: The cost of an electric tractor depends on model configuration, battery capacity, and government subsidies (like FAME-III). While the upfront purchase price is comparable to high-end diesel tractors, electric tractors cost up to 80% less to run, offering a fast return on investment.
-* Q: Can electric tractors handle heavy farm work?
-  * A: Yes. Electric motors deliver peak torque instantly at 0 RPM, giving them superior tilling, ploughing, and towing capacity. Our flagship X45H2 handles heavy haulage (up to 10 tons) and operates all standard Category-1 and 2 farm implements easily.
-* Q: How long does an electric tractor battery last?
-  * A: AutoNXT tractors use premium Lithium Ferro Phosphate (LFP) batteries designed for 1500+ charge cycles, translating to a service life of 6 to 8 years. Our battery packs are backed by an industry-leading 6-year warranty for peace of mind.
-* Q: Is an electric tractor cheaper than diesel?
-  * A: Yes, significantly. A diesel tractor costs ₹250–400/hour to run, whereas an AutoNXT electric tractor consumes only ₹12–44/hour of electricity. Over a typical year, this slashes fuel and drivetrain maintenance costs by ₹1.5 to ₹2.5 Lakhs.
-* Q: Which electric tractor is best for Indian farms?
-  * A: It depends on farm size: the H55C2 (55HP equivalent) is ideal for heavy-duty tilling and industrial operations; the X45C2 (45HP equivalent) is ideal for medium-to-heavy commercial farming; and the X45H2 (45HP equivalent) is built for heavy-duty tilling and industrial hauling.
+* Q: How much does it cost to run an electric tractor?
+  * A: A 45 HP electric tractor uses about 5.5 kWh an hour, or ₹44 at ₹8 per unit. A similar diesel tractor uses about 3.5 litres an hour, or ₹350 at ₹100 per litre. These are estimates: your cost depends on the load, the work and your local prices.
+* Q: How far does it go on one charge?
+  * A: With a rated load, the published range is 50 km for the X45H2, 60 km for the X45C2 and 80 km for the H55C2. Load, terrain, speed and implements change it.
+* Q: How long does charging take?
+  * A: On the X45C2, a full charge takes about 6 hours with the built-in 6.6 kW charger, and an optional 13.2 kW AC charger shortens this. The H55C2 can use optional 13.2 kW AC or 40 kW DC fast chargers.
+* Q: How long does the battery last?
+  * A: Our LFP batteries are rated for 1,500 or more charge cycles. On the X45C2 and H55C2, the battery warranty is 5 years or 1,500 cycles, whichever comes first.
+* Q: Can it handle heavy work?
+  * A: Yes. An electric motor gives strong pulling force from a standstill. Our tractors haul sugarcane trolleys and container trailers, load biomass, and deliver about 33 HP at the PTO for rotavators and balers.
+* Q: What does it cost, and is there a subsidy?
+  * A: The price depends on the model, battery and attachments. Subsidies differ by state, and Maharashtra's EV policy includes electric tractors. Call +91 9067404606 or write to sales@autonxt.in for a quote and what applies in your state.
 
 ---
 
@@ -324,7 +324,7 @@ Every AutoNXT tractor contains a smart Vehicle Control Unit (VCU) connected to t
 Source: https://www.autonxt.in/faq/
 
 
-## General Questions
+## About AutoNxt
 
 * Q: What is AutoNxt Automation?
   * A: AutoNxt Automation is an Indian electric tractor and automation technology company developing electric agricultural machinery, intelligent vehicle systems and solutions for industrial applications.
@@ -337,7 +337,7 @@ Source: https://www.autonxt.in/faq/
 * Q: What products does AutoNxt offer?
   * A: AutoNxt's product range includes the X45H2, X45C2 and H55C2 electric tractors, attachments such as a bucket, catcher and loader, and the NXT-Fleet digital fleet management platform.
 
-## Electric Tractor Questions
+## Electric tractors
 
 * Q: What is an electric tractor?
   * A: An electric tractor is a vehicle powered by an electric motor using energy stored in rechargeable batteries rather than a conventional diesel engine.
@@ -354,35 +354,35 @@ Source: https://www.autonxt.in/faq/
 * Q: Do electric tractors produce pollution?
   * A: Battery-electric tractors produce no direct exhaust emissions during operation. Their overall environmental impact also depends on electricity generation, battery manufacturing and end-of-life recycling.
 
-## Battery and Charging Questions
+## Battery and charging
 
 * Q: Which battery technology does AutoNxt use?
-  * A: AutoNxt's published electric tractor configurations use Lithium Iron Phosphate (LFP) battery technology.
+  * A: AutoNxt tractors use Lithium Iron Phosphate (LFP) batteries: 38.4 kWh in the X45H2 and X45C2, and a 63.89 kWh liquid-cooled pack in the H55C2.
 * Q: What is an LFP battery?
   * A: LFP stands for Lithium Iron Phosphate, a lithium-ion battery chemistry used in electric vehicles and energy storage systems because of its thermal stability and cycle-life characteristics.
 * Q: How long does an electric tractor battery last?
-  * A: Battery life depends on cell chemistry, charging cycles, operating temperature, load and charging practices. Refer to the individual model's warranty and battery specifications on its product page.
+  * A: AutoNxt's LFP packs are rated for 1,500 or more charge cycles. The X45C2 and H55C2 batteries carry a warranty of 5 years or 1,500 cycles, whichever comes first. Actual life depends on temperature, load and charging habits.
 * Q: How long does it take to charge an electric tractor?
-  * A: Charging time varies by battery capacity, charger power, battery temperature and initial state of charge. Refer to the model's technical specifications.
+  * A: On the X45C2, a full charge takes about 6 hours with the built-in 6.6 kW charger, and an optional 13.2 kW AC charger shortens this. The H55C2 can use optional 13.2 kW AC or 40 kW DC fast chargers. Battery temperature and the charge already left also change the time.
 * Q: Can electric tractors be charged at farms?
   * A: Yes, provided the farm has an appropriate electricity supply and compatible charging equipment.
-* Q: What affects electric tractor range?
-  * A: Load, terrain, operating speed, implements, temperature, battery condition and driving patterns all affect range.
+* Q: How far can an electric tractor go on one charge?
+  * A: With a rated load, the published range is 50 km for the X45H2, 60 km for the X45C2 and 80 km for the H55C2. Load, terrain, speed, implements, temperature and battery condition all affect it.
 
-## Performance Questions
+## Performance
 
 * Q: Are electric tractors powerful enough for heavy-duty applications?
   * A: Electric tractors can support demanding applications when motor output, torque, drivetrain, transmission, hydraulics and battery capacity are appropriately matched to the work.
 * Q: Can electric tractors perform tillage?
   * A: Electric tractors can perform tillage when their powertrain, PTO, transmission and implement compatibility meet the required specifications.
 * Q: Can electric tractors operate rotavators?
-  * A: Compatibility depends on the tractor's PTO output and the rotavator's power requirements.
+  * A: Yes, when the rotavator matches the tractor. All three AutoNxt models deliver about 33 HP at the PTO, so check the rotavator's power requirement first.
 * Q: Can electric tractors tow trailers?
   * A: Yes, when the tractor's approved towing capacity, hitch and braking configuration are suitable for the trailer and load.
 * Q: Are electric tractors quieter than diesel tractors?
   * A: Electric powertrains generally produce less noise than conventional diesel engines, although tyres, transmission, hydraulics and implements still generate noise.
 
-## Autonomous Tractor Questions
+## Autonomous tractors
 
 * Q: What is an autonomous tractor?
   * A: An autonomous tractor uses sensors, software, positioning systems and intelligent control to perform selected driving or agricultural tasks with reduced human intervention.
@@ -393,14 +393,14 @@ Source: https://www.autonxt.in/faq/
 * Q: Is a remotely controlled tractor fully autonomous?
   * A: No. Remote control requires an operator to control the vehicle remotely, while autonomy involves the vehicle performing specified tasks using automated decision-making and control systems.
 
-## Industrial Questions
+## Industry and buying
 
 * Q: Can electric tractors be used in sugar mills?
-  * A: They can be evaluated for compatible material transportation and internal logistics operations in sugar mills. AutoNxt's first commercial X45H2 delivery was made to Jaywant Sugars Ltd. in Karad.
+  * A: Yes, for hauling cane and moving material inside the mill. AutoNxt's first commercial X45H2 was delivered to Jaywant Sugars Ltd. in Karad.
 * Q: Can electric tractors be used at airports?
   * A: They can be considered for suitable airport ground support and internal logistics applications, subject to operational and regulatory approval.
 * Q: How can I purchase an AutoNxt electric tractor?
-  * A: Visit https://www.autonxt.in/book/ or contact sales@autonxt.in or +91 9067404606 to request a quotation, product demonstration or technical consultation.
+  * A: Book a free demo on this website, or contact sales@autonxt.in or +91 9067404606 for a quotation, a demonstration or technical advice.
 
 # Guides
 

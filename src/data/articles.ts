@@ -1,0 +1,698 @@
+import type { Text } from "@/components/mediaHelpers";
+
+/**
+ * Stories on /news, /blog and /ev-blog. Every date, publisher and byline was read from the linked page itself.
+ * Pictures are our own photos or film frames, or a portrait: no stock and no generated images.
+ * Texts are [English, Hindi, Marathi, Telugu]. Newest first within each list.
+ */
+export type Topic =
+  | "award" | "product" | "company" | "industry" | "event" | "milestone" | "funding"
+  | "interview" | "story" | "technology"
+  | "market" | "policy" | "sustainability" | "battery";
+
+export type Article = {
+  url: string;
+  /** ISO date, or YYYY-MM where the day is not known. */
+  date: string;
+  publisher: string;
+  topic: Topic;
+  title: Text;
+  summary: Text;
+  image?: string;
+  /** Set when the article was written by one of our own people. */
+  by?: string;
+};
+
+export const NEWS: Article[] = [
+  {
+    url: "https://themachinemaker.com/madeinindia/autonxt-automation-is-electrifying-indias-heavy-machinery-and-driving-the-future-of-autonomous-operations/",
+    date: "2026-12-10",
+    publisher: "Machine Maker",
+    topic: "company",
+    image: "/images/film/real/ind-biomass.webp",
+    title: [
+      "AutoNxt Automation is electrifying India's heavy machinery",
+      "भारत की भारी मशीनों को इलेक्ट्रिक बना रही है AutoNxt Automation",
+      "भारतातील अवजड यंत्रे इलेक्ट्रिक करणारी AutoNxt Automation",
+      "భారత భారీ యంత్రాలను ఎలక్ట్రిక్‌గా మారుస్తున్న AutoNxt Automation",
+    ],
+    summary: [
+      "A profile of the company, from its first self-driving prototype in 2017 to electric tractors for sugar, cement, steel and bioenergy sites.",
+      "कंपनी का परिचय: 2017 के पहले सेल्फ-ड्राइविंग प्रोटोटाइप से लेकर चीनी, सीमेंट, स्टील और बायोएनर्जी साइटों के इलेक्ट्रिक ट्रैक्टरों तक।",
+      "कंपनीची ओळख: 2017 मधील पहिल्या सेल्फ-ड्रायव्हिंग प्रोटोटाइपपासून साखर, सिमेंट, स्टील आणि बायोएनर्जी साइटसाठीच्या इलेक्ट्रिक ट्रॅक्टरपर्यंत.",
+      "సంస్థ పరిచయం: 2017లో తొలి సెల్ఫ్-డ్రైవింగ్ నమూనా నుండి చక్కెర, సిమెంట్, స్టీల్, బయోఎనర్జీ సైట్ల ఎలక్ట్రిక్ ట్రాక్టర్ల వరకు.",
+    ],
+  },
+  {
+    url: "https://www.tractorsdekho.com/tractor-news/autonxt-automation-to-launch-new-30-hp-70-hp-electric-tractors-soon-coo-pankaj-goyal-reveals-fu-1611.html",
+    date: "2026-11-27",
+    publisher: "TractorsDekho",
+    topic: "product",
+    image: "/images/film/real/film-h55c2.webp",
+    title: [
+      "AutoNxt to launch new 30 HP and 70 HP electric tractors soon",
+      "AutoNxt जल्द लाएगी नए 30 HP और 70 HP इलेक्ट्रिक ट्रैक्टर",
+      "AutoNxt लवकरच आणणार नवे 30 HP आणि 70 HP इलेक्ट्रिक ट्रॅक्टर",
+      "త్వరలో కొత్త 30 HP, 70 HP ఎలక్ట్రిక్ ట్రాక్టర్లు తీసుకురానున్న AutoNxt",
+    ],
+    summary: [
+      "COO Pankaj Goyal talks about two planned models beside today's 45 HP and 55 HP tractors, running costs and charging.",
+      "COO पंकज गोयल ने आज के 45 HP और 55 HP ट्रैक्टरों के साथ दो नए मॉडलों की योजना, चलाने के खर्च और चार्जिंग पर बात की।",
+      "COO पंकज गोयल यांनी सध्याच्या 45 HP आणि 55 HP ट्रॅक्टरसोबत दोन नव्या मॉडेलची योजना, चालवण्याचा खर्च आणि चार्जिंगबद्दल सांगितले.",
+      "ప్రస్తుత 45 HP, 55 HP ట్రాక్టర్లతో పాటు రానున్న రెండు మోడళ్లు, నడిపే ఖర్చు, ఛార్జింగ్ గురించి COO పంకజ్ గోయల్ వివరించారు.",
+    ],
+  },
+  {
+    url: "https://www.business-standard.com/industry/auto/from-farms-to-factories-electric-tractors-prepare-for-a-growth-spurt-126110301500_1.html",
+    date: "2026-11-03",
+    publisher: "Business Standard",
+    topic: "industry",
+    image: "/images/film/real/ind-metal.webp",
+    title: [
+      "From farms to factories, electric tractors prepare for a growth spurt",
+      "खेतों से कारखानों तक, तेज़ बढ़त की तैयारी में इलेक्ट्रिक ट्रैक्टर",
+      "शेतांपासून कारखान्यांपर्यंत, वेगवान वाढीच्या तयारीत इलेक्ट्रिक ट्रॅक्टर",
+      "పొలాల నుండి ఫ్యాక్టరీల వరకు, వేగవంతమైన వృద్ధికి సిద్ధమవుతున్న ఎలక్ట్రిక్ ట్రాక్టర్లు",
+    ],
+    summary: [
+      "AutoNxt made up around 145 of the 248 electric tractors registered in India from January to October 2026, about 58%, according to Vahan data.",
+      "वाहन डेटा के अनुसार, जनवरी से अक्टूबर 2026 के बीच भारत में दर्ज 248 इलेक्ट्रिक ट्रैक्टरों में से करीब 145, यानी लगभग 58%, AutoNxt के थे।",
+      "वाहन डेटानुसार, जानेवारी ते ऑक्टोबर 2026 दरम्यान भारतात नोंदणी झालेल्या 248 इलेक्ट्रिक ट्रॅक्टरपैकी सुमारे 145, म्हणजे जवळपास 58%, AutoNxt चे होते.",
+      "వాహన్ డేటా ప్రకారం, 2026 జనవరి నుండి అక్టోబర్ వరకు భారత్‌లో నమోదైన 248 ఎలక్ట్రిక్ ట్రాక్టర్లలో సుమారు 145, అంటే దాదాపు 58%, AutoNxt వే.",
+    ],
+  },
+  {
+    url: "https://evreporter.com/autonxt-introduces-autonomous-electric-aero-tiller-for-soil-preparation/",
+    date: "2026-09-02",
+    publisher: "EVreporter",
+    topic: "product",
+    image: "/images/film/real/film-x45c2.webp",
+    title: [
+      "AutoNxt introduces an autonomous electric aero tiller for soil preparation",
+      "AutoNxt ने मिट्टी की तैयारी के लिए पेश किया ऑटोनॉमस इलेक्ट्रिक एयरो टिलर",
+      "AutoNxt ने जमीन तयार करण्यासाठी आणला ऑटोनॉमस इलेक्ट्रिक एअरो टिलर",
+      "నేల తయారీకి అటానమస్ ఎలక్ట్రిక్ ఏరో టిల్లర్‌ను పరిచయం చేసిన AutoNxt",
+    ],
+    summary: [
+      "The machine mixes biomass and prepares soil on its own. It has a 1.8-metre working width and uses satellite positioning and stereo cameras to find its way.",
+      "यह मशीन खुद बायोमास मिलाती और मिट्टी तैयार करती है। इसकी काम की चौड़ाई 1.8 मीटर है और यह सैटेलाइट पोजिशनिंग व स्टीरियो कैमरों से रास्ता पहचानती है।",
+      "हे यंत्र स्वतः बायोमास मिसळते आणि जमीन तयार करते. त्याची कामाची रुंदी 1.8 मीटर असून ते सॅटेलाइट पोझिशनिंग आणि स्टीरिओ कॅमेऱ्यांनी मार्ग ओळखते.",
+      "ఈ యంత్రం స్వయంగా బయోమాస్‌ను కలుపుతూ నేలను సిద్ధం చేస్తుంది. దీని పని వెడల్పు 1.8 మీటర్లు, శాటిలైట్ పొజిషనింగ్, స్టీరియో కెమెరాలతో దారి గుర్తిస్తుంది.",
+    ],
+  },
+  {
+    url: "https://www.linkedin.com/posts/autonxt-automation_autonxt-itoty2026-electrictractoroftheyear-activity-7473003691902451712-w4BZ",
+    date: "2026-06-18",
+    publisher: "LinkedIn",
+    topic: "award",
+    image: "/images/linkedin/linkedin-post-1.webp",
+    title: [
+      "AutoNxt Automation Wins First-Ever 'Electric Tractor of the Year' Award at ITOTY 2026",
+      "ऑटोनेक्स्ट ऑटोमेशन ने ITOTY 2026 में पहला 'इलेक्ट्रिक ट्रैक्टर ऑफ द ईयर' पुरस्कार जीता",
+      "ऑटोनेक्स्ट ऑटोमेशनने ITOTY 2026 मध्ये पहिला 'इलेक्ट्रिक ट्रॅक्टर ऑफ द ईयर' पुरस्कार जिंकला",
+      "ITOTY 2026లో మొట్టమొదటి 'ఎలక్ట్రిక్ ట్రాక్టర్ ఆఫ్ ది ఇయర్' అవార్డును గెలుచుకున్న ఆటోనెక్స్ట్ ఆటోమేషన్",
+    ],
+    summary: [
+      "AutoNxt Automation has become the first-ever winner of the 'Electric Tractor of the Year' award at the Indian Tractor of the Year (ITOTY) Awards 2026, marking a historic milestone for India's electric farm machinery industry.",
+      "ऑटोनेक्स्ट ऑटोमेशन ने इंडियन ट्रैक्टर ऑफ द ईयर (ITOTY) अवार्ड्स 2026 में पहला 'इलेक्ट्रिक ट्रैक्टर ऑफ द ईयर' पुरस्कार जीता है, जो भारत के इलेक्ट्रिक कृषि मशीनरी उद्योग के लिए एक ऐतिहासिक मील का पत्थर है।",
+      "ऑटोनेक्स्ट ऑटोमेशनने इंडियन ट्रॅक्टर ऑफ द ईयर (ITOTY) Awards 2026 मध्ये पहिला 'इलेक्ट्रिक ट्रॅक्टर ऑफ द ईयर' पुरस्कार जिंकला आहे, जो भारताच्या इलेक्ट्रिक कृषी यंत्रसामग्री उद्योगासाठी एक ऐतिहासिक मैलाचा दगड आहे.",
+      "ఇండియన్ ట్రాక్టర్ ఆఫ్ ది ఇయర్ (ITOTY) అవార్డ్స్ 2026లో ఆటోనెక్స్ట్ ఆటోమేషన్ మొట్టమొదటి 'ఎలక్ట్రిక్ ట్రాక్టర్ ఆఫ్ ది ఇయర్' అవార్డును గెలుచుకుంది, ఇది భారతదేశపు ఎలక్ట్రిక్ వ్యవసాయ యంత్రాల పరిశ్రమలో ఒక చారిత్రాత్మక మైలురాయి.",
+    ],
+  },
+  {
+    url: "https://firstindia.co.in/news/press-releases/revolutionizing-indian-agriculture-autonxts-electric-tractors-bring-intelligence-sustainability-and-profitability-to-farmers",
+    date: "2025-08-18",
+    publisher: "First India",
+    topic: "company",
+    image: "/images/gallery/farmers.webp",
+    title: [
+      "Revolutionizing Indian Agriculture: AutoNxt's Electric Tractors Bring Intelligence, Sustainability and Profitability to Farmers",
+      "भारतीय कृषि में क्रांति: ऑटोनेक्स्ट के इलेक्ट्रिक ट्रैक्टर किसानों के लिए बुद्धिमत्ता और स्थिरता ला रहे हैं",
+      "भारतीय शेतीत क्रांती: ऑटोनेक्स्टचे इलेक्ट्रिक ट्रॅक्टर बुद्धिमत्ता आणि शाश्वतता आणत आहेत",
+      "భారతీయ వ్యవసాయంలో విప్లవం: ఆటోనెక్స్ట్ ఎలక్ట్రిక్ ట్రాక్టర్లు రైతులకు స్థిరత్వాన్ని తెస్తున్నాయి",
+    ],
+    summary: [
+      "AutoNxt's electric tractors are revolutionizing Indian agriculture by bringing intelligence, sustainability and profitability to farmers across the country.",
+      "ऑटोनेक्स्ट के इलेक्ट्रिक ट्रैक्टर देश भर के किसानों के लिए बुद्धिमत्ता, स्थिरता और लाभप्रदता लाकर भारतीय कृषि में क्रांति ला रहे हैं।",
+      "ऑटोनेक्स्टचे इलेक्ट्रिक ट्रॅक्टर देशभरातील शेतकऱ्यांसाठी बुद्धिमत्ता, शाश्वतता आणि नफा आणून भारतीय शेतीत क्रांती घडवत आहेत.",
+      "ఆటోనెక్స్ట్ యొక్క ఎలక్ట్రిక్ ట్రాక్టర్లు దేశవ్యాప్తంగా ఉన్న రైతులకు మేధస్సు, స్థిరత్వం మరియు లాభదాయకతను తీసుకురావడం ద్వారా భారతీయ వ్యవసాయంలో విప్లవాత్మక మార్పులు చేస్తున్నాయి.",
+    ],
+  },
+  {
+    url: "https://www.ahmedabadmirror.com/autonxts-game-changing-electric-tractor-set-to-transform-farming-and-industry-in-india/81891265.html",
+    date: "2025-05-15",
+    publisher: "Ahmedabad Mirror",
+    topic: "industry",
+    image: "/images/film/real/tow.webp",
+    title: [
+      "AutoNxt's Game-Changing Electric Tractor Set to Transform Farming and Industry in India",
+      "ऑटोनेक्स्ट का गेम-चेंजिंग इलेक्ट्रिक ट्रैक्टर भारत में कृषि और उद्योग को बदलने के लिए तैयार",
+      "ऑटोनेक्स्टचा गेम-चेंजिंग इलेक्ट्रिक ट्रॅक्टर शेती आणि उद्योगात बदल घडवणार",
+      "ఆటోనెక్స్ట్ గేమ్-ఛేంజింగ్ ఎలక్ట్రిక్ ట్రాక్టర్ వ్యవసాయం మరియు పరిశ్రమను మార్చడానికి సెట్ చేయబడింది",
+    ],
+    summary: [
+      "AutoNxt's revolutionary electric tractor with self-driving capabilities is set to transform farming and industrial operations across India.",
+      "सेल्फ-ड्राइविंग क्षमताओं के साथ ऑटोनेक्स्ट का क्रांतिकारी इलेक्ट्रिक ट्रैक्टर पूरे भारत में कृषि और औद्योगिक संचालन को बदलने के लिए तैयार है।",
+      "सेल्फ-ड्रायव्हिंग क्षमता असलेला ऑटोनेक्स्टचा क्रांतिकारी इलेक्ट्रिक ट्रॅक्टर भारतभरातील शेती आणि औद्योगिक ऑपरेशन्समध्ये बदल घडवून आणणार आहे.",
+      "సెల్ఫ్-డ్రైవింగ్ సామర్థ్యాలతో కూడిన ఆటోనెక్స్ట్ విప్లవాత్మక ఎలక్ట్రిక్ ట్రాక్టర్ భారతదేశం అంతటా వ్యవసాయం మరియు పారిశ్రామిక కార్యకలాపాలను మార్చడానికి సిద్ధంగా ఉంది.",
+    ],
+  },
+  {
+    url: "https://www.newsonair.gov.in/union-minister-manohar-lal-flags-off-electric-vehicles-rally-in-new-delhi/",
+    date: "2024-11-10",
+    publisher: "Akashvani News",
+    topic: "event",
+    image: "/images/linkedin/breathe-event-minister.jpg",
+    title: [
+      "Union Minister Manohar Lal flags off electric vehicle rally in New Delhi",
+      "केंद्रीय मंत्री मनोहर लाल ने नई दिल्ली में इलेक्ट्रिक वाहन रैली को हरी झंडी दिखाई",
+      "केंद्रीय मंत्री मनोहर लाल यांनी नवी दिल्लीत इलेक्ट्रिक वाहन रॅलीला हिरवा झेंडा दाखवला",
+      "న్యూఢిల్లీలో ఎలక్ట్రిక్ వాహనాల ర్యాలీని ప్రారంభించిన కేంద్ర మంత్రి మనోహర్ లాల్",
+    ],
+    summary: [
+      "AutoNxt took its electric tractor to CESL's BREATHE rally in Delhi, where the Power Minister took a ride on it.",
+      "AutoNxt अपने इलेक्ट्रिक ट्रैक्टर के साथ दिल्ली में CESL की BREATHE रैली में पहुंची, जहां ऊर्जा मंत्री ने उसकी सवारी की।",
+      "AutoNxt आपल्या इलेक्ट्रिक ट्रॅक्टरसह दिल्लीतील CESL च्या BREATHE रॅलीत सहभागी झाली, जिथे ऊर्जा मंत्र्यांनी त्यावर फेरी मारली.",
+      "ఢిల్లీలో CESL నిర్వహించిన BREATHE ర్యాలీకి AutoNxt తన ఎలక్ట్రిక్ ట్రాక్టర్‌తో హాజరైంది, విద్యుత్ మంత్రి దానిపై ప్రయాణించారు.",
+    ],
+  },
+  {
+    url: "https://www.chinimandi.com/?p=300223",
+    date: "2024-10-22",
+    publisher: "ChiniMandi",
+    topic: "milestone",
+    image: "/images/film/real/handover.webp",
+    title: [
+      "Focus on sugar mills: AutoNxt begins sales of its electric tractor",
+      "चीनी मिलों पर ध्यान: AutoNxt ने इलेक्ट्रिक ट्रैक्टर की बिक्री शुरू की",
+      "साखर कारखान्यांवर लक्ष: AutoNxt ने इलेक्ट्रिक ट्रॅक्टरची विक्री सुरू केली",
+      "చక్కెర మిల్లులపై దృష్టి: ఎలక్ట్రిక్ ట్రాక్టర్ అమ్మకాలు ప్రారంభించిన AutoNxt",
+    ],
+    summary: [
+      "The first tractor was sold to Jaywant Sugar Mills in Western Maharashtra.",
+      "पहला ट्रैक्टर पश्चिम महाराष्ट्र की जयवंत शुगर मिल्स को बेचा गया।",
+      "पहिला ट्रॅक्टर पश्चिम महाराष्ट्रातील जयवंत शुगर मिल्सला विकला गेला.",
+      "తొలి ట్రాక్టర్‌ను పశ్చిమ మహారాష్ట్రలోని జయవంత్ షుగర్ మిల్స్‌కు విక్రయించారు.",
+    ],
+  },
+  {
+    url: "https://themachinemaker.com/news/autonxt-unveils-indias-first-electric-tractor-in-thane/",
+    date: "2024-08-17",
+    publisher: "Machine Maker",
+    topic: "milestone",
+    image: "/images/events/AutoNxt-Launch-3.webp",
+    title: [
+      "AutoNxt unveils India's first electric tractor in Thane",
+      "AutoNxt ने ठाणे में भारत का पहला इलेक्ट्रिक ट्रैक्टर पेश किया",
+      "AutoNxt ने ठाण्यात भारतातील पहिला इलेक्ट्रिक ट्रॅक्टर सादर केला",
+      "థానేలో భారత తొలి ఎలక్ట్రిక్ ట్రాక్టర్‌ను ఆవిష్కరించిన AutoNxt",
+    ],
+    summary: [
+      "Maharashtra's then Chief Minister Eknath Shinde launched the tractor at Talao Pali lakeside in Thane.",
+      "महाराष्ट्र के तत्कालीन मुख्यमंत्री एकनाथ शिंदे ने ठाणे के तलाव पाली झील किनारे ट्रैक्टर लॉन्च किया।",
+      "महाराष्ट्राचे तत्कालीन मुख्यमंत्री एकनाथ शिंदे यांनी ठाण्यातील तलावपाळी येथे ट्रॅक्टर लाँच केला.",
+      "మహారాష్ట్ర అప్పటి ముఖ్యమంత్రి ఏక్‌నాథ్ షిండే థానేలోని తలావ్ పాలీ సరస్సు ఒడ్డున ట్రాక్టర్‌ను ప్రారంభించారు.",
+    ],
+  },
+  {
+    url: "https://evreporter.com/autonxt-automation-achieves-cmvr-certification-for-45hp-electric-tractor/",
+    date: "2024-07-01",
+    publisher: "EVreporter",
+    topic: "milestone",
+    image: "/images/film/real/film-x45h2.webp",
+    title: [
+      "AutoNxt achieves CMVR certification for its 45 HP electric tractor",
+      "AutoNxt के 45 HP इलेक्ट्रिक ट्रैक्टर को मिला CMVR प्रमाणन",
+      "AutoNxt च्या 45 HP इलेक्ट्रिक ट्रॅक्टरला CMVR प्रमाणपत्र",
+      "AutoNxt 45 HP ఎలక్ట్రిక్ ట్రాక్టర్‌కు CMVR ధృవీకరణ",
+    ],
+    summary: [
+      "The certificate under India's motor vehicle rules cleared the way for selling and renting the tractor commercially.",
+      "भारत के मोटर वाहन नियमों के तहत मिले इस प्रमाणपत्र से ट्रैक्टर को व्यावसायिक रूप से बेचने और किराए पर देने का रास्ता खुला।",
+      "भारताच्या मोटार वाहन नियमांनुसार मिळालेल्या या प्रमाणपत्रामुळे ट्रॅक्टर व्यावसायिकरीत्या विकण्याचा आणि भाड्याने देण्याचा मार्ग मोकळा झाला.",
+      "భారత మోటారు వాహన నియమాల కింద లభించిన ఈ ధృవీకరణతో ట్రాక్టర్‌ను వాణిజ్యపరంగా అమ్మడానికి, అద్దెకు ఇవ్వడానికి మార్గం సుగమమైంది.",
+    ],
+  },
+  {
+    url: "https://www.tractorjunction.com/tractor-news/autonxt-automation-secures-pre-series-a-funding-from-saama/",
+    date: "2024-04-11",
+    publisher: "Tractor Junction",
+    topic: "funding",
+    title: [
+      "AutoNxt Automation Secures Pre-Series A Funding From Saama",
+      "ऑटोनेक्स्ट ऑटोमेशन ने सामा (Saama) से प्री-सीरीज ए फंडिंग हासिल की",
+      "ऑटोनेक्स्ट ऑटोमेशनने सामाकडून प्री-सिरीज ए फंडिंग मिळवले",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ Saama నుండి ప్రీ-సిరీస్ A నిధులను పొందింది",
+    ],
+    summary: [
+      "AutoNxt Automation secures significant funding to accelerate development of India's first self-driving electric tractor for commercial applications.",
+      "ऑटोनेक्स्ट ऑटोमेशन वाणिज्यिक अनुप्रयोगों के लिए भारत के पहले सेल्फ-ड्राइविंग इलेक्ट्रिक ट्रैक्टर के विकास में तेजी लाने के लिए महत्वपूर्ण धन सुरक्षित करता है।",
+      "ऑटोनेक्स्ट ऑटोमेशन व्यावसायिक अनुप्रयोगांसाठी भारताच्या पहिल्या सेल्फ-ड्रायव्हिंग इलेक्ट्रिक ट्रॅक्टरच्या विकासाला गती देण्यासाठी महत्त्वपूर्ण निधी मिळवते.",
+      "వాణిజ్య అనువర్తనాల కోసం భారతదేశపు మొట్టమొదటి సెల్ఫ్-డ్రైవింగ్ ఎలక్ట్రిక్ ట్రాక్టర్ అభివృద్ధిని వేగవంతం చేయడానికి ఆటోనెక్స్ట్ ఆటోమేషన్ ముఖ్యమైన నిధులను పొందుతుంది.",
+    ],
+  },
+  {
+    url: "https://www.mercomindia.com/autonxt-pre-series-a-funding",
+    date: "2024-04-11",
+    publisher: "Mercom India",
+    topic: "funding",
+    title: [
+      "AutoNxt Secures Pre-Series A Funding for Electric Autonomous Tractor Development",
+      "ऑटोनेक्स्ट ने इलेक्ट्रिक स्वायत्त ट्रैक्टर विकास के लिए प्री-सीरीज ए फंडिंग हासिल की",
+      "ऑटोनेक्स्टने इलेक्ट्रिक ऑटोनॉमस ट्रॅक्टर डेव्हलपमेंटसाठी फंडिंग सुरक्षित केले",
+      "ఎలక్ట్రిక్ అటానమస్ ట్రాక్టర్ డెవలప్‌మెంట్ కోసం ఆటోనెక్స్ట్ నిధులను పొందింది",
+    ],
+    summary: [
+      "AutoNxt Automation secures Pre-Series A funding to advance development of electric autonomous tractors for commercial and agricultural applications.",
+      "ऑटोनेक्स्ट ऑटोमेशन ने वाणिज्यिक और कृषि अनुप्रयोगों के लिए इलेक्ट्रिक स्वायत्त ट्रैक्टरों के विकास को आगे बढ़ाने के लिए प्री-सीरीज़ ए फंडिंग हासिल की है।",
+      "ऑटोनेक्स्ट ऑटोमेशनने व्यावसायिक आणि कृषी अनुप्रयोगांसाठी इलेक्ट्रिक स्वायत्त ट्रॅक्टरच्या विकासाला पुढे नेण्यासाठी निधी मिळवला आहे.",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ వాణిజ్య మరియు వ్యవసాయ అనువర్తనాల కోసం ఎలక్ట్రిక్ అటానమస్ ట్రాక్టర్ల అభివృద్ధిని ముందుకు తీసుకురావడానికి నిధులను పొందింది.",
+    ],
+  },
+  {
+    url: "https://www.cmv360.com/tractors/news/autonxt-automation-launching-india-first-self-driving-electric-tractor",
+    date: "2024-04-10",
+    publisher: "CMV360",
+    topic: "product",
+    image: "/News/News_daily/2.webp",
+    title: [
+      "AutoNxt Automation Set to Launch India's First Self-Driving Electric Tractor",
+      "ऑटोनेक्स्ट ऑटोमेशन भारत का पहला सेल्फ-ड्राइविंग इलेक्ट्रिक ट्रैक्टर लॉन्च करने के लिए तैयार",
+      "ऑटोनेक्स्ट ऑटोमेशन भारताचा पहिला सेल्फ-ड्रायव्हिंग इलेक्ट्रिक ट्रॅक्टर लाँच करणार",
+      "భారతదేశపు మొట్టమొదటి సెల్ఫ్ డ్రైవింగ్ ఎలక్ట్రిక్ ట్రాక్టర్‌ను లాంచ్ చేయనున్న ఆటోనెక్స్ట్ ఆటోమేషన్",
+    ],
+    summary: [
+      "AutoNxt unveils India's first self-driving electric tractor, advancing sustainable farming and commercial sectors with innovative technology and funding support.",
+      "ऑटोनेक्स्ट ने भारत के पहले सेल्फ-ड्राइविंग इलेक्ट्रिक ट्रैक्टर का अनावरण किया, जो अभिनव प्रौद्योगिकी और फंडिंग समर्थन के साथ टिकाऊ खेती और वाणिज्यिक क्षेत्रों को आगे बढ़ा रहा है।",
+      "ऑटोनेक्स्टने भारताच्या पहिल्या सेल्फ-ड्रायव्हिंग इलेक्ट्रिक ट्रॅक्टरचे अनावरण केले आहे, जे नाविन्यपूर्ण तंत्रज्ञानासह शाश्वत शेती आणि व्यावसायिक क्षेत्रांना पुढे नेणार आहे.",
+      "ఆటోనెక్స్ట్ భారతదేశపు మొట్టమొదటి సెల్ఫ్-డ్రైవింగ్ ఎలక్ట్రిక్ ట్రాక్టర్‌ను ఆవిష్కరించింది, వినూత్న సాంకేతికత మరియు నిధుల మద్దతుతో స్థిరమైన వ్యవసాయాన్ని ముందుకు తీసుకెళ్తోంది.",
+    ],
+  },
+  {
+    url: "https://evreporter.com/autonxt-automation-secures-pre-series-a-funding-for-electric-autonomous-tractor/",
+    date: "2024-04-10",
+    publisher: "EVreporter",
+    topic: "funding",
+    title: [
+      "AutoNxt Automation Secures Pre-Series A Funding for Electric Autonomous Tractor",
+      "ऑटोनेक्स्ट ऑटोमेशन ने इलेक्ट्रिक ऑटोनॉमस ट्रैक्टर के लिए प्री-सीरीज ए फंडिंग हासिल की",
+      "ऑटोनेक्स्ट ऑटोमेशनने इलेक्ट्रिक ऑटोनॉमस ट्रॅक्टरसाठी प्री-सिरीज ए फंडिंग मिळवले",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ ఎలక్ట్రిక్ అటానమస్ ట్రాక్టర్ కోసం ప్రీ-సిరీస్ ఎ ఫండింగ్‌ను పొందింది",
+    ],
+    summary: [
+      "AutoNxt Automation secures Pre-Series A funding to advance development of electric autonomous tractors for sustainable farming solutions.",
+      "ऑटोनेक्स्ट ऑटोमेशन टिकाऊ कृषि समाधानों के लिए इलेक्ट्रिक स्वायत्त ट्रैक्टरों के विकास को आगे बढ़ाने के लिए प्री-सीरीज़ ए फंडिंग सुरक्षित करता है।",
+      "ऑटोनेक्स्ट ऑटोमेशन शाश्वत शेती उपायांसाठी इलेक्ट्रिक स्वायत्त ट्रॅक्टरच्या विकासाला पुढे नेण्यासाठी निधी सुरक्षित करते.",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ స్థిరమైన వ్యవసాయ పరిష్కారాల కోసం ఎలక్ట్రిక్ అటానమస్ ట్రాక్టర్ల అభివృద్ధిని ముందుకు తీసుకురావడానికి నిధులను పొందుతుంది.",
+    ],
+  },
+  {
+    url: "https://auto.economictimes.indiatimes.com/news/automotive/autonxt-automation-secures-pre-series-a-funding-led-by-saama/109165048",
+    date: "2024-04-09",
+    publisher: "ETAuto",
+    topic: "funding",
+    title: [
+      "AutoNxt Automation secures Pre-Series A funding led by Saama",
+      "ऑटोनेक्स्ट ऑटोमेशन ने सामा (Saama) के नेतृत्व में प्री-सीरीज ए फंडिंग हासिल की",
+      "ऑटोनेक्स्ट ऑटोमेशनने सामा (Saama) च्या नेतृत्वात प्री-सिरीज ए फंडिंग मिळवले",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ Saama నేతృత్వంలో ప్రీ-సిరీస్ A నిధులను పొందింది",
+    ],
+    summary: [
+      "AutoNxt is set to launch India's first electric tractor with self-driving options, designed for commercial use in various sectors.",
+      "ऑटोनेक्स्ट विभिन्न क्षेत्रों में व्यावसायिक उपयोग के लिए डिज़ाइन किए गए सेल्फ-ड्राइविंग विकल्पों के साथ भारत का पहला इलेक्ट्रिक ट्रैक्टर लॉन्च करने के लिए तैयार है।",
+      "ऑटोनेक्स्ट विविध क्षेत्रातील व्यावसायिक वापरासाठी डिझाइन केलेल्या सेल्फ-ड्रायव्हिंग पर्यायांसह भारताचा पहिला इलेक्ट्रिक ट्रॅक्टर लाँच करणार आहे.",
+      "వివిధ రంగాలలో వాణిజ్య వినియోగం కోసం రూపొందించబడిన సెల్ఫ్ డ్రైవింగ్ ఎంపికలతో ఆటోనెక్స్ట్ భారతదేశపు మొట్టమొదటి ఎలక్ట్రిక్ ట్రాక్టర్‌ను విడుదల చేయడానికి సిద్ధంగా ఉంది.",
+    ],
+  },
+  {
+    url: "https://bwautoworld.com/article/autonxt-automation-to-launch-an-electric-self-driving-tractor-442543",
+    date: "2022-08-17",
+    publisher: "BW Auto World",
+    topic: "product",
+    image: "/images/film/real/about-2022.webp",
+    title: [
+      "AutoNxt Automation To Launch An Electric - Self Driving Tractor",
+      "ऑटोनेक्स्ट ऑटोमेशन एक इलेक्ट्रिक - सेल्फ ड्राइविंग ट्रैक्टर लॉन्च करने के लिए तैयार",
+      "ऑटोनेक्स्ट ऑटोमेशन इलेक्ट्रिक - सेल्फ ड्रायव्हिंग ट्रॅक्टर लाँच करण्यासाठी सज्ज",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ ఎలక్ట్రిక్ - సెల్ఫ్ డ్రైవింగ్ ట్రాక్టర్‌ను ప్రారంభించడానికి సిద్ధంగా ఉంది",
+    ],
+    summary: [
+      "Electric tractor venture startup AutoNxt Automation is set to launch its 20HP, 35HP, and 45HP electric tractor variants in the market, introducing production-ready high-torque electric powertrains and preparing autonomous driving features.",
+      "इलेक्ट्रिक ट्रैक्टर स्टार्टअप ऑटोनेक्स्ट ऑटोमेशन बाजार में अपने 20HP, 35HP और 45HP इलेक्ट्रिक ट्रैक्टर वेरिएंट लॉन्च करने के लिए तैयार है, जिसमें उत्पादन के लिए तैयार हाई-टॉर्क इलेक्ट्रिक पावरट्रेन और स्वायत्त ड्राइविंग सुविधाएं शामिल हैं।",
+      "इलेक्ट्रिक ट्रॅक्टर स्टार्टअप ऑटोनेक्स्ट ऑटोमेशन बाजारात आपले २०HP, ३५HP आणि ४५HP इलेक्ट्रिक ट्रॅक्टर व्हेरियंट लाँच करण्यासाठी सज्ज आहे, ज्यामध्ये हाय-टॉर्क इलेक्ट्रिक पॉवरट्रेन आणि स्वायत्त ड्रायव्हिंग वैशिष्ट्ये समाविष्ट आहेत.",
+      "ఎలక్ట్రిక్ ట్రాక్టర్ స్టార్టప్ ఆటోనెక్స్ట్ ఆటోమేషన్ మార్కెట్లో తన 20HP, 35HP మరియు 45HP ఎలక్ట్రిక్ ట్రాక్టర్ వేరియంట్‌లను విడుదల చేయడానికి సిద్ధంగా ఉంది, ఇందులో ఉత్పత్తికి సిద్ధంగా ఉన్న హై-టార్క్ ఎలక్ట్రిక్ పవర్‌ట్రెయిన్ మరియు అటానమస్ డ్రైవింగ్ ఫీచర్లు ఉన్నాయి.",
+    ],
+  },
+  {
+    url: "https://inc42.com/buzz/sun-mobilitys-chetan-maini-invests-in-ev-tractor-startup-autonxt-automation/",
+    date: "2019-11-13",
+    publisher: "Inc42",
+    topic: "funding",
+    title: [
+      "SUN Mobility's Chetan Maini invests in EV tractor startup AutoNxt",
+      "SUN Mobility के चेतन मैनी ने EV ट्रैक्टर स्टार्टअप AutoNxt में निवेश किया",
+      "SUN Mobility चे चेतन मैनी यांची EV ट्रॅक्टर स्टार्टअप AutoNxt मध्ये गुंतवणूक",
+      "EV ట్రాక్టర్ స్టార్టప్ AutoNxtలో SUN Mobility చేతన్ మైనీ పెట్టుబడి",
+    ],
+    summary: [
+      "An early investment in the electric and self-driving tractor that AutoNxt was building for Indian farms.",
+      "भारतीय खेतों के लिए AutoNxt के बन रहे इलेक्ट्रिक और सेल्फ-ड्राइविंग ट्रैक्टर में एक शुरुआती निवेश।",
+      "भारतीय शेतीसाठी AutoNxt तयार करत असलेल्या इलेक्ट्रिक आणि सेल्फ-ड्रायव्हिंग ट्रॅक्टरमधील सुरुवातीची गुंतवणूक.",
+      "భారత పొలాల కోసం AutoNxt రూపొందిస్తున్న ఎలక్ట్రిక్, సెల్ఫ్-డ్రైవింగ్ ట్రాక్టర్‌లో తొలినాళ్ల పెట్టుబడి.",
+    ],
+  },
+];
+
+export const BLOG: Article[] = [
+  {
+    url: "https://theindiawire.com/india/revolutionizing-indian-agriculture-autonxts-electric-tractors-bring-intelligence-sustainability-and-profitability-to-farmers/",
+    date: "2025-08-18",
+    publisher: "The India Wire",
+    topic: "interview",
+    image: "/images/x45h2Image2.webp",
+    title: [
+      "Revolutionizing Indian Agriculture: AutoNxt's Electric Tractors Bring Intelligence, Sustainability, and Profitability to Farmers",
+      "भारतीय कृषि में क्रांति: ऑटोनेक्स्ट के इलेक्ट्रिक ट्रैक्टर किसानों के लिए बुद्धिमत्ता, स्थिरता और लाभप्रदता ला रहे हैं",
+      "भारतीय शेतीत क्रांती: ऑटोनेक्स्टचे इलेक्ट्रिक ट्रॅक्टर शेतकऱ्यांसाठी बुद्धिमत्ता, शाश्वतता आणि नफा आणत आहेत",
+      "భారతీయ వ్యవసాయంలో విప్లవం: ఆటోనెక్స్ట్ యొక్క ఎలక్ట్రిక్ ట్రాక్టర్లు రైతులకు లాభాలను తీసుకువస్తున్నాయి",
+    ],
+    summary: [
+      "In an exclusive interview with Kaustabh Dhonde, Founder and CEO of AutoNxt Automation, and Pankaj Goyal, Co-founder and COO, share how their company is pioneering the electric tractor revolution in India — from cutting farmers' diesel dependence to integrating AI, IoT, and telematics for smarter operations.",
+      "ऑटोनेक्स्ट ऑटोमेशन के संस्थापक और सीईओ कौस्तभ धोंडे और सह-संस्थापक और सीओओ पंकज गोयल के साथ एक विशेष साक्षात्कार में जानें कि कैसे उनकी कंपनी भारत में इलेक्ट्रिक ट्रैक्टर क्रांति का नेतृत्व कर रही है — किसानों की डीजल पर निर्भरता कम करने से लेकर स्मार्ट संचालन के लिए AI, IoT और टेलीमैटिक्स को एकीकृत करने तक।",
+      "ऑटोनेक्स्ट ऑटोमेशनचे संस्थापक आणि सीईओ कौस्तुभ धोंडे आणि सह-संस्थापक आणि सीओओ पंकज गोयल यांच्या विशेष मुलाखतीत, त्यांची कंपनी भारतातील इलेक्ट्रिक ट्रॅक्टर क्रांतीचे नेतृत्व कसे करत आहे हे जाणून घ्या — डिझेलवरील अवलंबित्व कमी करण्यापासून स्मार्ट ऑपरेशन्ससाठी AI, IoT आणि टेलिमॅटिक्स समाकलित करण्यापर्यंत.",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ వ్యవస్థాపకుడు మరియు CEO కౌస్తబ్ ధోండే, మరియు కో-ఫౌండర్ మరియు COO పంకజ్ గోయల్‌తో జరిగిన ప్రత్యేక ముఖాముఖిలో, వారి సంస్థ భారతదేశంలో ఎలక్ట్రిక్ ట్రాక్టర్ విప్లవానికి ఎలా నాయకత్వం వహిస్తుందో తెలుసుకోండి.",
+    ],
+  },
+  {
+    url: "https://inc42.com/startups/with-hi-tech-tractors-in-shed-can-autonxt-bring-the-next-big-ev-revolution-in-india",
+    date: "2024-09-21",
+    publisher: "Inc42",
+    topic: "story",
+    image: "/images/film/real/container.webp",
+    title: [
+      "With hi-tech tractors in shed, can this startup bring the next big EV revolution in India",
+      "हाई-टेक ट्रैक्टरों के साथ क्या यह स्टार्टअप भारत में अगली बड़ी EV क्रांति ला सकता है",
+      "हाय-टेक ट्रॅक्टरसह हा स्टार्टअप भारतात पुढची मोठी EV क्रांती आणू शकेल का",
+      "హైటెక్ ట్రాక్టర్లతో ఈ స్టార్టప్ భారత్‌లో తదుపరి పెద్ద EV విప్లవాన్ని తీసుకురాగలదా",
+    ],
+    summary: [
+      "A look at the business shortly after the X45H2 launch: the technology, the first buyers and the models that were to follow.",
+      "X45H2 के लॉन्च के तुरंत बाद कारोबार पर एक नज़र: तकनीक, शुरुआती खरीदार और आगे आने वाले मॉडल।",
+      "X45H2 च्या लाँचनंतर लगेचच व्यवसायावर एक नजर: तंत्रज्ञान, सुरुवातीचे खरेदीदार आणि पुढे येणारी मॉडेल्स.",
+      "X45H2 విడుదలైన కొద్దికాలానికే వ్యాపారంపై ఒక పరిశీలన: సాంకేతికత, తొలి కొనుగోలుదారులు, రాబోయే మోడళ్లు.",
+    ],
+  },
+  {
+    url: "https://www.tractorjunction.com/tractor-news/future-of-farming-india-first-self-driving-tractor/",
+    date: "2024-09-19",
+    publisher: "Tractor Junction",
+    topic: "technology",
+    image: "/images/film/real/about-2023.webp",
+    title: [
+      "Future of Farming: India's First Self-Driving Tractor",
+      "खेती का भविष्य: भारत का पहला सेल्फ-ड्राइविंग ट्रैक्टर",
+      "शेतीचे भविष्य: भारताचा पहिला सेल्फ-ड्रायव्हिंग ट्रॅक्टर",
+      "వ్యవసాయ భవిష్యత్తు: భారతదేశపు మొదటి సెల్ఫ్ డ్రైవింగ్ ట్రాక్టర్",
+    ],
+    summary: [
+      "AutoNxt Automation is pioneering the future of farming with India's first autonomous electric tractor, combining cutting-edge technology with sustainable agriculture and offering unprecedented control and efficiency.",
+      "ऑटोनेक्स्ट ऑटोमेशन भारत के पहले स्वायत्त इलेक्ट्रिक ट्रैक्टर के साथ खेती के भविष्य का नेतृत्व कर रहा है, जो टिकाऊ कृषि के साथ अत्याधुनिक तकनीक का संयोजन कर रहा है।",
+      "ऑटोनेक्स्ट ऑटोमेशन भारताच्या पहिल्या स्वायत्त इलेक्ट्रिक ट्रॅक्टरसह शेतीच्या भविष्याकडे वाटचाल करत आहे, शाश्वत शेतीसह अत्याधुनिक तंत्रज्ञानाची सांगड घालत आहे.",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ భారతదేశపు మొదటి స్వయంప్రతిపత్త ఎలక్ట్రిక్ ట్రాక్టర్‌తో వ్యవసాయ భవిష్యత్తుకు మార్గదర్శకత్వం వహిస్తోంది.",
+    ],
+  },
+  {
+    url: "https://sugermint.com/kaustubh-dhonde/",
+    date: "2024-05",
+    publisher: "SugerMint",
+    topic: "interview",
+    image: "/images/blog/kaustubh-dhonde-story.webp",
+    title: [
+      "Kaustubh Dhonde: Story of AutoNxt Automation, Pioneering Electric and Autonomous Agricultural Solutions",
+      "कौस्तुभ धोंडे: ऑटोनेक्स्ट ऑटोमेशन की कहानी, इलेक्ट्रिक और स्वायत्त कृषि समाधानों का नेतृत्व",
+      "कौस्तुभ धोंडे: ऑटोनेक्स्ट ऑटोमेशनची कहाणी, इलेक्ट्रिक आणि स्वायत्त कृषी उपायांचे नेतृत्व",
+      "కౌస్తుభ్ ధోండే: ఆటోనెక్స్ట్ ఆటోమేషన్ కథ, ఎలక్ట్రిక్ మరియు అటానమస్ వ్యవసాయ పరిష్కారాలకు నాయకత్వం",
+    ],
+    summary: [
+      "An inspiring interview with Kaustubh Dhonde, Founder & CEO of AutoNxt Automation, sharing his personal motivations, the challenges of starting an EV brand in India, and the development of the country's first autonomous electric tractor.",
+      "ऑटोनेक्स्ट ऑटोमेशन के संस्थापक और सीईओ कौस्तुभ धोंडे के साथ एक प्रेरणादायक साक्षात्कार, जिसमें उन्होंने अपनी व्यक्तिगत प्रेरणाओं, भारत में एक ईवी ब्रांड शुरू करने की चुनौतियों और देश के पहले स्वायत्त इलेक्ट्रिक ट्रैक्टर के विकास को साझा किया।",
+      "ऑटोनेक्स्ट ऑटोमेशनचे संस्थापक आणि मुख्य कार्यकारी अधिकारी (CEO) कौस्तुभ धोंडे यांच्यासोबतची एक प्रेरणादायी मुलाखत, ज्यामध्ये त्यांनी त्यांच्या वैयक्तिक प्रेरणा, भारतात ईव्ही ब्रँड सुरू करण्याची आव्हाने आणि देशातील पहिल्या स्वायत्त इलेक्ट्रिक ट्रॅक्टरच्या विकासाविषयी सांगितले आहे.",
+      "ఆటోనెక్స్ట్ ఆటోమేషన్ వ్యవస్థాపకుడు & CEO కౌస్తుభ్ ధోండేతో ఒక ఉత్తేజకరమైన ముఖాముఖి, ఇందులో ఆయన తన వ్యక్తిగత ప్రేరణలు, భారతదేశంలో EV బ్రాండ్‌ను ప్రారంభించడంలోని సవాళ్లు మరియు దేశంలోని మొట్టమొదటి అటానమస్ ఎలక్ట్రిక్ ట్రాక్టర్ అభివృద్ధిని పంచుకున్నారు.",
+    ],
+  },
+  {
+    url: "https://insiderstalk.in/building-indias-first-ever-self-driving-tractor/",
+    date: "2024-04-23",
+    publisher: "Insiders Talk",
+    topic: "technology",
+    image: "/images/gallery/teaser.webp",
+    title: [
+      "Building India's First Ever Self-Driving Tractor",
+      "भारत का पहला सेल्फ-ड्राइविंग ट्रैक्टर बनाना",
+      "भारताचा पहिला सेल्फ-ड्रायव्हिंग ट्रॅक्टर तयार करणे",
+      "భారతదేశపు మొట్టమొదటి సెల్ఫ్ డ్రైవింగ్ ట్రాక్టర్ తయారీ",
+    ],
+    summary: [
+      "AutoNxt is at the forefront of developing autonomous farming technology, creating India's first self-driving tractor. The development offers farmers increased efficiency, reduced labor costs, and improved precision in farming operations.",
+      "ऑटोनेक्स्ट स्वायत्त खेती तकनीक विकसित करने में सबसे आगे है, जिसने भारत का पहला सेल्फ-ड्राइविंग ट्रैक्टर बनाया है। यह विकास किसानों को बढ़ी हुई दक्षता, कम श्रम लागत और खेती के संचालन में बेहतर सटीकता प्रदान करता है।",
+      "ऑटोनेक्स्ट स्वायत्त शेती तंत्रज्ञान विकसित करण्यात आघाडीवर आहे, भारताचा पहिला सेल्फ-ड्रायव्हिंग ट्रॅक्टर तयार करत आहे. हा विकास शेतकऱ्यांना वाढीव कार्यक्षमता, कमी कामगार खर्च आणि शेती कार्यांमध्ये सुधारित अचूकता प्रदान करतो.",
+      "ఆటోనెక్స్ట్ స్వయంప్రతిపత్తి గల వ్యవసాయ సాంకేతిక పరిజ్ఞానాన్ని అభివృద్ధి చేయడంలో ముందంజలో ఉంది, భారతదేశపు మొట్టమొదటి సెల్ఫ్-డ్రైవింగ్ ట్రాక్టర్‌ను సృష్టిస్తోంది.",
+    ],
+  },
+  {
+    url: "https://www.autocarpro.in/feature/autonxt-automation-readies-electric-tractor-that-farms-on-its-own-45327",
+    date: "2020-01-25",
+    publisher: "Autocar Professional",
+    topic: "technology",
+    image: "/images/film/real/about-2018-demo.webp",
+    title: [
+      "AutoNxt readies electric tractor that farms on its own",
+      "खुद खेती करने वाला इलेक्ट्रिक ट्रैक्टर तैयार कर रही है AutoNxt",
+      "स्वतः शेती करणारा इलेक्ट्रिक ट्रॅक्टर तयार करत आहे AutoNxt",
+      "సొంతంగా వ్యవసాయం చేసే ఎలక్ట్రిక్ ట్రాక్టర్‌ను సిద్ధం చేస్తున్న AutoNxt",
+    ],
+    summary: [
+      "The story of the 'Hulk', a 27 HP self-driving prototype built by a team of eight.",
+      "आठ लोगों की टीम के बनाए 27 HP सेल्फ-ड्राइविंग प्रोटोटाइप 'हल्क' की कहानी।",
+      "आठ जणांच्या टीमने बनवलेल्या 27 HP सेल्फ-ड्रायव्हिंग प्रोटोटाइप 'हल्क'ची गोष्ट.",
+      "ఎనిమిది మంది బృందం నిర్మించిన 27 HP సెల్ఫ్-డ్రైవింగ్ నమూనా 'హల్క్' కథ.",
+    ],
+  },
+  {
+    url: "https://inc42.com/startups/mumbai-startup-autonxt-pioneers-autonomous-vehicles-in-india-starting-with-an-electric-tractor/",
+    date: "2019-11-28",
+    publisher: "Inc42",
+    topic: "story",
+    image: "/images/gallery/demo.webp",
+    title: [
+      "Mumbai startup AutoNxt pioneers autonomous vehicles in India, starting with an electric tractor",
+      "मुंबई की स्टार्टअप AutoNxt भारत में ऑटोनॉमस वाहनों की राह बना रही है, शुरुआत इलेक्ट्रिक ट्रैक्टर से",
+      "मुंबईची स्टार्टअप AutoNxt भारतात ऑटोनॉमस वाहनांची वाट तयार करत आहे, सुरुवात इलेक्ट्रिक ट्रॅक्टरपासून",
+      "ఎలక్ట్రిక్ ట్రాక్టర్‌తో మొదలుపెట్టి భారత్‌లో అటానమస్ వాహనాలకు బాట వేస్తున్న ముంబై స్టార్టప్ AutoNxt",
+    ],
+    summary: [
+      "The early days: a prototype for tilling, spraying and sowing, tried out with grape growers.",
+      "शुरुआती दिन: जुताई, छिड़काव और बुवाई के लिए एक प्रोटोटाइप, जिसे अंगूर किसानों के साथ आज़माया गया।",
+      "सुरुवातीचे दिवस: नांगरणी, फवारणी आणि पेरणीसाठीचा प्रोटोटाइप, द्राक्ष उत्पादकांसोबत वापरून पाहिलेला.",
+      "తొలి రోజులు: దున్నడం, పిచికారీ, విత్తడం కోసం ఒక నమూనా, ద్రాక్ష రైతులతో కలిసి పరీక్షించినది.",
+    ],
+  },
+];
+
+export const EV_BLOG: Article[] = [
+  {
+    url: "https://www.theautomonitor.com/why-2026-could-be-the-turning-point-for-electric-tractors-in-indian-agriculture/",
+    date: "2026-01-17",
+    publisher: "Auto Monitor",
+    topic: "market",
+    image: "/images/film/real/ind-construction.webp",
+    title: [
+      "Why 2026 Could Be the Turning Point for Electric Tractors in Indian Agriculture",
+      "क्यों 2026 भारतीय कृषि में इलेक्ट्रिक ट्रैक्टरों के लिए टर्निंग पॉइंट हो सकता है",
+      "2026 हे वर्ष भारतीय शेतीतील इलेक्ट्रिक ट्रॅक्टरसाठी टर्निंग पॉइंट का ठरू शकते",
+      "భారతీయ వ్యవసాయంలో ఎలక్ట్రిక్ ట్రాక్టర్లకు 2026 ఎందుకు టర్నింగ్ పాయింట్ కావచ్చు",
+    ],
+    summary: [
+      "Highlights how upcoming policy shifts, battery cost reductions, and technical improvements could make 2026 a milestone year for electric tractor adoption in India.",
+      "दर्शाता है कि कैसे आगामी नीतिगत बदलाव, बैटरी लागत में कमी और तकनीकी सुधार 2026 को भारत में इलेक्ट्रिक ट्रैक्टर अपनाने के लिए एक मील का पत्थर बना सकते हैं।",
+      "आगामी धोरणात्मक बदल, बॅटरी खर्चातील कपात आणि तांत्रिक सुधारणांमुळे 2026 हे वर्ष भारतात इलेक्ट्रिक ट्रॅक्टरच्या वापरासाठी मैलाचा दगड कसे ठरू शकते यावर प्रकाश टाकते.",
+      "రాబోయే విధాన మార్పులు, బ్యాటరీ ధరల తగ్గింపు మరియు సాంకేతిక మెరుగుదలలు భారతదేశంలో ఎలక్ట్రిక్ ట్రాక్టర్ స్వీకరణకు 2026ని ఎలా ఒక మైలురాయిగా మార్చగలవో వివరిస్తుంది.",
+    ],
+  },
+  {
+    url: "https://evreporter.com/india-introduces-test-code-standard-for-electric-agricultural-tractors/",
+    date: "2025-12-31",
+    publisher: "EVreporter",
+    topic: "policy",
+    image: "/images/film/real/film-x42c2.webp",
+    title: [
+      "India introduces test code standard for electric agricultural tractors",
+      "भारत ने इलेक्ट्रिक कृषि ट्रैक्टरों के लिए परीक्षण मानक जारी किया",
+      "भारताने इलेक्ट्रिक कृषी ट्रॅक्टरसाठी चाचणी मानक जारी केले",
+      "ఎలక్ట్రిక్ వ్యవసాయ ట్రాక్టర్లకు పరీక్షా ప్రమాణాన్ని ప్రవేశపెట్టిన భారత్",
+    ],
+    summary: [
+      "IS 19262:2025 sets one common way to test the power, pull and vibration of electric tractors. The standard is voluntary.",
+      "IS 19262:2025 इलेक्ट्रिक ट्रैक्टरों की शक्ति, खिंचाव और कंपन जांचने का एक समान तरीका तय करता है। यह मानक स्वैच्छिक है।",
+      "IS 19262:2025 इलेक्ट्रिक ट्रॅक्टरची शक्ती, ओढ आणि कंपन तपासण्याची एकसमान पद्धत ठरवते. हे मानक ऐच्छिक आहे.",
+      "IS 19262:2025 ఎలక్ట్రిక్ ట్రాక్టర్ల శక్తి, లాగే సామర్థ్యం, కంపనాలను పరీక్షించేందుకు ఒకే విధానాన్ని నిర్దేశిస్తుంది. ఈ ప్రమాణం స్వచ్ఛందం.",
+    ],
+  },
+  {
+    url: "https://emobilityplus.com/2025/11/17/opinion-bridging-sustainability-and-productivity-with-electric-tractor-technology/",
+    date: "2025-11-17",
+    publisher: "EMobility+",
+    topic: "technology",
+    image: "/images/film/real/bales.webp",
+    by: "Kaustubh Dhonde",
+    title: [
+      "Bridging Sustainability and Productivity with Electric Tractor Technology",
+      "इलेक्ट्रिक ट्रैक्टर तकनीक के साथ स्थिरता और उत्पादकता को जोड़ना",
+      "इलेक्ट्रिक ट्रॅक्टर तंत्रज्ञानासह शाश्वतता आणि उत्पादकता जोडणे",
+      "ఎలక్ట్రిక్ ట్రాక్టర్ టెక్నాలజీతో స్థిరత్వం మరియు ఉత్పాదకతను అనుసంధానించడం",
+    ],
+    summary: [
+      "Electric tractor technology is revolutionizing agriculture by combining environmental sustainability with enhanced productivity, offering farmers a viable path to more efficient and profitable farming operations — proving that environmental responsibility and operational efficiency can go hand in hand.",
+      "इलेक्ट्रिक ट्रैक्टर तकनीक बढ़ी हुई उत्पादकता के साथ पर्यावरणीय स्थिरता को जोड़कर कृषि में क्रांति ला रही है, किसानों को अधिक कुशल और लाभदायक कृषि संचालन के लिए एक व्यवहार्य मार्ग प्रदान कर रही है — यह साबित करते हुए कि पर्यावरणीय जिम्मेदारी और परिचालन दक्षता साथ-साथ चल सकती है।",
+      "इलेक्ट्रिक ट्रॅक्टर तंत्रज्ञान वाढीव उत्पादकतेसह पर्यावरणीय शाश्वततेची सांगड घालून शेतीमध्ये क्रांती घडवून आणत आहे, ज्यामुळे शेतकऱ्यांना अधिक कार्यक्षम आणि किफायतशीर शेतीचा मार्ग उपलब्ध होत आहे.",
+      "ఎలక్ట్రిక్ ట్రాక్టర్ టెక్నాలజీ మెరుగైన ఉత్పాదకతతో పర్యావరణ స్థిరత్వాన్ని మిళితం చేయడం ద్వారా వ్యవసాయంలో విప్లవాత్మక మార్పులు చేస్తోంది.",
+    ],
+  },
+  {
+    url: "https://www.theautomonitor.com/the-rise-of-eco-friendly-tractors-in-indias-push-for-green-growth/",
+    date: "2025-11-17",
+    publisher: "Auto Monitor",
+    topic: "sustainability",
+    image: "/images/gallery/bridge.webp",
+    by: "Pankaj Goyal",
+    title: [
+      "The Rise of Eco-Friendly Tractors in India's Push for Green Growth",
+      "हरित विकास के लिए भारत के प्रयास में पर्यावरण के अनुकूल ट्रैक्टरों का उदय",
+      "हरित वाढीच्या भारताच्या प्रयत्नांमध्ये इको-फ्रेंडली ट्रॅक्टरचा उदय",
+      "హరిత వృద్ధి కోసం భారతదేశ పుష్‌లో పర్యావరణ అనుకూల ట్రాక్టర్ల పెరుగుదల",
+    ],
+    summary: [
+      "India is witnessing a significant transformation in its agricultural sector with the emergence of eco-friendly electric tractors, aligning with the nation's ambitious green growth initiatives and its commitment to sustainable development and carbon neutrality.",
+      "पर्यावरण के अनुकूल इलेक्ट्रिक ट्रैक्टरों के उद्भव के साथ भारत अपने कृषि क्षेत्र में एक महत्वपूर्ण परिवर्तन देख रहा है, जो देश की महत्वाकांक्षी हरित विकास पहलों और सतत विकास और कार्बन तटस्थता के प्रति अपनी प्रतिबद्धता के साथ जुड़ रहा है।",
+      "इको-फ्रेंडली इलेक्ट्रिक ट्रॅक्टर्सच्या उदयामुळे भारत आपल्या कृषी क्षेत्रात महत्त्वपूर्ण परिवर्तन पाहत आहे, जे देशाच्या महत्त्वाकांक्षी हरित वाढीच्या उपक्रमांशी जुळत आहे.",
+      "పర్యావరణ అనుకూల ఎలక్ట్రిక్ ట్రాక్టర్ల ఆవిర్భావంతో భారతదేశం తన వ్యవసాయ రంగంలో గణనీయమైన పరివర్తనను చూస్తోంది.",
+    ],
+  },
+  {
+    url: "https://republicnewsindia.com/how-electric-tractors-are-powering-a-sustainable-revolution-in-indian-agriculture/",
+    date: "2025-11-15",
+    publisher: "Republic News India",
+    topic: "sustainability",
+    image: "/images/gallery/farmer-seat.webp",
+    by: "Pankaj Goyal",
+    title: [
+      "How Electric Tractors Are Powering a Sustainable Revolution in Indian Agriculture",
+      "इलेक्ट्रिक ट्रैक्टर भारतीय कृषि में सतत क्रांति को कैसे शक्ति प्रदान कर रहे हैं",
+      "इलेक्ट्रिक ट्रॅक्टर भारतीय शेतीत शाश्वत क्रांतीला कशी शक्ती देत आहेत",
+      "భారతీయ వ్యవసాయంలో ఎలక్ట్రిక్ ట్రాక్టర్లు స్థిరమైన విప్లవాన్ని ఎలా నడిపిస్తున్నాయి",
+    ],
+    summary: [
+      "Electric tractors are driving a sustainable agricultural revolution across India, empowering farmers with clean, efficient, and cost-effective alternatives to traditional diesel-powered machinery and addressing both environmental and economic challenges.",
+      "इलेक्ट्रिक ट्रैक्टर पूरे भारत में एक सतत कृषि क्रांति को चला रहे हैं, किसानों को पारंपरिक डीजल-संचालित मशीनरी के लिए स्वच्छ, कुशल और लागत प्रभावी विकल्पों के साथ सशक्त बना रहे हैं और पर्यावरण और आर्थिक दोनों चुनौतियों का समाधान कर रहे हैं।",
+      "इलेक्ट्रिक ट्रॅक्टर संपूर्ण भारतात एक शाश्वत कृषी क्रांती घडवून आणत आहेत, पारंपारिक डिझेल मशीनरीला स्वच्छ आणि किफायतशीर पर्याय देत आहेत.",
+      "ఎలక్ట్రిక్ ట్రాక్టర్లు భారతదేశం అంతటా స్థిరమైన వ్యవసాయ విప్లవాన్ని నడిపిస్తున్నాయి, సాంప్రదాయ డీజిల్ యంత్రాలకు ప్రత్యామ్నాయాన్ని అందిస్తున్నాయి.",
+    ],
+  },
+  {
+    url: "https://www.thehindubusinessline.com/economy/agri-business/farming-without-fumes-why-electric-tractors-are-the-future-of-indian-agriculture/article70202273.ece",
+    date: "2025-10-26",
+    publisher: "BusinessLine",
+    topic: "sustainability",
+    image: "/images/gallery/pumping.webp",
+    title: [
+      "Farming Without Fumes: Why Electric Tractors Are the Future of Indian Agriculture",
+      "धुएं के बिना खेती: इलेक्ट्रिक ट्रैक्टर भारतीय कृषि का भविष्य क्यों हैं",
+      "धुराशिवाय शेती: इलेक्ट्रिक ट्रॅक्टर भारतीय शेतीचे भविष्य का आहेत",
+      "పొగ లేకుండా వ్యవసాయం: ఎలక్ట్రిక్ ట్రాక్టర్లు భారతీయ వ్యవసాయ భవిష్యత్తు ఎందుకు",
+    ],
+    summary: [
+      "Electric tractors represent the future of Indian agriculture, eliminating harmful emissions while delivering superior performance and reducing operational costs for farmers nationwide — a clean, efficient path forward for the farming community.",
+      "इलेक्ट्रिक ट्रैक्टर भारतीय कृषि के भविष्य का प्रतिनिधित्व करते हैं, हानिकारक उत्सर्जन को समाप्त करते हुए बेहतर प्रदर्शन प्रदान करते हैं और देश भर में किसानों के लिए परिचालन लागत को कम करते हैं — कृषक समुदाय के लिए आगे का एक स्वच्छ, कुशल मार्ग।",
+      "इलेक्ट्रिक ट्रॅक्टर भारतीय शेतीच्या भविष्याचे प्रतिनिधित्व करतात, हानिकारक उत्सर्जन दूर करून उत्कृष्ट कामगिरी प्रदान करतात आणि देशभरातील शेतकऱ्यांसाठी खर्च कमी करतात.",
+      "ఎలక్ట్రిక్ ట్రాక్టర్లు భారతీయ వ్యవసాయం యొక్క భవిష్యత్తును సూచిస్తాయి, హానికరమైన ఉద్గారాలను తొలగించి ఉన్నతమైన పనితీరును అందిస్తాయి.",
+    ],
+  },
+  {
+    url: "https://cxotoday.com/daily-news/revolutionizing-indian-agriculture-how-electric-tractors-ai-and-tech-are-driving-the-next-green-movement/",
+    date: "2025-08-18",
+    publisher: "CXOToday",
+    topic: "technology",
+    image: "/images/film/real/lights.webp",
+    by: "Pankaj Goyal",
+    title: [
+      "How electric tractors, AI and tech are driving the next green movement",
+      "इलेक्ट्रिक ट्रैक्टर, AI और तकनीक कैसे अगली हरित क्रांति को आगे बढ़ा रहे हैं",
+      "इलेक्ट्रिक ट्रॅक्टर, AI आणि तंत्रज्ञान पुढील हरित चळवळ कशी घडवत आहेत",
+      "ఎలక్ట్రిక్ ట్రాక్టర్లు, AI, సాంకేతికత తదుపరి హరిత ఉద్యమాన్ని ఎలా నడిపిస్తున్నాయి",
+    ],
+    summary: [
+      "Why the change is about more than replacing an engine with a battery: connected tractors, data and smarter field work.",
+      "यह बदलाव इंजन की जगह बैटरी लगाने से आगे क्यों है: कनेक्टेड ट्रैक्टर, डेटा और समझदार खेती।",
+      "हा बदल इंजिनाऐवजी बॅटरी बसवण्यापलीकडचा का आहे: कनेक्टेड ट्रॅक्टर, डेटा आणि अधिक हुशार शेती.",
+      "ఈ మార్పు ఇంజిన్ స్థానంలో బ్యాటరీ పెట్టడం కంటే ఎక్కువ ఎందుకు: కనెక్టెడ్ ట్రాక్టర్లు, డేటా, తెలివైన వ్యవసాయం.",
+    ],
+  },
+  {
+    url: "https://evreporter.com/maharashtra-electric-vehicle-policy-2025/",
+    date: "2025-05-26",
+    publisher: "EVreporter",
+    topic: "policy",
+    image: "/images/film/real/sugarcane.webp",
+    title: [
+      "Maharashtra Electric Vehicle Policy 2025",
+      "महाराष्ट्र इलेक्ट्रिक वाहन नीति 2025",
+      "महाराष्ट्र इलेक्ट्रिक वाहन धोरण 2025",
+      "మహారాష్ట్ర ఎలక్ట్రిక్ వాహన విధానం 2025",
+    ],
+    summary: [
+      "The state policy runs to March 2030, includes electric tractors in its purchase incentives and waives motor vehicle tax for electric vehicles.",
+      "राज्य की यह नीति मार्च 2030 तक लागू है, खरीद प्रोत्साहन में इलेक्ट्रिक ट्रैक्टर शामिल करती है और इलेक्ट्रिक वाहनों का मोटर वाहन कर माफ करती है।",
+      "राज्याचे हे धोरण मार्च 2030 पर्यंत लागू आहे, खरेदी प्रोत्साहनात इलेक्ट्रिक ट्रॅक्टरचा समावेश करते आणि इलेक्ट्रिक वाहनांचा मोटार वाहन कर माफ करते.",
+      "ఈ రాష్ట్ర విధానం 2030 మార్చి వరకు అమల్లో ఉంటుంది, కొనుగోలు ప్రోత్సాహకాల్లో ఎలక్ట్రిక్ ట్రాక్టర్లను చేర్చి, ఎలక్ట్రిక్ వాహనాలకు మోటారు వాహన పన్నును మినహాయిస్తుంది.",
+    ],
+  },
+  {
+    url: "https://www.theautomonitor.com/government-policies-and-subsidies-driving-the-adoption-of-electric-tractors/",
+    date: "2025-01-20",
+    publisher: "Auto Monitor",
+    topic: "policy",
+    image: "/images/film/real/tow.webp",
+    by: "Pankaj Goyal",
+    title: [
+      "Government Policies and Subsidies Driving the Adoption of Electric Tractors",
+      "सरकारी नीतियां और सब्सिडी इलेक्ट्रिक ट्रैक्टरों को अपनाने को बढ़ावा दे रही हैं",
+      "सरकारी धोरणे आणि सबसिडी इलेक्ट्रिक ट्रॅक्टरच्या अवलंबनाला गती देत आहेत",
+      "ఎలక్ట్రిక్ ట్రాక్టర్ల స్వీకరణను ప్రోత్సహిస్తున్న ప్రభుత్వ విధానాలు మరియు రాయితీలు",
+    ],
+    summary: [
+      "Discusses how supportive government policies, subsidies, and global sustainability initiatives are driving the transition of the agricultural sector toward eco-friendly electric tractors.",
+      "चर्चा करता है कि कैसे सहायक सरकारी नीतियां, सब्सिडी और वैश्विक स्थिरता पहल कृषि क्षेत्र को पर्यावरण के अनुकूल इलेक्ट्रिक ट्रैक्टरों की ओर ले जा रही हैं।",
+      "कृषी क्षेत्राला इको-फ्रेंडली इलेक्ट्रिक ट्रॅक्टरकडे नेण्यासाठी सहायक सरकारी धोरणे, सबसिडी आणि जागतिक शाश्वतता उपक्रम कसे कारणीभूत ठरत आहेत यावर चर्चा करते.",
+      "ప్రభుత్వ విధానాలు, రాయితీలు మరియు గ్లోబల్ సస్టైనబిలిటీ కార్యక్రమాలు వ్యవసాయ రంగాన్ని పర్యావరణ అనుకూల ఎలక్ట్రిక్ ట్రాక్టర్ల వైపు ఎలా నడిపిస్తున్నాయో చర్చిస్తుంది.",
+    ],
+  },
+  {
+    url: "https://www.theautomonitor.com/innovative-battery-technologies-powering-the-next-generation-of-electric-tractors/",
+    date: "2024-07-05",
+    publisher: "Auto Monitor",
+    topic: "battery",
+    image: "/images/film/real/charging.webp",
+    title: [
+      "Innovative Battery Technologies Powering the Next Generation of Electric Tractors",
+      "इलेक्ट्रिक ट्रैक्टरों की अगली पीढ़ी को शक्ति प्रदान करने वाली अभिनव बैटरी तकनीकें",
+      "इलेक्ट्रिक ट्रॅक्टर्सच्या पुढील पिढीला सक्षम करणारे नाविन्यपूर्ण बॅटरी तंत्रज्ञान",
+      "ఎలక్ట్రిక్ ట్రాక్టర్ల తదుపరి తరానికి శక్తినిచ్చే వినూత్న బ్యాటరీ సాంకేతికతలు",
+    ],
+    summary: [
+      "Explores how electric tractors are emerging as a pivotal solution in sustainable agriculture, driven by innovative battery technologies, modular systems, and hydrogen fuel cells.",
+      "खोज करता है कि कैसे इलेक्ट्रिक ट्रैक्टर टिकाऊ कृषि में एक महत्वपूर्ण समाधान के रूप में उभर रहे हैं, जो अभिनव बैटरी तकनीकों, मॉड्यूलर प्रणालियों और हाइड्रोजन ईंधन कोशिकाओं द्वारा संचालित हैं।",
+      "नाविन्यपूर्ण बॅटरी तंत्रज्ञान, मॉड्यूलर सिस्टीम आणि हायड्रोजन इंधन पेशींद्वारे शाश्वत शेतीमध्ये इलेक्ट्रिक ट्रॅक्टर कसे महत्त्वाचे उपाय म्हणून उदयास येत आहेत याचा शोध घेते.",
+      "వినూత్న బ్యాటరీ సాంకేతికతలు, మాడ్యులర్ సిస్టమ్స్ మరియు హేడ్రోజన్ ఫ్యూయల్ సెల్స్ ద్వారా నడపబడే స్థిరమైన వ్యవసాయంలో ఎలక్ట్రిక్ ట్రాక్టర్లు ఎలా కీలకమైన పరిష్కారంగా ఎదుగుతున్నాయో అన్వేషిస్తుంది.",
+    ],
+  },
+];

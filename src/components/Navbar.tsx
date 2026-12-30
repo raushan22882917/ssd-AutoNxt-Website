@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { ChargeLine } from "@/components/home/Cinematic";
 import { motion } from "framer-motion";
 const logoImg = "/small-logo-black-sm.webp";
 
@@ -79,17 +80,23 @@ export default function Navbar() {
     return hoveredIndex !== null ? hoveredIndex === index : finalActiveIndex === index;
   };
 
+  // The home page opens on a film: the bar goes clear until the page scrolls or the menu opens.
+  const overFilm = location === "/" && !isScrolled && !mobileMenuOpen;
+
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 border-b border-transparent py-2.5",
-        isScrolled
-          ? "bg-white/95 backdrop-blur-md border-border shadow-sm"
-          : "bg-white"
+        "fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 border-b h-16 flex items-center",
+        overFilm
+          ? "bg-transparent border-transparent"
+          : isScrolled
+          ? "bg-white/95 backdrop-blur-md border-border"
+          : "bg-white border-transparent"
       )}
     >
+      <ChargeLine />
       <div 
-        className="container mx-auto px-4 md:px-6 flex items-center justify-between"
+        className="container mx-auto px-4 md:px-8 flex items-center justify-between gap-4"
         onMouseLeave={() => setHoveredIndex(null)}
       >
         {/* Logo */}
@@ -110,14 +117,14 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        {/* Desktop Nav — only visible at lg (1024px+) to avoid overflow at 768–1023px */}
-        <div className="hidden lg:flex items-center space-x-0.5 lg:space-x-1">
+        {/* Desktop Nav — only visible at xl (1280px+) to avoid overflow at narrower widths */}
+        <div className="hidden xl:flex items-center">
           {navLinks.map((link, index) => (
             <Link
               key={link.href}
               href={link.href}
               className={cn(
-                "relative px-3 h-12 flex items-center rounded-md text-sm font-medium transition-colors duration-300 hover:text-primary",
+                "relative whitespace-nowrap px-2.5 2xl:px-3.5 h-16 flex items-center rounded-md text-sm font-medium transition-colors duration-300 hover:text-primary",
                 showUnderlineForIndex(index)
                   ? "text-primary font-semibold"
                   : "text-foreground/70"
@@ -135,25 +142,16 @@ export default function Navbar() {
               {showUnderlineForIndex(index) && (
                 <motion.div
                   layoutId="navbar-underline"
-                  className="absolute bottom-1.5 left-3 right-3 h-0.5 bg-primary"
+                  className="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-primary"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
             </Link>
           ))}
-          <Button 
-            asChild 
-            className={cn("ml-3 bg-primary text-white hover:bg-primary/90 font-semibold tracking-wide h-12 px-6", location === "/book" && "opacity-90")}
-            onMouseEnter={() => setHoveredIndex(null)}
-          >
-            <Link href="/book" data-testid="link-nav-book" onClick={() => trackClick("Book Now")}>
-              {t.nav.bookNow}
-            </Link>
-          </Button>
         </div>
 
-        {/* Right controls — only visible at lg (1024px+) */}
-        <div className="hidden lg:flex items-center gap-1">
+        {/* Right controls — only visible at xl (1280px+) */}
+        <div className="hidden xl:flex items-center gap-1">
           {/* Resources dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -161,7 +159,7 @@ export default function Navbar() {
                 variant="ghost" 
                 size="sm" 
                 className={cn(
-                  "relative gap-1 text-sm h-12 px-3 transition-colors duration-300 hover:text-primary font-medium",
+                  "relative gap-1 text-sm h-16 px-2.5 transition-colors duration-300 hover:text-primary font-medium",
                   showUnderlineForIndex(8) ? "text-primary font-semibold" : "text-foreground/70"
                 )}
                 data-testid="btn-resources"
@@ -180,7 +178,7 @@ export default function Navbar() {
                 {showUnderlineForIndex(8) && (
                   <motion.div
                     layoutId="navbar-underline"
-                    className="absolute bottom-1.5 left-3 right-3 h-0.5 bg-primary"
+                    className="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-primary"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -224,7 +222,7 @@ export default function Navbar() {
                 variant="ghost" 
                 size="sm" 
                 className={cn(
-                  "relative gap-1.5 text-sm border-l border-border ml-1 pl-3 h-12 rounded-none transition-colors duration-300 hover:text-primary font-medium",
+                  "relative gap-1.5 text-sm h-16 rounded-none px-2.5 transition-colors duration-300 hover:text-primary font-medium",
                   showUnderlineForIndex(9) ? "text-primary font-semibold" : "text-foreground/70"
                 )} 
                 data-testid="btn-language"
@@ -238,7 +236,7 @@ export default function Navbar() {
                 {showUnderlineForIndex(9) && (
                   <motion.div
                     layoutId="navbar-underline"
-                    className="absolute bottom-1.5 left-3 right-3 h-0.5 bg-primary"
+                    className="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-primary"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -268,10 +266,19 @@ export default function Navbar() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+          <Button 
+            asChild 
+            className={cn("ml-2 h-10 px-5 font-semibold", location === "/book" && "opacity-90")}
+            onMouseEnter={() => setHoveredIndex(null)}
+          >
+            <Link href="/book" data-testid="link-nav-book" onClick={() => trackClick("Book Now")}>
+              {t.nav.bookNow}
+            </Link>
+          </Button>
         </div>
 
-        {/* Mobile menu button — visible below lg (1024px) */}
-        <div className="lg:hidden flex items-center gap-1">
+        {/* Mobile menu button — visible below xl (1280px) */}
+        <div className="xl:hidden flex items-center gap-1">
           <Button
             variant="ghost"
             size="icon"
@@ -287,7 +294,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-border p-4 flex flex-col space-y-1 shadow-lg">
+        <div className="xl:hidden absolute top-full left-0 right-0 bg-white border-b border-border p-4 flex flex-col space-y-1 shadow-lg max-h-[calc(100svh-4rem)] overflow-y-auto">
           {navLinks.map((link) => (
             <Link
               key={link.href}

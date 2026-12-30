@@ -1101,35 +1101,30 @@ export default function StaticChatBot() {
               stiffness: 260,
               damping: 24,
             }}
-            className="fixed bottom-24 right-6 z-50 w-[390px] max-w-[calc(100vw-24px)] h-[650px] max-h-[calc(100vh-8rem)] rounded-[34px] overflow-hidden bg-white shadow-2xl border border-white/10 flex flex-col"
+            className="fixed bottom-24 right-6 z-50 w-[390px] max-w-[calc(100vw-24px)] h-[650px] max-h-[calc(100vh-8rem)] rounded-[34px] overflow-hidden bg-white shadow-2xl border border-border flex flex-col"
           >
             {/* HEADER */}
-            <div className="relative overflow-hidden bg-black px-5 py-5">
-
-              {/* Background glow */}
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(239,68,68,0.22),transparent_40%)]" />
+            <div className="relative overflow-hidden border-b border-border bg-white px-5 py-5">
 
               <div className="relative flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   {/* Logo */}
                   <div className="relative">
-                    <div className="absolute inset-0 rounded-full bg-red-600 blur-lg opacity-40 animate-pulse" />
-
                     <img
-                      src={logoImg}
+                      src="/small-logo-black-sm.webp"
                       alt="AutoNxt"
-                      className="relative w-12 h-12 rounded-full border border-white/20 object-cover"
+                      className="relative w-12 h-12 rounded-full border border-border object-cover"
                     />
                   </div>
 
                   {/* Title */}
                   <div>
-                    <h2 className="text-white font-semibold text-lg">
+                    <h2 className="text-foreground font-semibold text-lg">
                       AutoNxt AI
                     </h2>
 
-                    <p className="text-white/50 text-xs flex items-center gap-1.5">
-                      <Sparkles className="w-3 h-3 text-red-400" />
+                    <p className="text-muted-foreground text-xs flex items-center gap-1.5">
+                      <Sparkles className="w-3 h-3 text-primary" />
                       {t.chat.assistantSubtitle}
                     </p>
                   </div>
@@ -1142,7 +1137,7 @@ export default function StaticChatBot() {
                     disabled={loading || callCountdown !== null}
                     title={t.chat.clearSession}
                     aria-label={t.chat.clearSession}
-                    className="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 transition-all disabled:opacity-40"
+                    className="w-10 h-10 rounded-xl bg-muted hover:bg-foreground/10 flex items-center justify-center text-foreground/70 transition-all disabled:opacity-40"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -1152,7 +1147,7 @@ export default function StaticChatBot() {
                       void pushReportToSales("chat_close");
                       setOpen(false);
                     }}
-                    className="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 transition-all"
+                    className="w-10 h-10 rounded-xl bg-muted hover:bg-foreground/10 flex items-center justify-center text-foreground/70 transition-all"
                     aria-label="Close chat"
                   >
                     <X className="w-4 h-4" />

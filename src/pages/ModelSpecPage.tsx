@@ -1,18 +1,19 @@
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import {
-  ArrowLeft, ArrowRight, Download, GitCompareArrows, History, Zap, Gauge, BatteryCharging,
-  Activity, Weight, Settings, ChevronRight, BookOpen,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
-import Breadcrumb from "@/components/Breadcrumb";
 import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/schema";
 import {
   LEGACY_DETAIL_SLUGS, MODEL_UPDATES, SPEC_CHAPTERS, SPEC_FOOTNOTES, brochurePath, brochurePdf,
-  STATUS_STYLE, TRACTOR_MODELS, getModel,
+ TRACTOR_MODELS, getModel,
 } from "@/data/tractorModels";
+import { useLang } from "@/contexts/LanguageContext";
+import { specText } from "@/i18n/specText";
+import SectionHeading from "@/components/home/SectionHeading";
+import { EASE, cinematic } from "@/components/home/Cinematic";
+import { ClosingScene, ProductHero, ScrollStory, SpecTour } from "@/components/product/ProductParts";
 import NotFound from "@/pages/not-found";
 
 const cell = (slug: string, chapterId: string, label: string) => {
@@ -24,27 +25,57 @@ const cell = (slug: string, chapterId: string, label: string) => {
 export default function ModelSpecPage({ params }: { params: { slug: string } }) {
   const model = getModel(params?.slug ?? "");
   const [chapterIdx, setChapterIdx] = useState(0);
+  const { lang } = useLang();
+  const tr = (text: string, vars?: Record<string, string>) => specText(text, lang, vars);
 
   const highlights = useMemo(() => {
     if (!model) return [];
     const s = model.slug;
+    const say = (text: string, value?: string) => specText(text, lang, value ? { value: specText(value, lang) } : undefined);
     return [
-      { icon: Zap, label: "Motor power", value: cell(s, "motor", "Motor power"), desc: `Peak ${cell(s, "motor", "Peak power")}` },
-      { icon: Gauge, label: "Max torque", value: cell(s, "motor", "Max motor torque"), desc: "PMSM, water cooled" },
-      { icon: BatteryCharging, label: "Battery", value: cell(s, "battery", "Battery voltage / capacity").replace(" (approx.)", ""), desc: cell(s, "battery", "Battery cooling") },
-      { icon: Activity, label: "Range", value: cell(s, "battery", "Single-charge range (continuous)"), desc: `Charge ${cell(s, "battery", "Charging time (fast / slow)")}` },
-      { icon: Weight, label: "Hydraulic lift", value: cell(s, "hydraulics", "Hydraulic lift capacity"), desc: cell(s, "hydraulics", "Hydraulic distribution valve block") },
-      { icon: Settings, label: "PTO", value: cell(s, "pto", "PTO power (HP)"), desc: cell(s, "pto", "PTO speed") },
+      { label: "Motor power", value: say(cell(s, "motor", "Motor power")), desc: say("Peak {value}", cell(s, "motor", "Peak power")) },
+      { label: "Max torque", value: say(cell(s, "motor", "Max motor torque")), desc: say("PMSM, water cooled") },
+      { label: "Battery", value: say(cell(s, "battery", "Battery voltage / capacity").replace(" (approx.)", "")), desc: say(cell(s, "battery", "Battery cooling")) },
+      { label: "Range", value: say(cell(s, "battery", "Single-charge range (continuous)")), desc: say("Charge {value}", cell(s, "battery", "Charging time (fast / slow)")) },
+      { label: "Hydraulic lift", value: say(cell(s, "hydraulics", "Hydraulic lift capacity")), desc: say(cell(s, "hydraulics", "Hydraulic distribution valve block")) },
+      { label: "PTO", value: say(cell(s, "pto", "PTO power (HP)")), desc: say(cell(s, "pto", "PTO speed")) },
     ];
-  }, [model]);
+  }, [model, lang]);
 
   if (!model) return <NotFound />;
 
+  const spec = (chapterId: string, label: string) => tr(cell(model.slug, chapterId, label).replace(" (approx.)", ""));
+  const figure = (label: string) => highlights.find((h) => h.label === label)?.value ?? "";
+  // Each point sits beside real footage of AutoNxt tractors at work
+  const story = [
+    {
+      title: tr("{value} battery", { value: figure("Battery") }),
+      desc: tr("{cooling}. Range {range}, charging {time} (fast / slow).", { cooling: spec("battery", "Battery cooling"), range: figure("Range"), time: spec("battery", "Charging time (fast / slow)") }),
+    },
+    {
+      title: tr("{value} hydraulic lift", { value: figure("Hydraulic lift") }),
+      desc: tr("{valve}. PTO {pto} at {speed}.", { valve: spec("hydraulics", "Hydraulic distribution valve block"), pto: figure("PTO"), speed: spec("pto", "PTO speed") }),
+    },
+    { title: tr("{value} of torque", { value: figure("Max torque") }), desc: tr("{drive}, water-cooled PMSM motor.", { drive: model.drive }) },
+    { title: tr("{value} motor", { value: figure("Motor power") }), desc: tr("Peak power {value}.", { value: spec("motor", "Peak power") }) },
+  ];
+
+  // In the order the tour visits them: whole tractor, battery, motor, front wheel, rear wheel, load, driving off
+  const group = (...rows: [string, string, string][]) => ({ specs: rows.map(([label, chapterId, row]) => ({ label: tr(label), value: spec(chapterId, row) })) });
+  const stops = [
+    group(["Motor power", "motor", "Motor power"], ["Wheel drive", "overview", "Wheel drive"], ["Gross vehicle weight", "transmission", "GVW (gross vehicle weight)"]),
+    group(["Battery", "battery", "Battery voltage / capacity"], ["Type", "battery", "Battery type"], ["Charging (fast / slow)", "battery", "Charging time (fast / slow)"]),
+    group(["Max torque", "motor", "Max motor torque"], ["Peak power", "motor", "Peak power"], ["Cooling", "motor", "Cooling type"]),
+    group(["Front tyre", "wheels", "Tyre size — front"], ["Wheel base", "wheels", "Wheel base"], ["Turning radius", "wheels", "Turning radius"]),
+    group(["Rear tyre", "wheels", "Tyre size — rear"], ["Transmission", "transmission", "Transmission"], ["Brakes", "transmission", "Brakes"]),
+    group(["Haulage", "transmission", "Load pulling / haulage capacity"], ["Hydraulic lift", "hydraulics", "Hydraulic lift capacity"], ["PTO power", "pto", "PTO power (HP)"]),
+    group(["Range", "battery", "Single-charge range (continuous)"], ["Speed", "transmission", "Speed"], ["GPS", "control", "GPS enabled"]),
+  ];
+
   const chapter = SPEC_CHAPTERS[chapterIdx];
-  const status = STATUS_STYLE[model.status];
   const path = `/product/${LEGACY_DETAIL_SLUGS.includes(model.slug) ? "specs/" : ""}${model.slug}`;
-  const title = `${model.fullName} Electric Tractor — ${model.hp} HP Specifications`;
-  const description = `${model.fullName}: ${model.tagline} Full specification sheet — motor, battery, PTO, hydraulics, dimensions and telematics.`;
+  const title = tr("{name} Electric Tractor — {hp} HP Specifications", { name: model.fullName, hp: String(model.hp) });
+  const description = tr("{name}: {tagline} Full specification sheet — motor, battery, PTO, hydraulics, dimensions and telematics.", { name: model.fullName, tagline: tr(model.tagline) });
   const detailPage = LEGACY_DETAIL_SLUGS.includes(model.slug);
   const updates = MODEL_UPDATES[model.slug];
 
@@ -55,116 +86,64 @@ export default function ModelSpecPage({ params }: { params: { slug: string } }) 
         description={description}
         url={path}
         image={model.image}
-        alternates={false}
         schema={[
-          getWebPageSchema(path, title, description, "WebPage", undefined, "en", model.image),
+          getWebPageSchema(path, title, description, "WebPage", undefined, lang, model.image),
           getBreadcrumbSchema(path, [
-            { name: "Home", path: "/" },
-            { name: "Products", path: "/product" },
-            { name: "Spec Browser", path: "/product/specs" },
+            { name: tr("Home"), path: "/" },
+            { name: tr("Products"), path: "/product" },
+            { name: tr("Spec Browser"), path: "/product/specs" },
             { name: model.name, path },
           ]),
         ]}
       />
 
-      {/* HERO */}
-      <section className="relative overflow-hidden pt-28 pb-10">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: `radial-gradient(ellipse at 80% 40%, ${model.glowColor}, transparent 60%)` }}
-        />
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <Breadcrumb
-            className="mb-6 pt-2"
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Products", href: "/product" },
-              { label: "Spec Browser", href: "/product/specs" },
-              { label: model.name },
-            ]}
-          />
+      <ProductHero
+        crumbs={[
+          { label: tr("Home"), href: "/" },
+          { label: tr("Products"), href: "/product" },
+          { label: tr("Spec Browser"), href: "/product/specs" },
+          { label: model.name },
+        ]}
+        brand="AutoNxt"
+        name={model.name}
+        facts={[model.badge, model.drive, model.statusLabel].filter((x, i, all) => x && !all.slice(0, i).some((y) => y.includes(x))).map((x) => tr(x))}
+        tagline={tr(model.tagline)}
+        film={model.slug}
+        figures={highlights.map((h) => ({ ...h, label: tr(h.label) }))}
+        actions={
+          <>
+            <Button asChild size="lg" className="h-12 px-6 font-semibold">
+              <Link href={`/book?model=${model.slug}`}>{tr("Book a demo")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-12 bg-white px-6 font-semibold">
+              <Link href={brochurePath(model.slug)}>{tr("View brochure")} <BookOpen className="ml-1 h-4 w-4" /></Link>
+            </Button>
+            <Button asChild size="lg" variant="ghost" className="h-12 px-4 font-semibold">
+              <a href={brochurePdf(model.slug, lang)} download>PDF <Download className="ml-1 h-4 w-4" /></a>
+            </Button>
+            {detailPage && (
+              <Button asChild size="lg" variant="ghost" className="h-12 px-4 font-semibold">
+                <Link href={`/product/${model.slug}`}>{tr("Product page")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+              </Button>
+            )}
+          </>
+        }
+      />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className={`text-xs font-bold text-white px-3 py-1.5 rounded-full bg-gradient-to-r ${model.badgeGrad}`}>
-                  {model.badge}
-                </span>
-                <span className={`text-xs font-bold px-3 py-1.5 rounded-full border ${status.cls}`}>
-                  {model.statusLabel}
-                </span>
-                <span className="text-xs font-bold px-3 py-1.5 rounded-full border border-border bg-muted text-foreground/75">
-                  {model.drive}
-                </span>
-              </div>
-              <h1 className="font-display text-4xl md:text-5xl font-extrabold text-foreground leading-tight">
-                {model.fullName}
-              </h1>
-              <p className="text-muted-foreground text-base md:text-lg mt-4 max-w-xl leading-relaxed">{model.tagline}</p>
+      <ScrollStory clips={["container", "grabber", "bales", "compost"]} title={tr("Inside the {name}", { name: model.name })} items={story} />
 
-              <div className="flex flex-wrap gap-3 mt-7">
-                <Button asChild size="lg" className="bg-primary text-white hover:bg-primary/90 font-semibold">
-                  <Link href={brochurePath(model.slug)}>
-                    View brochure <BookOpen className="ml-2 w-4 h-4" />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="font-semibold">
-                  <a href={brochurePdf(model.slug)} download>
-                    Brochure PDF <Download className="ml-2 w-4 h-4" />
-                  </a>
-                </Button>
-                <Button asChild size="lg" variant="ghost" className="font-semibold">
-                  <Link href="/book">Book a demo</Link>
-                </Button>
-                {detailPage && (
-                  <Button asChild size="lg" variant="ghost" className="font-semibold">
-                    <Link href={`/product/${model.slug}`}>
-                      Product page <ArrowRight className="ml-1 w-4 h-4" />
-                    </Link>
-                  </Button>
-                )}
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="flex justify-center"
-            >
-              <img
-                src={model.image}
-                alt={`${model.fullName} electric tractor`}
-                width={800}
-                height={566}
-                className="w-full max-w-md object-contain drop-shadow-2xl"
-              />
-            </motion.div>
-          </div>
-
-          {/* Highlights */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-10">
-            {highlights.map((h) => (
-              <div key={h.label} className="bg-card border border-border rounded-xl p-3.5">
-                <h.icon className={`w-4 h-4 ${model.accentColor} mb-2`} />
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">{h.label}</p>
-                <p className="text-foreground font-bold text-sm mt-0.5 leading-snug">{h.value || "—"}</p>
-                <p className="text-muted-foreground text-[11px] mt-0.5 leading-snug">{h.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SpecTour slug={model.slug} name={model.name} stops={stops} />
 
       {/* MODEL SWITCHER */}
-      <section className="border-y border-border bg-muted/30">
-        <div className="container mx-auto px-4 md:px-8 py-3 flex items-center gap-2 overflow-x-auto">
-          <span className="text-xs font-semibold text-muted-foreground shrink-0 mr-1">Browse models</span>
+      <section className="border-y border-border bg-white">
+        <div className="container mx-auto px-4 md:px-8 py-4 flex items-center gap-2 overflow-x-auto">
+          <span className="text-sm font-semibold text-muted-foreground shrink-0 mr-1">{tr("Browse models")}</span>
           {TRACTOR_MODELS.map((m) => (
             <Link
               key={m.slug}
               href={LEGACY_DETAIL_SLUGS.includes(m.slug) ? `/product/specs/${m.slug}` : `/product/${m.slug}`}
               aria-current={m.slug === model.slug ? "page" : undefined}
-              className={`shrink-0 text-xs font-bold px-3.5 py-1.5 rounded-full border transition-colors ${
+              className={`shrink-0 flex min-h-11 items-center px-4 text-sm font-semibold rounded-full border transition-colors ${
                 m.slug === model.slug
                   ? "bg-primary text-white border-primary"
                   : "bg-card border-border text-foreground/80 hover:border-primary/50 hover:text-primary"
@@ -177,74 +156,60 @@ export default function ModelSpecPage({ params }: { params: { slug: string } }) 
       </section>
 
       {/* CHAPTER BROWSER */}
-      <section className="py-12">
+      <section className="py-14 md:py-24">
         <div className="container mx-auto px-4 md:px-8">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
-            Specification chapters
-          </h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6">
-            {/* Chapter nav */}
-            <nav aria-label="Specification chapters" className="lg:sticky lg:top-24 self-start">
-              <ol className="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
+          <SectionHeading tag={model.fullName} title={tr("Full specification")} />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
+            <nav aria-label={tr("Specification chapters")} className="self-start lg:sticky lg:top-24">
+              <ol className="flex gap-2 overflow-x-auto pb-1 lg:flex-col">
                 {SPEC_CHAPTERS.map((c, i) => (
                   <li key={c.id} className="shrink-0">
                     <button
+                      type="button"
                       onClick={() => setChapterIdx(i)}
                       aria-current={i === chapterIdx ? "true" : undefined}
-                      className={`w-full text-left flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition-colors whitespace-nowrap lg:whitespace-normal ${
-                        i === chapterIdx
-                          ? "bg-primary/10 border-primary/40 text-primary"
-                          : "bg-card border-border text-foreground/80 hover:border-primary/30"
+                      className={`min-h-11 w-full whitespace-nowrap rounded-xl px-4 text-left text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-primary lg:whitespace-normal ${
+                        i === chapterIdx ? "bg-primary text-white" : "bg-white text-foreground/80 hover:text-primary lg:bg-transparent"
                       }`}
                     >
-                      <span className="text-[11px] font-bold opacity-60 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                      {c.title}
-                      <ChevronRight className="w-3.5 h-3.5 ml-auto hidden lg:block opacity-50" />
+                      {tr(c.title)}
                     </button>
                   </li>
                 ))}
               </ol>
             </nav>
 
-            {/* Chapter content */}
             <div className="min-w-0">
-              <div className="bg-card border border-border rounded-2xl overflow-hidden">
-                <div className="px-5 py-4 border-b border-border">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
-                    Chapter {chapterIdx + 1} of {SPEC_CHAPTERS.length}
-                  </p>
-                  <h3 className="font-display text-xl font-bold text-foreground">{chapter.title}</h3>
-                  <p className="text-muted-foreground text-sm mt-0.5">{chapter.blurb}</p>
-                </div>
-                <dl className="divide-y divide-border">
-                  {chapter.rows.map((row) => {
-                    const value = row.values[model.col];
-                    return (
-                      <div key={row.label} className="grid grid-cols-1 sm:grid-cols-[minmax(160px,35%)_1fr] gap-1 sm:gap-4 px-5 py-3 text-sm">
-                        <dt className="text-muted-foreground font-medium">{row.label}</dt>
-                        <dd className="text-foreground font-semibold">
-                          {value || <span className="text-muted-foreground font-normal">Not yet specified</span>}
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-              </div>
-
-              <div className="flex justify-between mt-4">
-                <Button variant="outline" size="sm" disabled={chapterIdx === 0} onClick={() => setChapterIdx((i) => i - 1)}>
-                  <ArrowLeft className="mr-1.5 w-4 h-4" /> Previous
-                </Button>
-                <Button variant="outline" size="sm" disabled={chapterIdx === SPEC_CHAPTERS.length - 1} onClick={() => setChapterIdx((i) => i + 1)}>
-                  Next <ArrowRight className="ml-1.5 w-4 h-4" />
-                </Button>
-              </div>
-
-              <ul className="mt-6 space-y-1 text-xs text-muted-foreground">
-                {SPEC_FOOTNOTES.map((f) => (
-                  <li key={f}>{f}</li>
+              <h3 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{tr(chapter.title)}</h3>
+              <p className="mt-2 text-base text-muted-foreground">{tr(chapter.blurb)}</p>
+              <motion.dl
+                key={chapter.id}
+                initial={cinematic ? { opacity: 0, y: 12 } : false}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="mt-6 border-t border-foreground/15"
+              >
+                {chapter.rows.map((row) => (
+                  <div key={row.label} className="grid grid-cols-1 gap-1 border-b border-border py-4 sm:grid-cols-[minmax(180px,2fr)_3fr] sm:gap-6">
+                    <dt className="text-base text-muted-foreground">{tr(row.label)}</dt>
+                    <dd className="text-base font-semibold text-foreground">
+                      {tr(row.values[model.col]) || <span className="font-normal text-muted-foreground">{tr("Not yet specified")}</span>}
+                    </dd>
+                  </div>
                 ))}
+              </motion.dl>
+
+              <div className="mt-6 flex justify-between">
+                <Button variant="outline" className="min-h-11 bg-white" disabled={chapterIdx === 0} onClick={() => setChapterIdx((i) => i - 1)}>
+                  <ArrowLeft className="mr-1 h-4 w-4" /> {tr("Previous")}
+                </Button>
+                <Button variant="outline" className="min-h-11 bg-white" disabled={chapterIdx === SPEC_CHAPTERS.length - 1} onClick={() => setChapterIdx((i) => i + 1)}>
+                  {tr("Next")} <ArrowRight className="ml-1 h-4 w-4" />
+                </Button>
+              </div>
+
+              <ul className="mt-8 space-y-1 text-sm text-muted-foreground">
+                {SPEC_FOOTNOTES.map((f) => <li key={f}>{tr(f)}</li>)}
               </ul>
             </div>
           </div>
@@ -252,39 +217,40 @@ export default function ModelSpecPage({ params }: { params: { slug: string } }) 
       </section>
 
       {/* UPDATES + COMPARE */}
-      <section className="pb-20">
-        <div className="container mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-card border border-border rounded-2xl p-6">
-            <h3 className="font-display text-lg font-bold text-foreground flex items-center gap-2">
-              <History className="w-5 h-5 text-primary" /> Updates
-            </h3>
-            <ul className="mt-4 space-y-3">
+      <section className="border-t border-border bg-white py-14 md:py-20">
+        <div className="container mx-auto grid grid-cols-1 gap-12 px-4 md:grid-cols-2 md:px-8 lg:gap-20">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{tr("Updates")}</h2>
+            <ul className="mt-6 border-t border-foreground/15">
               {updates.map((u) => (
-                <li key={u.text} className="flex gap-3 text-sm">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-primary shrink-0" />
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">{u.date}</p>
-                    <p className="text-foreground">{u.text}</p>
-                  </div>
+                <li key={u.text} className="border-b border-border py-4">
+                  <p className="text-sm text-muted-foreground">{tr(u.date)}</p>
+                  <p className="mt-1 text-base text-foreground">{tr(u.text)}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="bg-card border border-border rounded-2xl p-6 flex flex-col">
-            <h3 className="font-display text-lg font-bold text-foreground flex items-center gap-2">
-              <GitCompareArrows className="w-5 h-5 text-primary" /> Compare all 8 models
-            </h3>
-            <p className="text-muted-foreground text-sm mt-2 flex-1">
-              See motor, battery, hydraulics and telematics for every AutoNxt tractor side by side.
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{tr("Compare all 8 models")}</h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
+              {tr("See motor, battery, hydraulics and telematics for every AutoNxt tractor side by side.")}
             </p>
-            <Button asChild className="mt-4 self-start bg-primary text-white hover:bg-primary/90 font-semibold">
-              <Link href="/product/specs">
-                Open spec browser <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
+            <Button asChild size="lg" variant="outline" className="mt-6 h-12 bg-white px-6 font-semibold">
+              <Link href="/product/specs">{tr("Open spec browser")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
             </Button>
           </div>
         </div>
       </section>
+
+      <ClosingScene
+        film={model.slug}
+        title={tr("See the {name} for yourself", { name: model.name })}
+        action={
+          <Button asChild size="lg" className="h-12 px-8 font-semibold">
+            <Link href={`/book?model=${model.slug}`}>{tr("Book a demo")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+          </Button>
+        }
+      />
     </div>
   );
 }

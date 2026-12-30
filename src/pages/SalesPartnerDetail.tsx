@@ -71,7 +71,7 @@ export default function SalesPartnerDetail() {
     setError(null);
 
     try {
-      await submitBooking({
+      const result = await submitBooking({
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
@@ -81,6 +81,7 @@ export default function SalesPartnerDetail() {
         location: `${formData.city}, Maharashtra`,
         type: "DEALER",
       });
+      if (!result.success) throw new Error(result.error);
       setSuccess(true);
       setFormData({
         name: "",
@@ -229,7 +230,7 @@ export default function SalesPartnerDetail() {
               <Sparkles className="w-3.5 h-3.5 text-primary" />
               <span>Authorized Channel Spotlight</span>
             </div>
-            <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] font-semibold text-slate-500 ">
               Maharashtra Regional Partner
             </div>
           </div>
@@ -238,12 +239,12 @@ export default function SalesPartnerDetail() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="bg-white dark:bg-card border border-slate-200 dark:border-border rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden"
+            className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl shadow-xl overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
 
               {/* LEFT SIDE: DEALER IMAGE + QUOTE OVERLAY */}
-              <div className="lg:col-span-5 relative flex flex-col bg-slate-100 dark:bg-muted/20 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-border overflow-hidden">
+              <div className="lg:col-span-5 relative flex flex-col bg-slate-100 border-b lg:border-b-0 lg:border-r border-slate-200 overflow-hidden">
                 <div className="relative w-full h-full min-h-[320px] sm:min-h-[380px] lg:min-h-0 flex-1 overflow-hidden group">
                   <img
                     src="/images/team/dealer/sindhe.png"
@@ -268,12 +269,12 @@ export default function SalesPartnerDetail() {
               <div className="lg:col-span-7 p-5 sm:p-6 lg:py-5 lg:px-7 flex flex-col justify-between">
                 <div>
                   {/* Top Status Row */}
-                  <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 dark:border-border/60">
-                    <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-xs">
+                  <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 ">
+                    <div className="flex items-center gap-2 text-emerald-600 font-semibold text-xs">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                       <span>Active Partner</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-medium">
+                    <div className="flex items-center gap-1.5 text-slate-500 text-xs font-medium">
                       <MapPin className="w-3.5 h-3.5 text-primary" />
                       <span>Maharashtra, India</span>
                     </div>
@@ -281,17 +282,17 @@ export default function SalesPartnerDetail() {
 
                   {/* Partner Name & Subtitle */}
                   <div className="mt-2.5">
-                    <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white font-display tracking-tight leading-tight">
+                    <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 font-display tracking-tight leading-tight">
                       Abhishek Pramod Shinde
                     </h1>
                     <p className="text-primary font-bold text-sm sm:text-base mt-0.5">
                       One AK Next – Sales Partner, Maharashtra
                     </p>
                     <div className="flex flex-wrap items-center gap-2.5 mt-1.5">
-                      <span className="text-slate-500 dark:text-slate-400 font-medium text-xs">
+                      <span className="text-slate-500 font-medium text-xs">
                         Authorised AutoNxt Sales Partner
                       </span>
-                      <span className="inline-flex items-center gap-1 bg-red-50 dark:bg-red-950/40 text-primary dark:text-red-400 border border-red-200/80 dark:border-red-900/60 px-2 py-0.5 rounded-md text-[11px] font-bold">
+                      <span className="inline-flex items-center gap-1 bg-red-50 text-primary border border-red-200/80 px-2 py-0.5 rounded-md text-[11px] font-bold">
                         <CheckCircle className="w-3 h-3 fill-primary text-white" />
                         Verified Partner
                       </span>
@@ -299,7 +300,7 @@ export default function SalesPartnerDetail() {
                   </div>
 
                   {/* Comprehensive Narrative Text */}
-                  <div className="space-y-2 text-slate-600 dark:text-slate-300 text-xs sm:text-[13px] leading-relaxed mt-3">
+                  <div className="space-y-2 text-slate-600 text-xs sm:text-[13px] leading-relaxed mt-3">
                     <p>
                       One AK Next is an authorized Sales Partner of AutoNxt Automation for the state of Maharashtra, supporting the expansion and adoption of AutoNxt’s electric tractor solutions across the region.
                     </p>
@@ -312,8 +313,8 @@ export default function SalesPartnerDetail() {
                   </div>
 
                   {/* Key Responsibilities */}
-                  <div className="pt-2.5 mt-2.5 border-t border-slate-200/70 dark:border-border/70">
-                    <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                  <div className="pt-2.5 mt-2.5 border-t border-slate-200/70 ">
+                    <div className="text-[11px] font-bold text-slate-800 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                       <Award className="w-3.5 h-3.5 text-primary shrink-0" />
                       <span>Key Responsibilities:</span>
                     </div>
@@ -327,7 +328,7 @@ export default function SalesPartnerDetail() {
                       ].map((resp, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded-md bg-red-50/70 dark:bg-red-950/30 border border-red-200/60 dark:border-red-900/50 text-[11px] font-medium text-slate-800 dark:text-slate-200"
+                          className="px-2 py-0.5 rounded-md bg-red-50/70 border border-red-200/60 text-[11px] font-medium text-slate-800 "
                         >
                           {resp}
                         </span>
@@ -336,27 +337,27 @@ export default function SalesPartnerDetail() {
                   </div>
 
                   {/* Contact Details (Right Side - 2 Rows) */}
-                  <div className="pt-2.5 mt-2.5 border-t border-slate-200/70 dark:border-border/70 text-xs">
+                  <div className="pt-2.5 mt-2.5 border-t border-slate-200/70 text-xs">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5">
                       <a
                         href="tel:+919867084149"
-                        className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-primary transition-colors"
+                        className="flex items-center gap-2 text-slate-700 hover:text-primary transition-colors"
                       >
                         <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
                         <span className="font-semibold">+91 98670 84149</span>
                       </a>
                       <a
                         href="mailto:oneaknext@gmail.com"
-                        className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-primary transition-colors truncate"
+                        className="flex items-center gap-2 text-slate-700 hover:text-primary transition-colors truncate"
                       >
                         <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
                         <span className="truncate">oneaknext@gmail.com</span>
                       </a>
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 text-slate-700 ">
                         <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
                         <span>Maharashtra, India</span>
                       </div>
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                      <div className="flex items-center gap-2 text-slate-700 ">
                         <Globe className="w-3.5 h-3.5 text-primary shrink-0" />
                         <span className="font-medium truncate">www.autonxt.in/dealer/one-ak</span>
                       </div>
@@ -364,7 +365,7 @@ export default function SalesPartnerDetail() {
                   </div>
 
                   {/* Bottom 2 CTA Buttons */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 mt-3 border-t border-slate-200/80 dark:border-border/80">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 mt-3 border-t border-slate-200/80 ">
                     <button
                       onClick={() => {
                         const inquiryEl = document.getElementById("partner-inquiry");
@@ -380,7 +381,7 @@ export default function SalesPartnerDetail() {
 
                     <a
                       href="tel:+919867084149"
-                      className="w-full bg-white dark:bg-card hover:bg-red-50 dark:hover:bg-red-950/20 text-primary border-2 border-primary font-bold py-2.5 sm:py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer text-sm"
+                      className="w-full bg-white hover:bg-red-50 text-primary border-2 border-primary font-bold py-2.5 sm:py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer text-sm"
                     >
                       <Phone className="w-4 h-4" />
                       <span>Call Now</span>

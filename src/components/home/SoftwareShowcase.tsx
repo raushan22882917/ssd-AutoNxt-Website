@@ -111,7 +111,7 @@ function SoftwareShowcase() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="w-full h-full object-contain bg-background"
+            className="w-full h-full object-contain object-right bg-background"
           />
         </AnimatePresence>
       </div>
@@ -160,13 +160,13 @@ function SoftwareShowcase() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -14 }}
                 transition={{ duration: 0.28 }}
-                className="w-full max-w-xl space-y-5 mt-6 flex flex-col justify-start"
+                className="w-full max-w-md space-y-5 mt-6 flex flex-col justify-start"
               >
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest mb-1.5 text-foreground/70">{tab.subtitle}</p>
-                  <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">{tab.title}</h3>
+                  <p className="mb-1.5 text-sm text-muted-foreground">{tab.subtitle}</p>
+                  <h3 className="font-display text-3xl font-semibold text-foreground mb-3">{tab.title}</h3>
                   {/* Mobile-only description right after the heading */}
-                  <p className="block sm:hidden text-foreground/85 text-xs leading-relaxed mt-1">{tab.desc}</p>
+                  <p className="block sm:hidden text-foreground/85 text-base leading-relaxed mt-1">{tab.desc}</p>
                 </div>
 
                 {/* Mobile-only Image & Overlay Section */}

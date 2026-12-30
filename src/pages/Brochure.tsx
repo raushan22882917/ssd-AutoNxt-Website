@@ -1,398 +1,448 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type TouchEvent } from "react";
+import { flushSync } from "react-dom";
 import { Link, useLocation } from "wouter";
-import { animate, motion, useInView } from "framer-motion";
-import {
-  ArrowLeft, Download, Zap, Gauge, BatteryCharging, Activity, Weight, Settings, ShieldCheck,
-  Wifi, MapPin, Phone, Mail, Globe, Cog, Wrench, Truck, Printer,
-} from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, Printer, Smile } from "lucide-react";
 import SEO from "@/components/SEO";
+import { Button } from "@/components/ui/button";
+import { useLang } from "@/contexts/LanguageContext";
+import type { Lang } from "@/i18n/translations";
+import { specText } from "@/i18n/specText";
+import type { RealClip } from "@/components/product/RealFootage";
 import {
-  SPEC_CHAPTERS, SPEC_FOOTNOTES, STATUS_STYLE, TRACTOR_MODELS, brochurePath, brochurePdf, getModel,
+  LEGACY_DETAIL_SLUGS, SPEC_CHAPTERS, SPEC_FOOTNOTES, TRACTOR_MODELS, brochurePath, brochurePdf, getModel,
 } from "@/data/tractorModels";
 import NotFound from "@/pages/not-found";
 
-const LOGO = "/small-logo-white-sm.webp";
-const NAVY = "#0b1020";
+/** Size of one page of the book on a computer and in the PDF. */
+const W = 560;
+const H = 760;
+/** Pages are printed on both sides of a leaf, like a real book. */
+const PAGES = 10;
+const LEAVES = PAGES / 2;
 
-/** `?print=1` renders every slide in its final state at a fixed 1123×794 page size (used for PDF export). */
+const LANGS: [Lang, string][] = [["en", "English"], ["hi", "हिन्दी"], ["mr", "मराठी"], ["te", "తెలుగు"]];
+
+/** `?print=1` lays all pages out one after another. scripts/export-brochures.mjs makes the PDFs from it. */
 const isPrintMode = () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("print");
+const isWide = () => typeof window === "undefined" || window.matchMedia("(min-width: 1024px)").matches;
 
-function CountUp({ value, print }: { value: string; print: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const m = value.match(/^(~?)([\d.]+)(.*)$/);
-  const [n, setN] = useState(print ? Number(m?.[2] ?? 0) : 0);
-  useEffect(() => {
-    if (!m || print || !inView) return;
-    const target = Number(m[2]);
-    const c = animate(0, target, { duration: 1.6, ease: "easeOut", onUpdate: (v) => setN(v) });
-    return () => c.stop();
-  }, [inView]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!m) return <span ref={ref}>{value || "—"}</span>;
-  const dec = m[2].includes(".") ? m[2].split(".")[1].length : 0;
-  return (
-    <span ref={ref}>
-      {m[1]}
-      {n.toFixed(dec)}
-      <span className="text-[0.5em] font-semibold ml-1 text-slate-500">{m[3].trim()}</span>
-    </span>
-  );
-}
+type Row = { label: string; value: string };
 
-/** Animated electric-circuit lines used as a brand motif. */
-function Circuit({ className = "" }: { className?: string }) {
+function Rows({ rows, empty }: { rows: Row[]; empty: string }) {
   return (
-    <svg className={className} viewBox="0 0 600 300" fill="none" aria-hidden>
-      {[
-        "M0 60 H140 L180 100 H320 L360 60 H600",
-        "M0 150 H100 L140 190 H260 L300 150 H460 L500 190 H600",
-        "M0 240 H200 L240 200 H400 L440 240 H600",
-      ].map((d, i) => (
-        <g key={i}>
-          <path d={d} stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
-          <path className="b-pulse" d={d} stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeDasharray="30 570" style={{ animationDelay: `${i * 0.9}s` }} />
-        </g>
+    <dl className="border-t border-foreground/20">
+      {rows.map((r) => (
+        <div key={r.label} className="flex items-baseline justify-between gap-6 border-b border-border py-[9px] text-sm leading-snug">
+          <dt className="text-muted-foreground">{r.label}</dt>
+          <dd className={`max-w-[60%] text-right ${r.value ? "font-semibold text-foreground" : "text-muted-foreground"}`}>{r.value || empty}</dd>
+        </div>
       ))}
-    </svg>
+    </dl>
   );
 }
 
-function Slide({ id, dark, children, n, total, name }: {
-  id: string; dark?: boolean; children: React.ReactNode; n: number; total: number; name: string; print?: boolean;
-}) {
+function Photo({ clip, caption, className }: { clip: RealClip; caption: string; className: string }) {
   return (
-    <section
-      id={id}
-      data-slide
-      className={`b-slide relative overflow-hidden flex flex-col ${dark ? "text-white" : "text-slate-900"}`}
-      style={{ background: dark ? undefined : "#f5f7fb" }}
-    >
-      <div className="flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-16 pt-16 pb-6 relative z-10">{children}</div>
-      {!dark && (
-        <footer className="relative z-10 flex items-center justify-between px-6 sm:px-10 lg:px-16 py-3 text-[11px] text-slate-500 border-t border-slate-200 bg-white/70">
-          <span className="flex items-center gap-2 font-semibold tracking-widest uppercase">
-            <img src={LOGO} alt="" className="w-4 h-4 invert" /> Auto<span className="text-red-600">nxt</span> · {name}
-          </span>
-          <span>www.autonxt.in · {n} / {total}</span>
-        </footer>
-      )}
-    </section>
+    <figure className="shrink-0">
+      <img src={`/images/film/real/${clip}.webp`} alt={caption} width={1600} height={900} className={`w-full object-cover ${className}`} />
+      <figcaption className="px-6 pt-2 text-xs text-muted-foreground book:px-10">{caption}</figcaption>
+    </figure>
   );
 }
 
-const fade = (print: boolean, delay = 0) =>
-  print
-    ? { initial: false as const }
-    : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-8% 0px" }, transition: { duration: 0.6, delay } };
+/** An inside page: optional photo on top, content, and the page number at the bottom outer corner. */
+function Inside({ n, name, photo, children }: { n: number; name: string; photo?: ReactNode; children: ReactNode }) {
+  const left = n % 2 === 0;
+  return (
+    <div className="flex h-full flex-col bg-white">
+      {photo}
+      <div className={`flex flex-1 flex-col px-6 book:px-10 ${photo ? "pt-6" : "pt-9"}`}>{children}</div>
+      <p className={`flex justify-between px-6 pb-5 pt-4 text-xs text-muted-foreground book:px-10 ${left ? "flex-row-reverse" : ""}`}>
+        <span>AutoNxt {name}</span>
+        <span className="font-semibold tabular-nums text-foreground">{n}</span>
+      </p>
+    </div>
+  );
+}
+
+const Heading = ({ children }: { children: ReactNode }) => (
+  <h2 className="font-display text-[28px] font-semibold leading-tight tracking-tight text-foreground">{children}</h2>
+);
+
+function Brand() {
+  return (
+    <div className="flex items-center gap-3">
+      <img src="/small-logo-white-sm.webp" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+      <p className="font-display text-lg font-semibold leading-none">AutoNxt<span className="mt-1 block text-xs font-normal text-white/80">Automation</span></p>
+    </div>
+  );
+}
+
+/** Products that do not have a digital brochure yet, with their product page. */
+const SOON: Record<string, string> = {
+  h55c2: "/product/h55c2",
+  bucket: "/product/attachment/bucket",
+  loader: "/product/attachment/loader",
+  catcher: "/product/attachment/catcher",
+};
+
+function ComingSoon({ slug }: { slug: string }) {
+  const { lang, t } = useLang();
+  const tr = (text: string, vars?: Record<string, string>) => specText(text, lang, vars);
+  const atts = t.attachmentDetailPage.attachments;
+  const name = slug in atts ? atts[slug as keyof typeof atts].name : slug.toUpperCase();
+
+  return (
+    <div className="flex min-h-svh flex-col items-center justify-center bg-muted px-4 py-10 text-foreground">
+      <SEO title={`${name}: ${tr("Brochure coming soon")}`} description={tr("We are still making this brochure. Please check back soon.")} url={brochurePath(slug)} robots="noindex, follow" />
+      <section className="flex w-full max-w-[560px] flex-col rounded-sm bg-primary px-7 py-8 text-white shadow-xl sm:min-h-[680px] sm:px-11 sm:py-10">
+        <Brand />
+        <Smile className="mt-14 h-28 w-28" strokeWidth={1.25} aria-hidden="true" />
+        <p className="mt-8 text-lg">{name}</p>
+        <h1 className="mt-1 font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl sm:leading-tight">{tr("Brochure coming soon")}</h1>
+        <p className="mt-4 text-lg leading-relaxed">{tr("We are still making this brochure. Please check back soon.")} {tr("Thank you for your patience!")}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-10 text-sm font-semibold">
+          <Link href={SOON[slug]} className="inline-flex h-12 items-center rounded-md bg-white px-6 text-primary transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{tr("Back to {name}", { name })}</Link>
+          {slug === "h55c2" && <a href="/brochures/H55C2 Brochure.pdf" download className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4"><Download className="h-4 w-4" aria-hidden="true" /> PDF</a>}
+        </div>
+      </section>
+      <nav aria-label={tr("Brochures ready to read")} className="mt-8 w-full max-w-[560px]">
+        <h2 className="text-sm font-semibold">{tr("Brochures ready to read")}</h2>
+        <ul className="mt-1 flex flex-wrap gap-x-5">
+          {TRACTOR_MODELS.map((m) => <li key={m.slug}><Link href={brochurePath(m.slug)} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-primary">{m.name}</Link></li>)}
+        </ul>
+      </nav>
+    </div>
+  );
+}
 
 export default function Brochure({ params }: { params: { slug: string } }) {
   const model = getModel(params?.slug ?? "");
   const [, navigate] = useLocation();
-  const print = isPrintMode();
-  const [active, setActive] = useState(0);
+  const { lang, setLang, t } = useLang();
+  const tr = (text: string, vars?: Record<string, string>) => specText(text, lang, vars);
+  const [print, setPrint] = useState(isPrintMode);
+  const [wide, setWide] = useState(isWide);
+  const [scale, setScale] = useState(1);
+  /** Page in view, from 0. On a computer it is always the right-hand page of the open pair (or the back cover). */
+  const [page, setPage] = useState(0);
+  const from = useRef(0);
+  /** Which way the last single page was turned on a phone. */
+  const way = useRef("");
+  const touch = useRef<[number, number] | null>(null);
 
-  const get = (chapter: string, label: string) => {
-    if (!model) return "";
-    return SPEC_CHAPTERS.find((c) => c.id === chapter)?.rows.find((r) => r.label === label)?.values[model.col] ?? "";
+  /** Leaves already turned over to the left. */
+  const turned = Math.ceil(page / 2);
+  const last = PAGES - 1;
+
+  const go = (to: number) => {
+    const next = Math.max(0, Math.min(last, to));
+    from.current = turned;
+    way.current = next > page ? "page-next" : next < page ? "page-prev" : "";
+    setPage(next);
+    if (!wide) window.scrollTo({ top: 0 });
   };
+  const forward = () => go(wide ? turned * 2 + 1 : page + 1);
+  const back = () => go(wide ? turned * 2 - 2 : page - 1);
+  const atStart = page === 0;
+  const atEnd = wide ? turned === LEAVES : page === last;
 
-  // Keyboard + scroll-spy navigation between slides.
+  useEffect(() => { from.current = 0; way.current = ""; setPage(0); }, [params?.slug]);
+
+  useEffect(() => {
+    const fit = () => {
+      setWide(isWide());
+      setScale(Math.min(1.35, (window.innerWidth - 96) / (W * 2), (window.innerHeight - 64 - 84 - 32) / H));
+    };
+    fit();
+    // Printing from the browser needs every page, not only the open ones.
+    const before = () => flushSync(() => setPrint(true));
+    const after = () => setPrint(isPrintMode());
+    window.addEventListener("resize", fit);
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("resize", fit);
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+    };
+  }, []);
+
   useEffect(() => {
     if (print) return;
-    const slides = () => Array.from(document.querySelectorAll<HTMLElement>("[data-slide]"));
     const onKey = (e: KeyboardEvent) => {
-      const dir = e.key === "ArrowDown" || e.key === "PageDown" ? 1 : e.key === "ArrowUp" || e.key === "PageUp" ? -1 : 0;
-      if (!dir) return;
-      e.preventDefault();
-      slides()[Math.max(0, Math.min(slides().length - 1, active + dir))]?.scrollIntoView({ behavior: "smooth" });
+      if ((e.target as HTMLElement).closest?.("select, input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); forward(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); back(); }
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(last);
     };
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => en.isIntersecting && setActive(slides().indexOf(en.target as HTMLElement))),
-      { threshold: 0.55 },
-    );
-    slides().forEach((s) => io.observe(s));
     window.addEventListener("keydown", onKey);
-    return () => { io.disconnect(); window.removeEventListener("keydown", onKey); };
-  }, [active, print, model?.slug]);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
-  if (!model) return <NotFound />;
+  if (!model) return params.slug in SOON ? <ComingSoon slug={params.slug} /> : <NotFound />;
 
-  const status = STATUS_STYLE[model.status];
-  const TOTAL = 6;
-  const title = `${model.fullName} Brochure — ${model.hp} HP Electric Tractor`;
-  const description = `Digital brochure for the ${model.fullName}: ${model.tagline}`;
+  const raw = (chapter: string, label: string) =>
+    SPEC_CHAPTERS.find((c) => c.id === chapter)?.rows.find((r) => r.label === label)?.values[model.col] ?? "";
+  const val = (chapter: string, label: string) => tr(raw(chapter, label));
+  /** All rows of a chapter, except the ones shown larger elsewhere. */
+  const rows = (chapter: string, skip: string[] = []): Row[] =>
+    (SPEC_CHAPTERS.find((c) => c.id === chapter)?.rows ?? [])
+      .filter((r) => !skip.includes(r.label))
+      .map((r) => ({ label: tr(r.label), value: tr(r.values[model.col]) }));
+  const chapterTitle = (id: string) => tr(SPEC_CHAPTERS.find((c) => c.id === id)!.title);
+  const none = tr("Not yet specified");
+  const clip = (name: RealClip) => t.home.real.clips[name];
+  const HAULAGE = "Load pulling / haulage capacity";
 
-  const stats = [
-    { icon: Zap, label: "Motor power", value: get("motor", "Motor power"), sub: `Peak ${get("motor", "Peak power")}` },
-    { icon: Gauge, label: "Max torque", value: get("motor", "Max motor torque"), sub: "Instant PMSM torque" },
-    { icon: Activity, label: "Range per charge", value: get("battery", "Single-charge range (continuous)"), sub: "Continuous operation" },
-    { icon: Weight, label: "Hydraulic lift", value: get("hydraulics", "Hydraulic lift capacity"), sub: get("hydraulics", "Hydraulic distribution valve block") },
+  /** Notes about other models are left out. */
+  const footnotes = SPEC_FOOTNOTES.filter((f) => !/X\d\d/.test(f) || f.includes(model.name));
+
+  const title = tr("{name} Brochure — {hp} HP Electric Tractor", { name: model.fullName, hp: String(model.hp) });
+  const description = tr("Digital brochure for the {name}: {tagline}", { name: model.fullName, tagline: tr(model.tagline) });
+
+  const figures = [
+    { label: "Motor power", value: val("motor", "Motor power"), note: tr("Peak {value}", { value: val("motor", "Peak power") }) },
+    { label: "Max torque", value: val("motor", "Max motor torque"), note: tr("PMSM, water cooled") },
+    { label: "Range", value: val("battery", "Single-charge range (continuous)"), note: tr("Charge {value}", { value: val("battery", "Charging time (fast / slow)") }) },
+    { label: "Hydraulic lift", value: val("hydraulics", "Hydraulic lift capacity"), note: val("hydraulics", "Hydraulic distribution valve block") },
+  ];
+  const contents: [string, number][] = [
+    [tr("At a glance"), 2],
+    [chapterTitle("motor"), 3],
+    [chapterTitle("battery"), 4],
+    [`${tr("Haulage")}, PTO`, 5],
+    [chapterTitle("transmission"), 6],
+    [`${chapterTitle("hydraulics")}, ${chapterTitle("wheels")}`, 7],
+    [chapterTitle("control"), 8],
+    [tr("Warranty and contact"), 9],
   ];
 
-  const keyRows = (chapter: string, labels: string[]) =>
-    labels.map((l) => ({ label: l, value: get(chapter, l) })).filter((r) => r.value);
+  const pages: ReactNode[] = [
+    /* Front cover */
+    <div className="relative flex h-full min-h-[inherit] flex-col overflow-hidden bg-primary text-white">
+      <div className="px-7 pt-8 book:px-11 book:pt-9"><Brand /></div>
+      <div className="px-7 pt-10 book:px-11 book:pt-9">
+        <h1 className="font-display text-[clamp(64px,22vw,116px)] font-semibold leading-[0.9] tracking-tight book:text-[116px]">{model.name}</h1>
+        <p className="mt-5 max-w-[34ch] text-lg leading-snug">{tr(model.tagline).replace("CCS-II", "CCS\u2011II")}</p>
+      </div>
+      <div className="relative mt-auto pt-10 book:pt-3">
+        <div className="absolute inset-x-0 bottom-0 top-[46%] bg-white" />
+        <img src={model.image} alt={tr("{name} electric tractor", { name: model.fullName })} width={1200} height={820} className="relative mx-auto w-[92%] book:w-[84%]" />
+        <p className="relative flex flex-wrap justify-between gap-x-6 gap-y-1 px-7 pb-8 pt-5 text-sm font-semibold text-foreground book:px-11">
+          <span>{model.hp} HP, {model.drive}</span>
+          <span>{tr(model.statusLabel)}</span>
+        </p>
+      </div>
+    </div>,
 
-  // Full-spec slide: every row that has a value and is short enough to fit a compact table.
-  const tableChapters = SPEC_CHAPTERS.filter((c) => c.id !== "overview").map((c) => ({
-    ...c,
-    rows: c.rows.map((r) => ({ label: r.label, value: r.values[model.col] })).filter((r) => r.value && r.value.length <= 52),
-  }));
+    /* 1 Contents */
+    <Inside n={1} name={model.name} photo={<Photo clip="grabber" caption={clip("grabber")} className="h-52 book:h-[270px]" />}>
+      <Heading>{tr("Contents")}</Heading>
+      <ol className="mt-4 border-t border-foreground/20">
+        {contents.map(([label, n]) => (
+          <li key={n} className="border-b border-border">
+            <button type="button" onClick={() => go(n)} className="flex min-h-11 w-full items-center justify-between gap-6 text-left text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary book:min-h-[39px]">
+              {label}<span className="tabular-nums text-muted-foreground">{n === last ? "" : n}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </Inside>,
+
+    /* 2 At a glance */
+    <Inside n={2} name={model.name}>
+      <Heading>{tr("Power that outworks diesel — without the fuel bill.")}</Heading>
+      <img src={model.image} alt="" width={1200} height={820} className="mx-auto my-3 w-[78%]" />
+      <dl className="grid grid-cols-2 gap-x-8">
+        {figures.map((f) => (
+          <div key={f.label} className="border-t border-foreground/20 pb-4 pt-3">
+            <dt className="text-sm text-muted-foreground">{tr(f.label)}</dt>
+            <dd>
+              <span className="block font-display text-[34px] font-semibold leading-tight tracking-tight text-foreground">{f.value}</span>
+              <span className="text-xs text-muted-foreground">{f.note}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="border-t border-foreground/20 pt-3 text-sm leading-relaxed text-muted-foreground">
+        <span className="font-semibold text-foreground">{tr("Battery")}</span> {val("battery", "Battery voltage / capacity")}, {val("battery", "Battery type")}
+      </p>
+    </Inside>,
+
+    /* 3 Motor */
+    <Inside n={3} name={model.name} photo={<Photo clip="bales" caption={clip("bales")} className="h-52 book:h-[320px]" />}>
+      <Heading>{chapterTitle("motor")}</Heading>
+      <div className="mt-4"><Rows rows={rows("motor")} empty={none} /></div>
+    </Inside>,
+
+    /* 4 Battery */
+    <Inside n={4} name={model.name}>
+      <Heading>{chapterTitle("battery")}</Heading>
+      <div className="mt-4"><Rows rows={rows("battery")} empty={none} /></div>
+    </Inside>,
+
+    /* 5 Haulage and PTO */
+    <Inside n={5} name={model.name} photo={<Photo clip="container" caption={clip("container")} className="h-52 book:h-[270px]" />}>
+      <p className="text-sm text-muted-foreground">{tr("Haulage")}</p>
+      <p className="mt-1 font-display text-[22px] font-semibold leading-snug tracking-tight text-foreground">{val("transmission", HAULAGE)}</p>
+      <h2 className="mt-7 font-display text-xl font-semibold text-foreground">{chapterTitle("pto")}</h2>
+      <div className="mt-3"><Rows rows={rows("pto")} empty={none} /></div>
+    </Inside>,
+
+    /* 6 Transmission */
+    <Inside n={6} name={model.name} photo={<Photo clip="tow" caption={clip("tow")} className="h-52 object-[50%_72%] book:h-[180px]" />}>
+      <Heading>{chapterTitle("transmission")}</Heading>
+      <div className="mt-4"><Rows rows={rows("transmission", [HAULAGE, "Overall warranty"])} empty={none} /></div>
+    </Inside>,
+
+    /* 7 Hydraulics and wheels */
+    <Inside n={7} name={model.name}>
+      <Heading>{chapterTitle("hydraulics")}</Heading>
+      <div className="mt-4"><Rows rows={rows("hydraulics")} empty={none} /></div>
+      <h2 className="mt-9 font-display text-[28px] font-semibold leading-tight tracking-tight text-foreground">{chapterTitle("wheels")}</h2>
+      <div className="mt-4"><Rows rows={rows("wheels")} empty={none} /></div>
+    </Inside>,
+
+    /* 8 Control */
+    <Inside n={8} name={model.name}>
+      <Heading>{chapterTitle("control")}</Heading>
+      <div className="mt-4"><Rows rows={rows("control")} empty={none} /></div>
+    </Inside>,
+
+    /* Back cover */
+    <div className="flex h-full min-h-[inherit] flex-col bg-primary px-7 pb-8 pt-8 text-white book:px-11 book:pb-9 book:pt-10">
+      <Brand />
+      <h2 className="mt-10 font-display text-[34px] font-semibold leading-tight tracking-tight">{tr("See the {name} for yourself", { name: model.name })}</h2>
+      <Link href={`/book?model=${model.slug}`} className="no-print mt-6 inline-flex h-12 w-fit items-center rounded-md bg-white px-6 text-sm font-semibold text-primary transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{tr("Book a demo")}</Link>
+      <h3 className="mt-9 text-sm font-semibold">{tr("Overall warranty")}</h3>
+      <ul className="mt-2 text-sm leading-relaxed text-white/90">
+        {val("transmission", "Overall warranty").split(" · ").map((w) => <li key={w}>{w}</li>)}
+      </ul>
+      <address className="mt-7 text-sm not-italic leading-relaxed">
+        <span className="block">{tr("704 & 705 Amfotech IT Park, Thane, MH")}</span>
+        <a href="tel:+919067404606" className="block w-fit hover:underline">+91 9067404606</a>
+        <a href="mailto:sales@autonxt.in" className="block w-fit hover:underline">sales@autonxt.in</a>
+        <span className="block">www.autonxt.in</span>
+      </address>
+      <p className="mt-auto pt-8 text-xs leading-relaxed text-white/80">
+        {footnotes.map((f) => tr(f)).join(" ")} {tr("AutoNxt reserves the right to change specifications without notice.")}
+      </p>
+    </div>,
+  ];
+
+  const seo = <SEO title={title} description={description} url={brochurePath(model.slug)} image={model.image} />;
+
+  if (print)
+    return (
+      <div className="brochure-print bg-white">
+        {seo}
+        <style>{`
+          @page { size: ${W}px ${H}px; margin: 0; }
+          .brochure-print .no-print { display: none; }
+          .brochure-print [data-page] { width: ${W}px; height: ${H}px; overflow: hidden; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+          .brochure-print [data-page]:last-child { break-after: auto; }
+        `}</style>
+        {pages.map((p, i) => <section key={i} data-page={i}>{p}</section>)}
+      </div>
+    );
+
+  /** A tap on a page turns it, unless the tap was on a link or the reader was selecting text. */
+  const onPage = (turn: () => void) => (e: MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a, button") || window.getSelection()?.toString()) return;
+    turn();
+  };
+  const onTouchStart = (e: TouchEvent) => { touch.current = [e.touches[0].clientX, e.touches[0].clientY]; };
+  const onTouchEnd = (e: TouchEvent) => {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current[0];
+    const dy = e.changedTouches[0].clientY - touch.current[1];
+    touch.current = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? forward : back)();
+  };
+  const hide = (hidden: boolean) => (hidden ? { "aria-hidden": true, inert: "" } : {});
+
+  // Same numbers as printed on the pages; the covers have none
+  const shown = atStart ? tr("Cover") : atEnd ? tr("Back cover") : wide ? `${turned * 2 - 1}–${turned * 2} / ${last - 1}` : `${page} / ${last - 1}`;
 
   return (
-    <div className={`brochure-root ${print ? "print-mode" : ""}`} style={{ background: NAVY }}>
-      <SEO title={title} description={description} url={brochurePath(model.slug)} image={model.image} alternates={false} />
+    <div className="flex min-h-svh flex-col bg-muted text-foreground book:h-svh book:overflow-hidden">
+      {seo}
       <style>{`
-        @keyframes b-dash { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -600 } }
-        .b-pulse { animation: b-dash 3.2s linear infinite; }
-        @keyframes b-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
-        .b-float { animation: b-float 5s ease-in-out infinite; }
-        .b-slide { min-height: 100vh; }
-        .print-mode .b-slide { width: 1123px; height: 793px; min-height: 0; break-after: page; page-break-after: always; }
-        .print-mode .b-pulse, .print-mode .b-float { animation: none; }
-        .print-mode .no-print { display: none !important; }
-        .print-mode #contact, #contact.b-slide { break-after: auto !important; page-break-after: auto !important; }
-        @page { size: 1123px 794px; margin: 0; }
-        @media print {
-          html, body { background: ${NAVY} !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-          .no-print, .fixed { display: none !important; }
-          .b-slide { width: 1123px; height: 793px; min-height: 0; break-after: page; page-break-after: always; }
-          .b-pulse, .b-float { animation: none; }
-          #contact { break-after: auto !important; page-break-after: auto !important; }
-        }
+        .leaf { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 1s cubic-bezier(.45,.05,.25,1), z-index 0s linear .45s; }
+        .face { position: absolute; inset: 0; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+        .face-front::after { background: linear-gradient(90deg, rgba(0,0,0,.16), rgba(0,0,0,.04) 5%, transparent 13%); }
+        .face-back { transform: rotateY(180deg); }
+        .face-back::after { background: linear-gradient(270deg, rgba(0,0,0,.16), rgba(0,0,0,.04) 5%, transparent 13%); }
+        .book { transition: transform 1s cubic-bezier(.45,.05,.25,1); }
+        .book-edge { position: absolute; top: 0; width: 50%; height: 100%; transition: opacity .3s linear; }
+        @keyframes page-next { from { transform: perspective(1400px) rotateY(28deg); opacity: 0 } }
+        @keyframes page-prev { from { transform: perspective(1400px) rotateY(-28deg); opacity: 0 } }
+        .page-next { transform-origin: left center; animation: page-next .45s cubic-bezier(.2,.7,.2,1); }
+        .page-prev { transform-origin: right center; animation: page-prev .45s cubic-bezier(.2,.7,.2,1); }
+        @media (prefers-reduced-motion: reduce) { .leaf, .book, .book-edge { transition: none } .page-next, .page-prev { animation: none } }
       `}</style>
 
-      {/* Toolbar */}
-      <div className="no-print fixed top-0 inset-x-0 z-50 flex items-center justify-between gap-3 px-4 sm:px-8 py-3 bg-black/55 backdrop-blur-md text-white">
-        <Link href={`/product/${["x45h2", "x45c2"].includes(model.slug) ? "specs/" : ""}${model.slug}`} className="flex items-center gap-2 text-sm font-semibold hover:text-red-400">
-          <ArrowLeft className="w-4 h-4" /> <span className="hidden sm:inline">Back to</span> {model.name}
+      <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-white px-4 md:px-8">
+        <Link href={`/product/${LEGACY_DETAIL_SLUGS.includes(model.slug) ? "specs/" : ""}${model.slug}`} aria-label={tr("Back to {name}", { name: model.name })} className="flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-primary">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">{tr("Back to {name}", { name: model.name })}</span>
         </Link>
         <div className="flex items-center gap-2">
-          <select
-            aria-label="Choose model brochure"
-            value={model.slug}
-            onChange={(e) => navigate(brochurePath(e.target.value))}
-            className="bg-white/10 border border-white/20 rounded-lg text-sm font-semibold px-2.5 py-1.5 [&>option]:text-black"
-          >
+          <select aria-label={tr("Choose model brochure")} value={model.slug} onChange={(e) => navigate(brochurePath(e.target.value))} className="h-11 rounded-md border border-border bg-white px-2 text-sm font-semibold">
             {TRACTOR_MODELS.map((m) => <option key={m.slug} value={m.slug}>{m.name}</option>)}
           </select>
-          <button onClick={() => window.print()} className="hidden sm:flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-sm font-semibold px-3 py-1.5">
-            <Printer className="w-4 h-4" /> Print
-          </button>
-          <a href={brochurePdf(model.slug)} download className="flex items-center gap-1.5 bg-red-600 hover:bg-red-700 rounded-lg text-sm font-semibold px-3.5 py-1.5">
-            <Download className="w-4 h-4" /> PDF
-          </a>
+          <select aria-label={tr("Language")} value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="h-11 rounded-md border border-border bg-white px-2 text-sm font-semibold">
+            {LANGS.map(([id, name]) => <option key={id} value={id} lang={id}>{name}</option>)}
+          </select>
+          <Button variant="outline" className="hidden h-11 bg-white font-semibold md:inline-flex" onClick={() => window.print()}><Printer className="h-4 w-4" /> {tr("Print")}</Button>
+          <Button asChild className="h-11 font-semibold"><a href={brochurePdf(model.slug, lang)} download><Download className="h-4 w-4" /> PDF</a></Button>
         </div>
-      </div>
+      </header>
 
-      {/* Slide dots */}
-      <nav aria-label="Brochure pages" className="no-print fixed right-3 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-2">
-        {Array.from({ length: TOTAL }).map((_, i) => (
-          <button
-            key={i}
-            aria-label={`Page ${i + 1}`}
-            aria-current={i === active}
-            onClick={() => document.querySelectorAll("[data-slide]")[i]?.scrollIntoView({ behavior: "smooth" })}
-            className={`w-2.5 rounded-full transition-all ${i === active ? "h-6 bg-red-500" : "h-2.5 bg-slate-400/60 hover:bg-slate-300"}`}
-          />
-        ))}
-      </nav>
-
-      {/* 1 ── COVER */}
-      <section id="cover" data-slide className="b-slide relative overflow-hidden text-white flex flex-col"
-        style={{ background: `radial-gradient(ellipse at 75% 55%, #1e3a8a 0%, ${NAVY} 60%), ${NAVY}` }}>
-        <Circuit className="absolute inset-x-0 bottom-0 w-full opacity-70 pointer-events-none" />
-        <div className="absolute -right-24 top-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(147,197,253,0.35) 45%, transparent 70%)" }} />
-        <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-red-600 via-red-500 to-blue-700" />
-
-        <div className="relative z-10 flex-1 flex flex-col px-6 sm:px-10 lg:px-16 pt-20 pb-10">
-          <motion.div {...fade(print)} className="flex items-center gap-3">
-            <img src={LOGO} alt="AutoNxt logo" width={44} height={44} className="w-11 h-11 object-contain" />
-            <div className="leading-tight">
-              <p className="font-display font-bold text-2xl tracking-[0.2em] uppercase">Auto<span className="text-red-500">nxt</span></p>
-              <p className="text-[10px] tracking-[0.35em] uppercase text-white/70">Automation</p>
-            </div>
-          </motion.div>
-
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 items-center gap-6 mt-6">
-            <div>
-              <motion.p {...fade(print, 0.1)} className="text-red-400 font-bold tracking-[0.3em] text-xs uppercase">Electric tractor · {model.hp} HP class · {model.drive}</motion.p>
-              <motion.h1 {...fade(print, 0.2)} className="font-display font-extrabold leading-none mt-3 text-6xl sm:text-7xl lg:text-8xl tracking-tight">
-                {model.name}
-              </motion.h1>
-              <motion.p {...fade(print, 0.35)} className="mt-5 text-lg text-white/80 max-w-md leading-relaxed">{model.tagline}</motion.p>
-              <motion.div {...fade(print, 0.5)} className="mt-6 flex flex-wrap gap-2.5">
-                <span className={`text-xs font-bold px-3 py-1.5 rounded-full border bg-black/30 ${status.cls}`}>{model.statusLabel}</span>
-                <span className="text-xs font-bold px-3 py-1.5 rounded-full border border-white/25 bg-white/10">Zero emissions</span>
-                <span className="text-xs font-bold px-3 py-1.5 rounded-full border border-white/25 bg-white/10">Made in India</span>
-              </motion.div>
-            </div>
-            <motion.div
-              initial={print ? false : { opacity: 0, x: 120 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
-              className="flex justify-center"
-            >
-              <img src={model.image} alt={`${model.fullName} electric tractor`} width={1200} height={820}
-                className="b-float w-full max-w-xl object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]" />
-            </motion.div>
-          </div>
-
-          <div className="no-print text-center text-[11px] tracking-widest uppercase text-white/50">Scroll or press ↓</div>
-        </div>
-      </section>
-
-      {/* 2 ── AT A GLANCE */}
-      <Slide id="glance" n={2} total={TOTAL} name={model.name} print={print}>
-        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-center">
-          <div>
-            <motion.p {...fade(print)} className="text-red-600 font-bold tracking-[0.3em] text-xs uppercase">At a glance</motion.p>
-            <motion.h2 {...fade(print, 0.05)} className="font-display text-3xl lg:text-5xl font-extrabold mt-2 leading-tight" style={{ color: NAVY }}>
-              Power that outworks diesel — without the fuel bill.
-            </motion.h2>
-            <div className="grid grid-cols-2 gap-4 mt-8">
-              {stats.map((s, i) => (
-                <motion.div key={s.label} {...fade(print, 0.1 + i * 0.1)} className="bg-white rounded-2xl p-5 lg:p-6 shadow-sm border border-slate-200 relative overflow-hidden">
-                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-red-600 to-blue-700" />
-                  <s.icon className="w-6 h-6 text-red-600" />
-                  <p className="mt-4 text-[11px] uppercase tracking-widest font-semibold text-slate-500">{s.label}</p>
-                  <p className="font-display text-4xl lg:text-5xl font-extrabold mt-1" style={{ color: NAVY }}><CountUp value={s.value} print={print} /></p>
-                  <p className="text-xs text-slate-500 mt-1.5">{s.sub}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-          <motion.div {...fade(print, 0.2)} className="relative flex items-center justify-center min-h-[280px]">
-            <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-blue-950 to-blue-800" />
-            <div className="absolute w-[85%] aspect-square rounded-full" style={{ background: "radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(147,197,253,0.3) 50%, transparent 70%)" }} />
-            <img src={model.image} alt={`${model.fullName}`} className="b-float relative w-[92%] object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.4)]" />
-            <span className="absolute bottom-4 left-5 font-display font-extrabold text-white text-3xl tracking-tight">{model.name}</span>
-            <span className="absolute bottom-5 right-5 text-[10px] tracking-[0.25em] uppercase text-white/70">{model.hp} HP · {model.drive}</span>
-          </motion.div>
-        </div>
-        <motion.div {...fade(print, 0.5)} className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {[
-            { icon: BatteryCharging, t: "Fast charging", d: get("battery", "Fast charging (CCS-II)") === "Yes" ? `CCS-II fast charge · ${get("battery", "Charging time (fast / slow)")}` : `Charge ${get("battery", "Charging time (fast / slow)")}` },
-            { icon: Truck, t: "Haulage", d: get("transmission", "Load pulling / haulage capacity") || "Rated haulage to be confirmed" },
-            { icon: ShieldCheck, t: "Battery safety", d: `${get("battery", "IP rating")} · ${get("battery", "Battery cooling")}` },
-          ].map((c) => (
-            <div key={c.t} className="flex gap-3 items-start bg-white/70 border border-slate-200 rounded-xl p-4">
-              <c.icon className="w-5 h-5 text-blue-800 shrink-0 mt-0.5" />
-              <div><p className="font-bold text-sm">{c.t}</p><p className="text-xs text-slate-600 mt-0.5 leading-snug">{c.d}</p></div>
-            </div>
-          ))}
-        </motion.div>
-      </Slide>
-
-      {/* 3 ── POWERTRAIN & BATTERY */}
-      <Slide id="powertrain" n={3} total={TOTAL} name={model.name} print={print}>
-        <motion.p {...fade(print)} className="text-red-600 font-bold tracking-[0.3em] text-xs uppercase">Powertrain &amp; battery</motion.p>
-        <motion.h2 {...fade(print, 0.05)} className="font-display text-3xl lg:text-5xl font-extrabold mt-2" style={{ color: NAVY }}>Engineered around the NXT-Drive.</motion.h2>
-        <div className="grid lg:grid-cols-2 gap-6 mt-8">
-          {[
-            { icon: Cog, title: "Electric motor", rows: keyRows("motor", ["Drive motor", "Motor power", "Peak power", "Max motor torque", "Cooling type"]) },
-            { icon: BatteryCharging, title: "Battery & charging", rows: keyRows("battery", ["Battery voltage / capacity", "Battery type", "Battery weight", "Onboard charger", "Charging time (fast / slow)", "Fast charging (CCS-II)", "Single-charge range (continuous)"]) },
-          ].map((card, ci) => (
-            <motion.div key={card.title} {...fade(print, 0.15 + ci * 0.15)} className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div className="flex items-center gap-3 px-5 py-4 text-white" style={{ background: ci ? "linear-gradient(90deg,#1e3a8a,#0b1020)" : "linear-gradient(90deg,#b91c1c,#7f1d1d)" }}>
-                <card.icon className="w-5 h-5" /><h3 className="font-display font-bold text-lg">{card.title}</h3>
+      {wide ? (
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+          <div style={{ width: W * 2 * scale, height: H * scale }}>
+            <div style={{ width: W * 2, height: H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+              {/* A closed book shows one page, so it sits in the middle; it slides over as it opens. */}
+              <div className="book relative h-full w-full" style={{ transform: `translateX(${turned === 0 ? -25 : turned === LEAVES ? 25 : 0}%)` }}>
+                <div className="book-edge left-0" style={{ opacity: turned > 0 ? 1 : 0, transitionDelay: turned > 0 ? ".6s" : "0s", boxShadow: "-1px 1px 0 #fff, -2px 2px 0 #cfd2d6, -3px 3px 0 #fff, -4px 4px 0 #cfd2d6, 0 24px 50px -16px rgba(20,24,32,.35)" }} />
+                <div className="book-edge right-0" style={{ opacity: turned < LEAVES ? 1 : 0, transitionDelay: turned < LEAVES ? ".6s" : "0s", boxShadow: "1px 1px 0 #fff, 2px 2px 0 #cfd2d6, 3px 3px 0 #fff, 4px 4px 0 #cfd2d6, 0 24px 50px -16px rgba(20,24,32,.35)" }} />
+                {Array.from({ length: LEAVES }, (_, i) => {
+                  const over = i < turned;
+                  // When several leaves turn at once they follow each other
+                  const step = over ? i - from.current : from.current - 1 - i;
+                  const wait = step > 0 && step < LEAVES ? step * 0.09 : 0;
+                  const style: CSSProperties = {
+                    zIndex: over ? i + 1 : LEAVES - i,
+                    transform: `perspective(6000px) rotateY(${over ? -180 : 0}deg)`,
+                    transitionDelay: `${wait}s, ${wait + 0.42}s`,
+                  };
+                  return (
+                    <div key={i} className="leaf" style={style}>
+                      <section data-page={i * 2} className="face face-front cursor-pointer" onClick={onPage(forward)} {...hide(i !== turned)}>{pages[i * 2]}</section>
+                      <section data-page={i * 2 + 1} className="face face-back cursor-pointer" onClick={onPage(back)} {...hide(i !== turned - 1)}>{pages[i * 2 + 1]}</section>
+                    </div>
+                  );
+                })}
               </div>
-              <dl className="divide-y divide-slate-100">
-                {card.rows.map((r) => (
-                  <div key={r.label} className="flex justify-between gap-4 px-5 py-3.5 text-base">
-                    <dt className="text-slate-500">{r.label}</dt><dd className="font-semibold text-right">{r.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </motion.div>
-          ))}
-        </div>
-      </Slide>
-
-      {/* 4 ── BUILT TO WORK */}
-      <Slide id="work" n={4} total={TOTAL} name={model.name} print={print}>
-        <motion.p {...fade(print)} className="text-red-600 font-bold tracking-[0.3em] text-xs uppercase">Built to work</motion.p>
-        <motion.h2 {...fade(print, 0.05)} className="font-display text-3xl lg:text-5xl font-extrabold mt-2" style={{ color: NAVY }}>Transmission, PTO &amp; hydraulics.</motion.h2>
-        <div className="grid md:grid-cols-3 gap-5 mt-8">
-          {[
-            { icon: Settings, title: "Transmission", rows: keyRows("transmission", ["Transmission", "Transmission type", "Clutch", "Differential lock", "Speed", "Brakes"]) },
-            { icon: Wrench, title: "PTO", rows: keyRows("pto", ["Max PTO power (kW)", "PTO power (HP)", "PTO speed", "PTO position"]) },
-            { icon: Weight, title: "Hydraulics", rows: keyRows("hydraulics", ["Hydraulic lift capacity", "Hydraulic distribution valve block", "Hydraulic pump"]) },
-          ].map((card, i) => (
-            <motion.div key={card.title} {...fade(print, 0.1 + i * 0.12)} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 min-h-[340px]">
-              <div className="w-11 h-11 rounded-xl bg-red-600/10 flex items-center justify-center"><card.icon className="w-5 h-5 text-red-600" /></div>
-              <h3 className="font-display font-bold text-xl mt-3">{card.title}</h3>
-              <dl className="mt-4 space-y-3.5">
-                {card.rows.map((r) => (
-                  <div key={r.label} className="text-[15px]"><dt className="text-[11px] uppercase tracking-wider text-slate-500">{r.label}</dt><dd className="font-semibold leading-snug">{r.value}</dd></div>
-                ))}
-                {card.rows.length === 0 && <p className="text-sm text-slate-500">To be finalised.</p>}
-              </dl>
-            </motion.div>
-          ))}
-        </div>
-        <motion.div {...fade(print, 0.5)} className="mt-6 grid sm:grid-cols-3 gap-3 text-base">
-          {keyRows("wheels", ["Tyre size — front", "Tyre size — rear", "Turning radius"]).map((r) => (
-            <div key={r.label} className="bg-white/70 border border-slate-200 rounded-xl px-4 py-3 flex justify-between gap-3">
-              <span className="text-slate-500">{r.label}</span><span className="font-semibold">{r.value}</span>
             </div>
-          ))}
-        </motion.div>
-      </Slide>
-
-      {/* 5 ── CONNECTED + FULL SPECS */}
-      <Slide id="specs" n={5} total={TOTAL} name={model.name} print={print}>
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <motion.p {...fade(print)} className="text-red-600 font-bold tracking-[0.3em] text-xs uppercase">Technical specifications</motion.p>
-            <motion.h2 {...fade(print, 0.05)} className="font-display text-3xl lg:text-4xl font-extrabold mt-1" style={{ color: NAVY }}>{model.fullName} — full sheet</motion.h2>
           </div>
-          <span className="flex items-center gap-2 text-xs font-semibold text-blue-900 bg-blue-900/10 rounded-full px-3 py-1.5"><Wifi className="w-4 h-4" /> AutoNxt Logger telematics · GPS · 4G/3G/2G</span>
         </div>
-        <motion.div {...fade(print, 0.15)} className="mt-5 columns-1 md:columns-2 lg:columns-3 gap-4 [column-fill:balance]">
-          {tableChapters.map((c) => (
-            <div key={c.id} className="break-inside-avoid mb-4 bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <h3 className="px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white bg-gradient-to-r from-blue-950 to-blue-800">{c.title}</h3>
-              <dl className="text-[11px] leading-tight">
-                {c.rows.map((r) => (
-                  <div key={r.label} className="flex justify-between gap-3 px-3.5 py-1 border-t border-slate-100">
-                    <dt className="text-slate-500">{r.label}</dt><dd className="font-semibold text-right">{r.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-        </motion.div>
-      </Slide>
+      ) : (
+        <div className="flex-1 px-4 pb-28 pt-4 sm:px-8" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <section key={page} data-page={page} className={`mx-auto flex min-h-[calc(100svh-12rem)] max-w-[600px] flex-col overflow-hidden rounded-sm bg-white shadow-lg [&>*]:flex-1 ${way.current}`}>
+            {pages[page]}
+          </section>
+        </div>
+      )}
 
-      {/* 6 ── BACK COVER */}
-      <section id="contact" data-slide className="b-slide relative overflow-hidden text-white flex flex-col"
-        style={{ background: `radial-gradient(ellipse at 20% 80%, #1e3a8a 0%, ${NAVY} 60%)` }}>
-        <Circuit className="absolute inset-x-0 top-0 w-full opacity-60 rotate-180 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-1.5 bg-gradient-to-b from-blue-700 via-red-500 to-red-600" />
-        <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-20">
-          <motion.div {...fade(print)} className="flex items-center gap-3">
-            <img src={LOGO} alt="AutoNxt logo" className="w-14 h-14 object-contain" />
-            <p className="font-display font-bold text-3xl tracking-[0.2em] uppercase">Auto<span className="text-red-500">nxt</span></p>
-          </motion.div>
-          <motion.h2 {...fade(print, 0.1)} className="font-display text-4xl lg:text-6xl font-extrabold mt-8 max-w-3xl leading-tight">
-            Ready to see the {model.name} <span className="text-red-500">in the field?</span>
-          </motion.h2>
-          <motion.div {...fade(print, 0.25)} className="grid sm:grid-cols-2 gap-x-10 gap-y-4 mt-10 max-w-3xl text-base">
-            <p className="flex items-start gap-3"><MapPin className="w-5 h-5 text-red-400 mt-0.5 shrink-0" />704 &amp; 705 Amfotech IT Park, Thane, MH</p>
-            <p className="flex items-center gap-3"><Phone className="w-5 h-5 text-red-400 shrink-0" />+91 9067404606</p>
-            <p className="flex items-center gap-3"><Mail className="w-5 h-5 text-red-400 shrink-0" />sales@autonxt.in</p>
-            <p className="flex items-center gap-3"><Globe className="w-5 h-5 text-red-400 shrink-0" />www.autonxt.in</p>
-          </motion.div>
-          <motion.div {...fade(print, 0.35)} className="no-print mt-10 flex flex-wrap gap-3">
-            <Link href="/book" className="bg-red-600 hover:bg-red-700 font-semibold rounded-xl px-6 py-3">Book a demo</Link>
-            <a href={brochurePdf(model.slug)} download className="border border-white/30 hover:bg-white/10 font-semibold rounded-xl px-6 py-3 flex items-center gap-2"><Download className="w-4 h-4" /> Download PDF</a>
-          </motion.div>
-          <p className="mt-10 text-[11px] text-white/50 max-w-3xl leading-relaxed">
-            {SPEC_FOOTNOTES.join(" ")} Images are illustrative. AutoNxt reserves the right to change specifications without notice.
-          </p>
-        </div>
-      </section>
+      <nav aria-label={tr("Brochure pages")} className="fixed inset-x-0 bottom-0 z-40 flex h-[84px] items-center justify-center gap-4 border-t border-border bg-white px-4 book:static book:shrink-0 book:border-0 book:bg-transparent">
+        <Button variant="outline" className="h-11 min-w-28 bg-white font-semibold" disabled={atStart} onClick={back}><ChevronLeft className="h-4 w-4" /> {tr("Previous")}</Button>
+        <p aria-live="polite" className="min-w-20 text-center text-sm font-semibold tabular-nums">{shown}</p>
+        <Button className="h-11 min-w-28 font-semibold" disabled={atEnd} onClick={forward}>{tr(atStart ? "Open" : "Next")} <ChevronRight className="h-4 w-4" /></Button>
+      </nav>
     </div>
   );
 }

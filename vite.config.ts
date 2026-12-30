@@ -1,46 +1,17 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
-import fs from "fs";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 
-const glbMimePlugin = (): Plugin => ({
-  name: "glb-mime-type-plugin",
-  configurePreviewServer(server) {
-    server.middlewares.use((req, res, next) => {
-      if (req.url && req.url.endsWith(".glb")) {
-        const filePath = path.join(__dirname, "dist", req.url.split("?")[0]);
-        if (fs.existsSync(filePath)) {
-          res.setHeader("Content-Type", "model/gltf-binary");
-          return fs.createReadStream(filePath).pipe(res);
-        }
-      }
-      next();
-    });
-  },
-  configureServer(server) {
-    server.middlewares.use((req, res, next) => {
-      if (req.url && req.url.endsWith(".glb")) {
-        const filePath = path.join(__dirname, "public", req.url.split("?")[0]);
-        if (fs.existsSync(filePath)) {
-          res.setHeader("Content-Type", "model/gltf-binary");
-          return fs.createReadStream(filePath).pipe(res);
-        }
-      }
-      next();
-    });
-  }
-});
-
 export default defineConfig({
-  assetsInclude: ["**/*.glb", "**/*.gltf"],
   plugins: [
     react(),
     tailwindcss(),
-    glbMimePlugin(),
     // Auto-compresses all images at production build time
     ViteImageOptimizer({
+      // Depth maps are data, not pictures: lossy compression would ruin the cut-out edges.
+      exclude: /^depth-map\d\.webp$/, // matched against the file name only
       jpg:  { quality: 80 },
       jpeg: { quality: 80 },
       png:  { quality: 80 },

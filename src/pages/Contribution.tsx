@@ -1,237 +1,171 @@
-import { useRef } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useLang } from "@/contexts/LanguageContext";
-import { Leaf, Wind, TreePine, ArrowRight, ArrowLeft, Award, Handshake, Target } from "lucide-react";
+import FilmVideo from "@/components/home/FilmVideo";
+import { CountUp, MaskText, ScrollExpand } from "@/components/home/Cinematic";
+import { EVENTS, PHOTOS, pick } from "@/components/mediaHelpers";
+import { ClosingScene } from "@/components/product/ProductParts";
 import SEO from "@/components/SEO";
-import {
-  getOrgSchema,
-  getWebPageSchema,
-  getBreadcrumbSchema
-} from "@/lib/schema";
-import { BlurDivider } from "@/components/ui/blur-divider";
+import { getOrgSchema, getWebPageSchema, getBreadcrumbSchema } from "@/lib/schema";
+
+type Impact = { value: string; label: string; desc: string };
+
+/** Real clip behind each impact figure, in the order of the figures. */
+const IMPACT_CLIPS = ["charging", "container", "sugarcane"] as const;
+
+/** Real photo beside each initiative, in the order of the initiatives. Captions come from the gallery. */
+const ALL_PHOTOS = [...PHOTOS, ...EVENTS.flatMap((e) => e.photos)];
+const INITIATIVE_PHOTOS = [
+  "/images/linkedin/breathe-event-minister.jpg",
+  "/images/grabber.webp",
+  "/images/linkedin/consignment-transit.jpg",
+].map((src) => ALL_PHOTOS.find((p) => p.src === src)!);
+
+/** The figures pass by one at a time while the footage beside them stays put and changes. */
+function Impacts({ items }: { items: Impact[] }) {
+  const { t } = useLang();
+  const captions = t.home.real.clips;
+  const [active, setActive] = useState(0);
+  const rows = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.index))),
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    rows.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const clip = (i: number, off = false) => (
+    <FilmVideo name={`real/${IMPACT_CLIPS[i]}`} poster={`real/${IMPACT_CLIPS[i]}`} paused={off} alt={captions[IMPACT_CLIPS[i]]} />
+  );
+
+  return (
+    <section className="border-t border-border bg-white">
+      <div className="container mx-auto grid grid-cols-1 px-4 py-14 md:px-8 md:py-20 lg:grid-cols-2 lg:gap-16 lg:py-0">
+        <ol className="space-y-14 lg:space-y-0">
+          {items.map((item, i) => (
+            <li
+              key={item.label}
+              ref={(el) => { rows.current[i] = el; }}
+              data-index={i}
+              className={`flex flex-col justify-center transition-opacity duration-500 lg:min-h-[80vh] ${active === i ? "" : "lg:opacity-30"}`}
+            >
+              <div className="lg:hidden">
+                <div className="relative mb-2 aspect-video overflow-hidden rounded-2xl bg-muted">{clip(i)}</div>
+                <p className="mb-5 text-sm text-muted-foreground">{captions[IMPACT_CLIPS[i]]}</p>
+              </div>
+              <h2>
+                <span className="block font-display text-6xl font-semibold leading-none tracking-tight tabular-nums text-foreground md:text-8xl xl:text-9xl"><CountUp value={item.value} /></span>
+                <span className="mt-4 block font-display text-2xl font-semibold tracking-tight text-primary md:text-3xl">{item.label}</span>
+              </h2>
+              <p className="mt-3 max-w-[42ch] text-base leading-relaxed text-muted-foreground md:text-lg">{item.desc}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="max-lg:hidden">
+          <div className="sticky top-0 flex h-screen flex-col justify-center pt-16">
+            <div className="relative h-[68vh] overflow-hidden rounded-3xl bg-muted">
+              {items.map((item, i) => (
+                <div key={item.label} aria-hidden={active !== i} className={`absolute inset-0 transition-opacity duration-700 ${active === i ? "opacity-100" : "opacity-0"}`}>
+                  {clip(i, active !== i)}
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">{captions[IMPACT_CLIPS[active]]}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Contribution() {
   const { t, lang } = useLang();
+  const { texts, impacts, initiatives, stats, metaTitle, metaDescription } = t.contributionPage;
+  const title = `${texts.heroTitlePre}${texts.heroTitleHighlight}${texts.heroTitlePost}`.replace(/[.।]$/, "");
 
-  const impactIcons = [Leaf, Wind, TreePine];
-  const impacts = t.contributionPage.impacts.map((imp, i) => ({
-    ...imp,
-    icon: impactIcons[i] || Leaf,
-  }));
-
-  const initiativeIcons = [Target, Handshake, Award];
-  const initiatives = t.contributionPage.initiatives.map((init, i) => ({
-    ...init,
-    icon: initiativeIcons[i] || Target,
-  }));
-
-  const texts = t.contributionPage.texts;
-
-  const statIcons = [Leaf, TreePine, Target];
-  const stats = t.contributionPage.stats.map((s, i) => ({
-    ...s,
-    icon: statIcons[i] || Leaf,
-  }));
-
-
-  const contribMetaTitle = (t.contributionPage as any).metaTitle || "Environmental & ESG Contribution | AutoNxt Electric Tractors";
-  const contribMetaDesc = (t.contributionPage as any).metaDescription || "Discover the ESG impact, carbon footprint reduction, and environmental contributions of AutoNxt electric tractors.";
-
-  const contributionSchemas = [
+  const schema = [
     getOrgSchema(),
-    getWebPageSchema("/contribution", contribMetaTitle, contribMetaDesc, "WebPage", "https://www.autonxt.in/#organization", lang),
+    getWebPageSchema("/contribution", metaTitle, metaDescription, "WebPage", "https://www.autonxt.in/#organization", lang),
     getBreadcrumbSchema("/contribution", [
       { name: t.nav.home, path: "/" },
-      { name: t.nav.contribution || "Contribution", path: "/contribution" }
-    ])
+      { name: t.nav.contribution || "Contribution", path: "/contribution" },
+    ]),
   ];
 
   return (
-    <div className="w-full min-h-screen bg-background">
-      <SEO 
-        title={contribMetaTitle} 
-        description={contribMetaDesc} 
-        url="/contribution"
-        schema={contributionSchemas}
-      />
+    <div className="min-h-screen w-full bg-background">
+      <SEO title={metaTitle} description={metaDescription} url="/contribution" schema={schema} />
 
       {/* ── HERO ── */}
-      <section className="bg-background relative overflow-hidden pt-10 pb-0 md:pt-14 lg:pt-[18px] lg:h-[93.75vh] flex items-center">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,hsl(134,72%,30%,0.10),transparent_50%)] pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_40%,hsl(214,65%,32%,0.09),transparent_50%)] pointer-events-none" />
-        <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
-          style={{ backgroundImage: "linear-gradient(hsl(0,0%,0%) 1px,transparent 1px),linear-gradient(90deg,hsl(0,0%,0%) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[0.5cm] lg:gap-9 items-end lg:items-start">
-            <div className="pt-8 lg:pt-0 pb-0 lg:pb-0">
-              <motion.div
-                className="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/25 rounded-full px-4 py-1.5 mb-6"
-                initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-emerald-400 text-xs font-bold uppercase tracking-widest">{texts.contribBadge}</span>
-              </motion.div>
-              <motion.h1
-                className="font-display text-[1.55rem] sm:text-[2.1rem] md:text-[2.5rem] lg:text-[2.9rem] xl:text-[3.2rem] font-bold text-foreground mb-6 leading-[1.08] tracking-tight"
-                initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
-              >
-                {texts.heroTitlePre}<span className="text-primary">{texts.heroTitleHighlight}</span>{texts.heroTitlePost}
-              </motion.h1>
-              <motion.p
-                className="text-muted-foreground text-[12px] sm:text-sm md:text-base font-bold max-w-lg leading-relaxed mb-0"
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.18 }}
-              >
-                {texts.heroDesc}
-              </motion.p>
-              {/* Fact cards — horizontal row below description (visible only on desktop) */}
-              <motion.div 
-                className="hidden lg:flex flex-row gap-2 mt-8 w-full"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.24 }}
-              >
-                {stats.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2.5 flex-1 py-1">
-                    <f.icon className="w-4 h-4 text-neutral-500 flex-shrink-0" strokeWidth={2} />
-                    <div className="min-w-0">
-                      <p className="text-[10px] text-neutral-500 uppercase font-bold tracking-wider leading-none truncate">{f.label}</p>
-                      <p className="text-sm sm:text-base font-bold text-black mt-1 leading-tight truncate">{f.value}</p>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-            <motion.div
-              className="relative pb-0 w-full z-10"
-              initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.7 }}
-            >
-              {/* Collage grid with merge gradients */}
-              <div className="relative w-full aspect-[1675/939] lg:aspect-auto lg:h-[420px]">
-                <div className="grid grid-cols-3 gap-2 h-full lg:h-[420px] w-full">
-                  <div className="col-span-2 row-span-2 rounded-xl lg:rounded-tl-2xl overflow-hidden relative">
-                    <img src="/images/contribution/hero.webp" alt="Green fields" width={700} height={500} fetchPriority="high" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="rounded-tr-xl lg:rounded-tr-2xl overflow-hidden relative">
-                    <img src="/images/contribution/sub1.webp" alt="Forest" width={400} height={250} className="w-full h-full object-cover" />
-                  </div>
-                  <div className="overflow-hidden relative rounded-br-xl lg:rounded-none">
-                    <img src="/images/contribution/sub2.webp" alt="Nature" width={400} height={250} className="w-full h-full object-cover" />
-                  </div>
+      <section className="pb-10 pt-24 md:pb-14 md:pt-32">
+        <div className="container mx-auto px-4 md:px-8">
+          <h1 className="max-w-5xl font-display text-5xl font-semibold leading-[1.02] tracking-tight text-foreground text-balance md:text-7xl lg:text-8xl">
+            <MaskText key={title} text={title} />
+          </h1>
+          <div className="mt-6 flex flex-col gap-8 md:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{texts.heroDesc}</p>
+            <dl className="flex flex-wrap gap-x-10 gap-y-4">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-muted-foreground">{s.label}</dt>
+                  <dd className="font-display text-2xl font-semibold tabular-nums text-foreground md:text-3xl">{s.value}</dd>
                 </div>
-                {/* Top gradient — blends image top edge into background */}
-                <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent pointer-events-none z-10" />
-              </div>
-              {/* Fact cards — horizontal row below image (hidden on desktop) */}
-              <div className="flex lg:hidden flex-row gap-2 mt-3 w-full">
-                {stats.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2.5 flex-1 py-1">
-                    <f.icon className="w-4 h-4 text-neutral-500 flex-shrink-0" strokeWidth={2} />
-                    <div className="min-w-0">
-                      <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider leading-none truncate">{f.label}</p>
-                      <p className="text-xs sm:text-sm font-bold text-foreground mt-1 leading-tight truncate">{f.value}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
+      <ScrollExpand className="aspect-[4/3] md:aspect-[2/1] lg:aspect-auto lg:h-[88vh]" media={<FilmVideo name="real/ind-biomass" poster="real/ind-biomass" eager alt={t.industryPage.clips.biomass} />}>
+        {null}
+      </ScrollExpand>
+      <p className="container mx-auto px-4 pb-10 pt-3 text-sm text-muted-foreground md:px-8 md:pb-14">{t.industryPage.clips.biomass}</p>
 
-      <BlurDivider />
+      <Impacts items={impacts} />
 
-      <div className="pb-10 md:pb-20">
-        <div className="container mx-auto px-4 md:px-6 pt-5 md:pt-8">
-
-          {/* Impact Numbers */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-12 md:mb-24">
-            {impacts.map((impact, i) => {
-              const ImpactIcon = impact.icon;
+      {/* ── INITIATIVES ── */}
+      <section className="border-t border-border bg-background py-14 md:py-24">
+        <div className="container mx-auto px-4 md:px-8">
+          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-5xl">
+            <MaskText key={texts.keyInitiatives} text={texts.keyInitiatives} />
+          </h2>
+          <ol className="mt-10 space-y-14 md:mt-16 md:space-y-24">
+            {initiatives.map((item, i) => {
+              const photo = INITIATIVE_PHOTOS[i];
               return (
-                <motion.div
-                  key={i}
-                  className="bg-card border border-border rounded-2xl p-4 md:p-6 text-center hover:border-primary/40 transition-colors"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
-                    <ImpactIcon className="w-5 h-5 md:w-6 md:h-6 text-primary" />
+                <li key={item.title} className="grid grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-12 lg:gap-20">
+                  <figure className={i % 2 ? "md:order-2" : ""}>
+                    <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted md:rounded-3xl">
+                      <img src={photo.src} alt="" width={photo.w} height={photo.h} loading="lazy" className="h-full w-full object-cover" />
+                    </div>
+                    <figcaption className="mt-3 text-sm text-muted-foreground">{pick(photo.text, lang)}</figcaption>
+                  </figure>
+                  <div>
+                    <p className="text-sm font-semibold text-primary">{item.badge}</p>
+                    <h3 className="mt-2 font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground text-balance md:text-4xl">{item.title}</h3>
+                    <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-muted-foreground md:text-lg">{item.desc}</p>
                   </div>
-                  <p className="font-display text-3xl md:text-4xl font-bold text-foreground mb-1.5">{impact.value}</p>
-                  <p className="font-semibold text-foreground mb-2 text-sm">{impact.label}</p>
-                  <p className="text-muted-foreground text-xs leading-relaxed">{impact.desc}</p>
-                </motion.div>
+                </li>
               );
             })}
-          </div>
-
-          {/* Key Initiatives */}
-          <div className="mb-10 md:mb-24">
-            <motion.h2
-              className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-8 md:mb-12 text-center"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              {texts.keyInitiatives}
-            </motion.h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
-              {initiatives.map((item, i) => {
-                const InitIcon = item.icon;
-                return (
-                  <motion.div
-                    key={i}
-                    className="bg-card border border-border rounded-2xl p-4 md:p-6 hover:border-primary/40 transition-colors group"
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                  >
-                    <div className="flex items-start justify-between mb-4 md:mb-6">
-                      <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <InitIcon className="w-5 h-5 md:w-6 md:h-6 text-primary" />
-                      </div>
-                      <span className="text-xs font-bold bg-primary/10 text-primary px-2.5 py-1 rounded-full border border-primary/20">{item.badge}</span>
-                    </div>
-                    <h3 className="font-display text-lg md:text-xl font-bold text-foreground mb-2">{item.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <BlurDivider />
-
-      {/* ── CTA ── */}
-      <section className="pt-6 pb-12 md:pt-10 md:pb-20 bg-neutral-100 border-t border-neutral-200 relative overflow-hidden">
-        <div className="container mx-auto px-4 md:px-8 text-center relative z-10 max-w-2xl">
-          <motion.div
-            className="max-w-xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="font-display text-2xl md:text-3xl lg:text-5xl font-bold text-neutral-900 mb-3">{texts.joinMovement}</h2>
-            <p className="text-neutral-500 text-sm md:text-lg max-w-xl mx-auto mb-6 md:mb-8">
-              {texts.joinDesc}
-            </p>
-            <Button asChild size="lg" className="bg-[#8B1A1A] hover:bg-[#7a1616] text-white font-semibold h-11 md:h-12 px-7 md:px-8 shadow-md">
-              <Link href="/book">
-                {texts.partnerBtn} <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </Button>
-          </motion.div>
+          </ol>
         </div>
       </section>
 
+      <ClosingScene
+        film="x55s2"
+        title={texts.joinMovement}
+        desc={texts.joinDesc}
+        action={
+          <Button asChild size="lg" className="h-12 px-7 font-semibold">
+            <Link href="/book">{texts.partnerBtn} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+          </Button>
+        }
+      />
     </div>
   );
 }

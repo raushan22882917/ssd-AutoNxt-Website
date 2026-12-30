@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useLang } from "@/contexts/LanguageContext";
@@ -10,29 +9,11 @@ import {
   getBreadcrumbSchema
 } from "@/lib/schema";
 import Breadcrumb from "@/components/Breadcrumb";
-import {
-  ArrowRight, ArrowLeft, CheckCircle2, Leaf, Building2, Hammer,
-  Shield, PlaneTakeoff, Factory, Zap, BatteryCharging, Clock,
-  Truck, Settings, Globe, Users,
-} from "lucide-react";
-
-const INDUSTRY_ICONS: Record<string, React.ElementType> = {
-  biomass: Leaf,
-  cement: Building2,
-  construction: Hammer,
-  defence: Shield,
-  airport: PlaneTakeoff,
-  metal: Factory
-};
-
-const APP_ICONS_MAP: Record<string, React.ElementType[]> = {
-  biomass: [Truck, Settings, Factory, Globe],
-  cement: [Truck, Factory],
-  construction: [Truck],
-  defence: [Truck],
-  airport: [Truck],
-  metal: [Truck]
-};
+import FilmVideo from "@/components/home/FilmVideo";
+import { MaskText } from "@/components/home/Cinematic";
+import IndustryClip, { isIndustry } from "@/components/IndustryClip";
+import { ClosingScene, productFilm } from "@/components/product/ProductParts";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const getFirstSentence = (text: string) => {
   if (!text) return "";
@@ -66,18 +47,11 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
     );
   }
 
-  const icon = INDUSTRY_ICONS[slug] || Leaf;
-  const appIcons = APP_ICONS_MAP[slug] || [Truck];
-  const applications = (industryFromT.applications || []).map((app, idx) => ({
-    ...app,
-    icon: appIcons[idx] || Truck
-  }));
-
-  const industry = {
-    ...industryFromT,
-    icon,
-    applications
-  };
+  const industry = industryFromT;
+  // Hindi, Marathi and Telugu put the industry before "ready to go electric in"
+  const ready = texts.readyToGoElectric.trim().replace(/\?$/, "");
+  const ctaTitle = lang === "en" ? `${ready} ${industry.title}?` : `${industry.title} ${ready}?`;
+  const clip = isIndustry(slug) ? slug : "biomass";
 
   const breadcrumbSchema = getBreadcrumbSchema(`/industry/${slug}`, [
     { name: t.nav.home || "Home", path: "/" },
@@ -102,220 +76,116 @@ export default function IndustryDetail({ params }: { params: { slug: string } })
       />
 
       {/* ── HEADER ── */}
-      <section className="bg-background relative overflow-hidden pt-20 pb-10 md:pt-28 md:pb-16 lg:pb-24">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,hsl(214,65%,32%,0.12),transparent_60%)] pointer-events-none" />
-        <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
-          style={{ backgroundImage: "linear-gradient(hsl(0,0%,0%) 1px,transparent 1px),linear-gradient(90deg,hsl(0,0%,0%) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
+      <section className="bg-background pb-14 pt-24 md:pb-20 md:pt-28">
+        <div className="container mx-auto px-4 md:px-8">
           <Breadcrumb
-            className="mb-6"
             items={[
-              { label: "Home", href: "/" },
-              { label: "Industry", href: "/industry" },
-              { label: industry.title }
+              { label: t.nav.home || "Home", href: "/" },
+              { label: t.nav.industry || "Industry", href: "/industry" },
+              { label: industry.title },
             ]}
           />
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <motion.div
-                className={`inline-flex items-center gap-1.5 ${industry.bg} bg-opacity-20 border border-border rounded-full px-3 py-1 mb-4`}
-                initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-              >
-                <industry.icon className="w-3 h-3 text-primary" />
-                <span className="text-foreground text-[10px] font-bold uppercase tracking-widest">{industry.badge}</span>
-              </motion.div>
-              <motion.h1
-                className="font-display text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-bold text-foreground mb-3 leading-tight"
-                initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
-              >
-                {industry.title}
-              </motion.h1>
-              <motion.p
-                className="text-primary font-bold text-sm md:text-base mb-4 leading-snug"
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.14 }}
-              >
-                {industry.tagline}
-              </motion.p>
-              <motion.p
-                className="text-muted-foreground text-sm md:text-base leading-relaxed"
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
-              >
-                {getFirstSentence(industry.desc)}
-              </motion.p>
+          <div className="mt-6 flex flex-col gap-5 md:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <h1 className="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground text-balance md:text-6xl lg:text-7xl">
+              <MaskText key={industry.title} text={industry.title} />
+            </h1>
+            <div className="max-w-md shrink-0 lg:w-[400px]">
+              <p className="text-lg font-medium leading-snug text-primary">{industry.tagline}</p>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{getFirstSentence(industry.desc)}</p>
             </div>
+          </div>
+          <div className="mt-8 md:mt-12">
+            <IndustryClip slug={clip} eager control className="aspect-video md:aspect-[2/1]" />
+          </div>
+        </div>
+      </section>
 
-            <motion.div 
-              className="lg:col-span-5 relative w-full"
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ delay: 0.22, duration: 0.6 }}
-            >
-              <div className="relative h-[200px] sm:h-[260px] lg:h-[380px] overflow-hidden rounded-2xl border border-border/40">
-                <img 
-                  src={industry.image ? (industry.image.includes("/images/industry/") ? industry.image.replace(/\.(webp|png)$/i, "-clean.webp") : industry.image) : ""} 
-                  alt={industry.title} 
-                  width={600}
-                  height={380}
-                  onError={(e) => {
-                    if (industry.image && e.currentTarget.src !== industry.image) {
-                      e.currentTarget.src = industry.image;
-                    }
-                  }}
-                  {...{ fetchpriority: "high" }}
-                  className="w-full h-full object-cover"
-                />
+      {/* ── STORY ── */}
+      <section className="border-t border-border bg-white py-14 md:py-24">
+        <div className="container mx-auto grid grid-cols-1 gap-12 px-4 md:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
+          <div className="space-y-10">
+            {[[texts.overview, industry.desc], [texts.challenge, industry.challenges], [texts.theAutoNxtSolution, industry.solution]].map(([title, text]) => (
+              <div key={title}>
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{title}</h2>
+                <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-muted-foreground md:text-lg">{text}</p>
               </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTIONS ── */}
-      <section className="py-12 md:py-20 bg-background">
-        <div className="container mx-auto px-4 md:px-8 max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
-            <div className="lg:col-span-2 space-y-8 md:space-y-12">
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="font-display text-xl md:text-2xl font-bold text-foreground mb-3">{texts.overview}</h2>
-                <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{industry.desc}</p>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="font-display text-xl md:text-2xl font-bold text-foreground mb-3">{texts.challenge}</h2>
-                <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{industry.challenges}</p>
-              </motion.div>
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="font-display text-xl md:text-2xl font-bold text-foreground mb-3">{texts.theAutoNxtSolution}</h2>
-                <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{industry.solution}</p>
-              </motion.div>
-
-              {/* Applications */}
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <h2 className="font-display text-xl md:text-2xl font-bold text-foreground mb-4">{texts.keyApplications}</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5">
-                  {industry.applications.map((app, i) => {
-                    const AppIcon = app.icon;
-                    return (
-                      <div key={i} className="bg-card border border-border rounded-xl p-4 md:p-6 hover:border-primary/20 transition-colors">
-                        <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
-                          <AppIcon className="w-4 h-4 text-primary" />
-                        </div>
-                        <h3 className="font-bold text-foreground text-sm md:text-base mb-1.5">{app.title}</h3>
-                        <p className="text-muted-foreground text-xs md:text-sm leading-relaxed">{app.desc}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Sidebar Benefits — not sticky on mobile */}
-            <div>
-              <motion.div
-                className="bg-card border border-border rounded-2xl p-5 md:p-8 lg:sticky lg:top-24"
-                initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-              >
-                <h3 className="font-display font-bold text-foreground text-base md:text-xl mb-4 md:mb-6">{texts.whyAutoNxt}</h3>
-                <ul className="space-y-3">
-                  {industry.benefits.map((b, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground text-xs md:text-sm leading-relaxed">{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── TECHNICAL SPECS ── */}
-      <section className="py-12 md:py-20 bg-muted/40 border-y border-border">
-        <div className="container mx-auto px-4 md:px-8 max-w-5xl">
-          <div className="text-center mb-8 md:mb-12">
-            <motion.h2 className="font-display text-2xl md:text-3xl font-bold text-foreground" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              {texts.builtFor} {industry.title}
-            </motion.h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-            {[
-              { icon: Zap, title: texts.electricMotor, desc: texts.torque0Rpm },
-              { icon: BatteryCharging, title: texts.batteryRange, desc: texts.perChargeDuty },
-              { icon: Clock, title: texts.chargeTime, desc: texts.acChargingStandard },
-              { icon: Users, title: texts.fleetSupport, desc: texts.remoteDiagnostics },
-            ].map((s, i) => {
-              const SpecIcon = s.icon;
-              return (
-                <motion.div
-                  key={i}
-                  className="bg-card border border-border rounded-xl p-3.5 md:p-5 text-center"
-                  initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                >
-                  <SpecIcon className="w-4 h-4 md:w-5 md:h-5 text-primary mx-auto mb-2" />
-                  <h3 className="font-bold text-foreground text-xs md:text-sm mb-1">{s.title}</h3>
-                  <p className="text-[10px] md:text-[11px] text-muted-foreground leading-relaxed">{s.desc}</p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── RECOMMENDED MODELS ── */}
-      <section className="py-12 md:py-20 bg-background">
-        <div className="container mx-auto px-4 md:px-8 max-w-5xl">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">{texts.recommendedModels}</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8 max-w-3xl mx-auto">
-            {industry.models.map((model, i) => (
-              <motion.div
-                key={i}
-                className="bg-card border border-border rounded-2xl overflow-hidden hover:shadow-lg transition-all group"
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-              >
-                <div className="bg-primary/5 p-4 md:p-6 flex justify-center h-36 md:h-44 items-center">
-                  <img src={model.img} alt={model.name} className="h-24 md:h-32 object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                </div>
-                <div className="p-4 md:p-6">
-                  <div className="flex justify-between items-start gap-3 mb-1.5">
-                    <h3 className="font-display font-bold text-foreground text-base md:text-lg">{model.name}</h3>
-                    <span className="bg-foreground text-background text-[10px] font-bold px-2 py-0.5 rounded shrink-0">{model.hp}</span>
-                  </div>
-                  <p className="text-muted-foreground text-xs leading-relaxed mb-3">{model.note}</p>
-                  <Button asChild size="sm" className="w-full">
-                    <Link href={`/product/${model.slug}`}>
-                      {texts.viewFullSpecs}
-                    </Link>
-                  </Button>
-                </div>
-              </motion.div>
             ))}
           </div>
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground">{texts.whyAutoNxt}</h2>
+            <ul className="mt-4">
+              {industry.benefits.map((b) => (
+                <li key={b} className="flex items-start gap-3 border-t border-border py-4 text-base leading-snug text-foreground">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" /> {b}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="py-12 md:py-20 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(0,72%,30%,0.5),transparent_65%)] pointer-events-none" />
-        <div className="container mx-auto px-4 md:px-8 text-center relative z-10 max-w-xl">
-          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">
-              {texts.readyToGoElectric} {industry.title}?
-            </h2>
-            <p className="text-white/70 text-sm md:text-base mb-6">
-              {texts.ctaDesc}
-            </p>
-            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/95 font-semibold h-11 md:h-12 px-7 md:px-8">
-              <Link href="/book">
-                {texts.bookConsultation} <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </Button>
-          </motion.div>
+      {/* ── APPLICATIONS ── */}
+      <section className="border-t border-border bg-background py-14 md:py-24">
+        <div className="container mx-auto px-4 md:px-8">
+          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-5xl">{texts.keyApplications}</h2>
+          <ul className={`mt-8 grid grid-cols-1 gap-x-10 md:mt-12 ${industry.applications.length > 1 ? "md:grid-cols-2" : ""}`}>
+            {industry.applications.map((app) => (
+              <li key={app.title} className="border-t border-foreground/15 py-6">
+                <h3 className="font-display text-xl font-semibold text-foreground md:text-2xl">{app.title}</h3>
+                <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-muted-foreground">{app.desc}</p>
+              </li>
+            ))}
+          </ul>
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
+            {[
+              [texts.electricMotor, texts.torque0Rpm],
+              [texts.batteryRange, texts.perChargeDuty],
+              [texts.chargeTime, texts.acChargingStandard],
+              [texts.fleetSupport, texts.remoteDiagnostics],
+            ].map(([title, desc]) => (
+              <div key={title} className="border-t border-foreground/15 pt-4">
+                <dt className="font-semibold text-foreground">{title}</dt>
+                <dd className="mt-1 text-sm leading-snug text-muted-foreground">{desc}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
+      {/* ── MODELS ── */}
+      <section className="border-t border-border bg-white py-14 md:py-24">
+        <div className="container mx-auto px-4 md:px-8">
+          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-5xl">{texts.recommendedModels}</h2>
+          <ul className="mt-8 space-y-12 md:mt-12">
+            {industry.models.map((model) => (
+              <li key={model.slug} className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12">
+                <div className="relative aspect-video overflow-hidden rounded-2xl bg-muted md:rounded-3xl">
+                  <FilmVideo name={productFilm(model.slug)} poster={productFilm(model.slug)} alt={model.name} />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-primary">{model.hp}</p>
+                  <h3 className="mt-1 font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">{model.name}</h3>
+                  <p className="mt-3 max-w-[45ch] text-base leading-relaxed text-muted-foreground">{model.note}</p>
+                  <Button asChild size="lg" variant="outline" className="mt-6 h-12 px-6 font-semibold">
+                    <Link href={`/product/${model.slug}`}>{texts.viewFullSpecs} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <ClosingScene
+        film="x55s2"
+        title={ctaTitle}
+        desc={texts.ctaDesc}
+        action={
+          <Button asChild size="lg" className="h-12 px-7 font-semibold">
+            <Link href="/book">{texts.bookConsultation} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+          </Button>
+        }
+      />
     </div>
   );
 }

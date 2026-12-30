@@ -26,6 +26,47 @@ export const en = {
     heroTitleHighlight: "For",
     heroTitle2: " Tomorrow.",
     heroDesc: "AutoNXT is India's leading electric tractor manufacturer, building AI-powered electric and autonomous tractors for agriculture and industrial applications. Explore zero-emission farming solutions, advanced battery technology, and book a demo today.",
+    real: {
+      tag: "Real footage",
+      title: "Filmed at work, on real sites",
+      desc: "These clips come from our own YouTube channel.",
+      channel: "Watch more on YouTube",
+      clips: {
+        bales: "X45H2 pulling a full load of straw bales out of a storage shed",
+        compost: "X45H2 working through a straw yard",
+        container: "X45H2 hauling a container trailer",
+        loader: "AutoNxt tractor with a front loader",
+        briquettes: "Loading biomass briquettes with a front loader",
+        grabber: "Lifting loose straw with a grabber loader",
+        sugarcane: "Hauling two trolleys of sugarcane",
+        tow: "AutoNxt 70 HP tractor towing a 57-tonne truck",
+        charging: "Plugging in the charger on an AutoNxt tractor",
+        lights: "X45H2 working at night in a dairy shed",
+        wheel: "Rear tyre of an AutoNxt tractor",
+      },
+    },
+    film: {
+      worksWith: "Works with these tractors",
+      parts: "{name} specifications",
+      inMotion: "{name} in motion",
+      watch: "See how it works",
+      pause: "Pause film",
+      play: "Play film",
+      tag: "How it works",
+      title: "From battery to wheels",
+      desc: "One charge, one motor, no engine. See it on real tractors.",
+      driveTitle: "Straight to the wheels",
+      driveDesc: "The motor turns the rear wheels through the transmission, with torque available from the first turn.",
+      note: "Real clips of AutoNxt tractors, and the AutoNxt dashboard.",
+      /** What a showcase film shows */
+      notes: {
+        own: "Real footage of AutoNxt machines at work.",
+        photo: "Real photo of the {name}.",
+        catcher: "Real footage of AutoNxt's pin-type 21 ft telescopic loader handling round bales, not the {name} itself.",
+        other: "Real footage of other AutoNxt tractors at work, not the {name} itself.",
+        range: "Films use real AutoNxt footage and photos. Where a model has not been filmed yet, other AutoNxt tractors are shown.",
+      },
+    },
     heroAutomation: {
       titlePart1: "India's Electric & Autonomous ",
       titleHighlight: "Tractor Manufacturer",
@@ -72,14 +113,14 @@ export const en = {
     viewGallery: "View Full Gallery",
     fieldBannerTag: "In the Field",
     fieldBannerTitle: "From Sunrise to Sunset.",
-    fieldBannerDesc: "One charge. All day. Every season. Autonxt is built for the rhythm of Indian farming.",
+    fieldBannerDesc: "Work through the day, charge overnight. A full charge gives about 6 to 7 hours of average work.",
     fieldBannerImage: "/sun.webp",
-    faqTitle: "Frequently Asked Questions",
+    faqTitle: "Questions buyers ask us",
     ctaTitle: "Ready to Go Electric?",
     ctaDesc: "Power your operations with zero emissions. From farms to factories, AutoNxt delivers.",
     ourStory: "Our Story",
-    faqSub: "Have a question? Find the answer.",
-    faqDesc: "Frequently asked questions about our electric tractors.",
+    faqAll: "See all 30 questions",
+    faqDesc: "Running cost, range, charging and price, with the figures for each model.",
     faqCategories: {
       all: "All",
       technical: "Technical Specifications",
@@ -90,29 +131,29 @@ export const en = {
     },
     faqs: [
       {
-        q: "What is an electric tractor?",
-        a: "An electric tractor is a battery-powered agricultural vehicle that uses electric motors instead of a traditional diesel engine. It delivers zero tailpipe emissions, instant torque, and runs on clean energy stored in rechargeable batteries."
+        q: "How much does it cost to run an electric tractor?",
+        a: "A 45 HP electric tractor uses about 5.5 kWh an hour, or ₹44 at ₹8 per unit. A similar diesel tractor uses about 3.5 litres an hour, or ₹350 at ₹100 per litre. These are estimates: your cost depends on the load, the work and your local prices.",
       },
       {
-        q: "How much does an electric tractor cost?",
-        a: "The cost of an electric tractor depends on model configuration, battery capacity, and government subsidies (like FAME-III). While the upfront purchase price is comparable to high-end diesel tractors, electric tractors cost up to 80% less to run, offering a fast return on investment."
+        q: "How far does it go on one charge?",
+        a: "With a rated load, the published range is 50 km for the X45H2, 60 km for the X45C2 and 80 km for the H55C2. Load, terrain, speed and implements change it.",
       },
       {
-        q: "Can electric tractors handle heavy farm work?",
-        a: "Yes. Electric motors deliver peak torque instantly at 0 RPM, giving them superior tilling, ploughing, and towing capacity. Our flagship X45H2 handles heavy haulage (up to 10 tons) and operates all standard Category-1 and 2 farm implements easily."
+        q: "How long does charging take?",
+        a: "On the X45C2, a full charge takes about 6 hours with the built-in 6.6 kW charger, and an optional 13.2 kW AC charger shortens this. The H55C2 can use optional 13.2 kW AC or 40 kW DC fast chargers.",
       },
       {
-        q: "How long does an electric tractor battery last?",
-        a: "AutoNXT tractors use premium Lithium Ferro Phosphate (LFP) batteries designed for 1500+ charge cycles, translating to a service life of 6 to 8 years. Our battery packs are backed by an industry-leading 6-year warranty for peace of mind."
+        q: "How long does the battery last?",
+        a: "Our LFP batteries are rated for 1,500 or more charge cycles. On the X45C2 and H55C2, the battery warranty is 5 years or 1,500 cycles, whichever comes first.",
       },
       {
-        q: "Is an electric tractor cheaper than diesel?",
-        a: "Yes, significantly. A diesel tractor costs ₹250–400/hour to run, whereas an AutoNXT electric tractor consumes only ₹12–44/hour of electricity. Over a typical year, this slashes fuel and drivetrain maintenance costs by ₹1.5 to ₹2.5 Lakhs."
+        q: "Can it handle heavy work?",
+        a: "Yes. An electric motor gives strong pulling force from a standstill. Our tractors haul sugarcane trolleys and container trailers, load biomass, and deliver about 33 HP at the PTO for rotavators and balers.",
       },
       {
-        q: "Which electric tractor is best for Indian farms?",
-        a: "It depends on farm size: the H55C2 (55HP equivalent) is ideal for heavy-duty tilling and industrial operations; the X45C2 (45HP equivalent) is ideal for medium-to-heavy commercial farming; and the X45H2 (45HP equivalent) is built for heavy-duty tilling and industrial hauling."
-      }
+        q: "What does it cost, and is there a subsidy?",
+        a: "The price depends on the model, battery and attachments. Subsidies differ by state, and Maharashtra's EV policy includes electric tractors. Call +91 9067404606 or write to sales@autonxt.in for a quote and what applies in your state.",
+      },
     ],
     techTag: "Proprietary Technology",
     techHeading: "Built from the Ground Up.",
@@ -120,25 +161,25 @@ export const en = {
       {
         label: "Motor",
         title: "32 kW Electric Motor",
-        subtitle: "High-Efficiency Drive System",
-        desc: "The X45H2 is powered by a high-efficiency 32 kW electric motor designed for maximum torque and precision. It ensures smooth and powerful performance, making it ideal for heavy-duty agricultural tasks.",
+        subtitle: "About 45 HP",
+        desc: "The X45H2 runs on a 32 kW electric motor. It pulls strongly from a standstill, so it can start with a loaded trolley and drive implements such as rotavators and balers.",
         specs: [
-          { label: "Power Output", value: "32 kW" },
-          { label: "Torque", value: "Max Torque" },
-          { label: "Performance", value: "Precision" },
-          { label: "Application", value: "Heavy-Duty" },
+          { label: "Motor power", value: "32 kW" },
+          { label: "Motor type", value: "PMSM" },
+          { label: "PTO power", value: "33 HP" },
+          { label: "Similar to", value: "45 HP diesel" },
         ],
       },
       {
         label: "Battery",
         title: "38.4 kWh Battery Pack",
-        subtitle: "High-Capacity Energy System",
-        desc: "Equipped with a 38.4 kWh high-capacity battery, the X45H2 provides 10 hours / 10 Acres of continuous operation. Optimized for fast charging and extended lifespan, ensuring reliability in the field.",
+        subtitle: "Lithium iron phosphate (LFP)",
+        desc: "The X45H2 carries a 38.4 kWh LFP battery. At about 5.5 kWh an hour, a full charge gives around 6 to 7 hours of average work. Heavier loads use it faster.",
         specs: [
           { label: "Capacity", value: "38.4 kWh" },
-          { label: "Runtime", value: "10 hrs" },
-          { label: "Charging", value: "Fast Charge" },
-          { label: "Lifespan", value: "Extended" },
+          { label: "Work per charge", value: "6 to 7 hrs" },
+          { label: "Range, rated load", value: "50 km" },
+          { label: "Charge cycles", value: "1,500+" },
         ],
       },
     ],
@@ -172,10 +213,10 @@ export const en = {
       },
     ],
     stats: [
-      { label: "Orders Placed", value: "270+", sub: "Tractors delivered across industries" },
-      { label: "Happy Industry", value: "8", sub: "Industries trusting our solutions" },
-      { label: "Trees Saved", value: "70,650+", sub: "Global CO₂ reduction across all tractors" },
-      { label: "Cost Saved", value: "₹30Cr", sub: "Operational cost reduction" },
+      { label: "Orders placed", value: "270+", sub: "For farms and industry" },
+      { label: "Industries", value: "6", sub: "Biomass, cement, construction, defence, airports and metal" },
+      { label: "Less CO₂ an hour", value: "5 kg", sub: "Estimate for a 45 HP tractor against diesel, using India's grid" },
+      { label: "Lower energy cost an hour", value: "₹300", sub: "Estimate at ₹8 per unit and ₹100 per litre of diesel" },
     ],
     trustedBy: "Trusted by India's Leading Organisations",
     partners: [
@@ -245,8 +286,6 @@ export const en = {
       "Haulage, Tiller, Reaper & Water Wash",
       "X45H2 उत्पाद विवरण — हिंदी में",
     ],
-    readyToElectric: "Ready to Go Electric?",
-    readyToElectricDesc: "Join 5,000+ Indian farmers who have switched to Autonxt. Reserve your tractor today.",
     liveTag: "LIVE",
     visitingPass: {
       connectTag: "Visit & Connect",
@@ -278,14 +317,16 @@ export const en = {
       getItOn: "Get it on",
     },
     whyAutoNXT: {
-      title: "Why are farmers switching to electric tractors?",
+      tag: "Why go electric",
+      title: "Why choose an electric tractor?",
+      desc: "What changes in daily work when the engine is replaced by a motor and a battery.",
       bullets: [
-        { title: "Lower Running Costs", desc: "Save up to 80% on fuel bills by shifting from diesel to electricity." },
-        { title: "Less Maintenance", desc: "70% fewer moving parts means no engine oil, filter changes, or piston wear." },
-        { title: "Zero Diesel Dependency", desc: "Shield your farm operations from volatile and rising fossil fuel prices." },
-        { title: "Quiet Operation", desc: "Whisper-quiet electric motors reduce driver fatigue and noise pollution." },
-        { title: "High Instant Torque", desc: "Peak torque available from 0 RPM provides superior tilling and towing power." }
-      ]
+        { title: "Lower running costs", desc: "About ₹44 of electricity an hour, against about ₹350 of diesel. This is an estimate at ₹8 per unit and ₹100 per litre." },
+        { title: "Less maintenance", desc: "An electric motor has no engine oil, fuel filters or pistons to service." },
+        { title: "No diesel to buy", desc: "Your energy cost no longer moves with diesel prices." },
+        { title: "Quieter work", desc: "An electric motor is quieter than a diesel engine, which is easier on the driver." },
+        { title: "Strong from a standstill", desc: "Pulling force is there from the first turn, which helps with loaded trolleys and tilling." },
+      ],
     }
   },
   // Gallery
@@ -321,6 +362,14 @@ export const en = {
     heroHighlight: "revolutionize",
     heroTitle2: "the way we farm.",
     heroDesc: "We started as a small team of engineers passionate about creating a better future — working on ideas with large, long-lasting impact on society. Today AutoNxt stands at the forefront of India's electric agriculture revolution.",
+    film: {
+      then: "An early AutoNxt tractor on the road, 2018",
+      now: "Our tractors at work today",
+      demo: "Obstacle detection demo, 2018",
+      haul: "Hauling an 18-tonne trolley over a highway bridge, 2022",
+      selfDriving: "Testing self-driving and obstacle avoidance, 2023",
+    },
+    hq: "Thane, Maharashtra",
     missionTag: "Our Mission",
     missionTitle: "Empowering farmers. Protecting our planet.",
     missionDesc: "To revolutionize farming by providing sustainable, efficient, and powerful electric tractors that empower farmers while protecting our environment.",
@@ -388,6 +437,42 @@ export const en = {
     desc: "Experience the AutoNxt X45H2 electric tractor firsthand. Fill in your details and our team will get in touch.",
   },
   // News
+  // News, Blog and EV Blog; the stories are in src/data/articles.ts
+  articles: {
+    by: "By",
+    opens: "opens the publisher's site",
+    search: "Search stories",
+    filter: "Filter by topic",
+    none: "No stories match",
+    reset: "Show all stories",
+    guides: "Our guides",
+    stories: "Interviews and stories",
+    write: "Write to us",
+    evAll: "Policy, technology and market",
+    demo: "See an electric tractor at work on your own site",
+    topics: {
+      all: "All",
+      award: "Awards",
+      product: "Products",
+      company: "Company",
+      industry: "Industry",
+      event: "Events",
+      milestone: "Milestones",
+      funding: "Funding",
+      interview: "Interviews",
+      story: "Stories",
+      technology: "Technology",
+      market: "Market",
+      policy: "Policy",
+      sustainability: "Sustainability",
+      battery: "Batteries",
+    },
+    facts: {
+      registered: "electric tractors registered in India from January to October 2026, up from 219 in all of 2025. Source:",
+      target: "of new farm vehicles, such as tractors and harvesters, should be electric in Maharashtra by 2030. Source:",
+      incentive: "of the base price back as a purchase incentive in Maharashtra, within set limits. Source:",
+    },
+  },
   news: {
     metaTitle: "AutoNxt News & Press Releases | Electric Tractor Updates",
     metaDescription: "Stay up to date with the latest news, announcements, and media coverage from AutoNxt Automation.",
@@ -592,6 +677,11 @@ export const en = {
       responseVal: "< 24 Hrs"
     },
     form: {
+      anyModel: "Any model",
+      whichModel: "Which tractor would you like to see?",
+      sentTitle: "Request received",
+      another: "Send another request",
+      failed: "We could not send your request. Please try again or call us:",
       send: "Request a Demo",
       desc: "Share your details and requirement. Our sales team will call you within 24 hours.",
       name: "Full Name",
@@ -664,8 +754,7 @@ export const en = {
         badgeColor: "bg-primary",
         tagline: "India's Most Powerful Electric Tractor",
         desc: "The X45H2 is AutoNxt's flagship agricultural and industrial electric tractor. Built for heavy-duty operations across large farms, sugar mills, cement plants, and construction sites — it delivers 45HP of instant electric torque, a 10 Hour / 10 Acres runtime, and zero direct emissions. India's iCAT-certified electric tractor, now commercially available across India.",
-        image: "/3dmodel/x45h2.glb",
-        glbSrc: "/3dmodel/x45h2.glb",
+        image: "/images/products/models/x45h2.webp",
         status: "available",
         specs: [
           { label: "Power", value: "32 kW (45HP Equivalent)" },
@@ -717,7 +806,7 @@ export const en = {
           "India's iCAT-certified electric tractor",
           "First commercial delivery: Jaywant Sugars Ltd., Karad (March 2024)",
           "Available now — production units ready to deliver",
-          "Eligible for FAME-III and state EV subsidies",
+          "State EV subsidies may apply, depending on your state",
           "6-year comprehensive warranty",
           "Made in India — Thane, Maharashtra",
         ],
@@ -729,8 +818,7 @@ export const en = {
         badgeColor: "bg-accent",
         tagline: "High-Performance Electric Power for Demanding Agricultural & Industrial Operations",
         desc: "The H55C2 brings AutoNxt's most powerful zero-emission electric drivetrain to large-scale agriculture and industrial operations. With a 45 kW PMSM motor and 63.89 kwh LFP liquid-cooled battery, it delivers 410 NM of torque and an 80 km range with rated load. Built for India's most demanding farming and industrial environments.",
-        image: "/3dmodel/h55c2.glb",
-        glbSrc: "/3dmodel/h55c2.glb",
+        image: "/images/products/models/h55c2.webp",
         status: "available",
         specs: [
           { label: "Motor Power", value: "45 kW (55 HP Equivalent)" },
@@ -803,8 +891,7 @@ export const en = {
         badgeColor: "bg-emerald-700",
         tagline: "Commercial Grade High-Efficiency Electric Tractor",
         desc: "The X45C2 is AutoNxt's high-efficiency agricultural and industrial electric tractor. Engineered for commercial farming and medium-duty industrial tasks, it features a 32 kW PMSM motor, a 38.4 kWh LFP battery pack, and a 60 km range on rated load. Built for demanding environments with zero direct emissions.",
-        image: "/3dmodel/x45.glb",
-        glbSrc: "/3dmodel/x45.glb",
+        image: "/images/products/models/x45c2.webp",
         status: "available",
         specs: [
           { label: "Motor Power", value: "32 kW (45 HP)" },
@@ -893,6 +980,16 @@ export const en = {
       ctaDesc: "Our platform is infinitely adaptable. Talk to our solutions team to explore a custom industrial partnership.",
       talkToUs: "Talk to Us",
     },
+    /** What the clip on each industry really shows */
+    clips: {
+      hero: "AutoNxt tractors hauling, loading and towing at real sites",
+      biomass: "Lifting straw, loading briquettes and moving bales at biomass sites",
+      cement: "Front loader filling a truck and moving loose briquettes",
+      construction: "Front loader digging soil, then an X45H2 climbing a slope with a loaded trolley",
+      defence: "AutoNxt 70 HP tractor towing a 57-tonne truck",
+      airport: "X45H2 pulling a container trailer on a paved road",
+      metal: "Loader tractor carrying bags through an industrial yard",
+    },
     industries: [
       {
         title: "Biomass",
@@ -901,7 +998,7 @@ export const en = {
         desc: "Revolutionise biomass collection, processing, and transportation with zero emissions and low operating costs for a greener future.",
         detail: "AutoNxt Electric Tractors redefine efficiency in biomass operations. Designed for biomass collection, processing, and transportation, our tractors deliver reliability and sustainability in every cycle.",
         bg: "bg-lime-700",
-        img: "/images/doubletrolleysidedroneview.webp",
+        img: "/images/film/real/ind-biomass.webp",
       },
       {
         title: "Cement Manufacturing",
@@ -910,7 +1007,7 @@ export const en = {
         desc: "Optimise material handling, transportation, and site maintenance in cement plants — reducing downtime and enhancing productivity.",
         detail: "Experience the power of AutoNxt Electric Tractors in cement manufacturing. Our tractors optimise material handling, transportation, and site maintenance with zero emissions and advanced features.",
         bg: "bg-orange-700",
-        img: "/images/cement_industry.webp",
+        img: "/images/film/real/ind-cement.webp",
       },
       {
         title: "Construction Industry",
@@ -919,7 +1016,7 @@ export const en = {
         desc: "Unmatched versatility and power for site preparation, material handling, and equipment transportation — greener construction ahead.",
         detail: "AutoNxt Electric Tractors are the future of construction. With unmatched versatility and power, they excel in site preparation, material handling, and equipment transportation.",
         bg: "bg-yellow-700",
-        img: "/images/construction_industry.webp",
+        img: "/images/film/real/ind-construction.webp",
       },
       {
         title: "Defence",
@@ -928,7 +1025,7 @@ export const en = {
         desc: "Superior performance and rugged durability for military logistics, base maintenance, and all-terrain operations with remote operation options.",
         detail: "AutoNxt Electric Tractors offer superior performance and rugged durability for defence applications. From logistics support to base maintenance, they excel in the most demanding military environments.",
         bg: "bg-slate-700",
-        img: "/images/implements.webp",
+        img: "/images/film/real/tow.webp",
       },
       {
         title: "Airport Operations",
@@ -937,7 +1034,7 @@ export const en = {
         desc: "From baggage handling to runway maintenance — zero-emission, autonomous-ready tractors for smoother, greener airport operations.",
         detail: "AutoNxt Electric Tractors redefine airport operations. From baggage handling to runway maintenance, our tractors offer zero emissions and advanced autonomous navigation features.",
         bg: "bg-sky-700",
-        img: "/images/facility/garage-entry.webp",
+        img: "/images/film/real/container.webp",
       },
       {
         title: "Metal Manufacturing",
@@ -946,7 +1043,7 @@ export const en = {
         desc: "From material handling to logistics, our tractors streamline metal manufacturing operations while minimising environmental impact.",
         detail: "AutoNxt Electric Tractors redefine efficiency in metal manufacturing. From material handling to logistics, our tractors streamline operations while minimising environmental impact.",
         bg: "bg-slate-600",
-        img: "/images/videos/loaders-grabbers-thumbnail.webp",
+        img: "/images/film/real/ind-metal.webp",
       },
     ],
     tractors: [
@@ -968,7 +1065,7 @@ export const en = {
         tagColor: "bg-emerald-500",
       },
       {
-        img: "/images/products/h55c2.webp",
+        img: "/images/products/models/h55c2.webp",
         name: "AutoNxt H55C2",
         slug: "h55c2",
         hp: "55HP Equivalent",
@@ -1038,7 +1135,7 @@ export const en = {
         tagline: "Zero-Emission Biomass Collection & Processing",
         desc: "India generates over 500 million tonnes of agricultural biomass annually. AutoNxt electric tractors are purpose-engineered for the unique demands of biomass collection, baling, transportation, and processing — delivering higher uptime, lower per-tonne cost, and zero exhaust emissions inside storage and processing facilities.",
         bg: "bg-lime-700",
-        image: "/images/doubletrolleysidedroneview.webp",
+        image: "/images/film/real/ind-biomass.webp",
         applications: [
           {
             title: "Biomass Haulage",
@@ -1069,7 +1166,7 @@ export const en = {
         solution: "AutoNxt X45H2 delivers 45HP of instant electric torque with zero exhaust emissions, making it safe inside biomass processing facilities. With 10 Hours of runtime and a 4-hour charge cycle, facilities can run two shifts with a single tractor using overnight charging.",
         models: [
           { name: "AutoNxt X45H2", hp: "45 HP", img: "/images/products/x45h2.webp", note: "Primary choice for biomass haulage and baling", slug: "x45h2" },
-          { name: "AutoNxt H55C2", hp: "55 HP", img: "/images/products/h55c2.webp", note: "High-performance choice for heavy biomass collection and industrial operations", slug: "h55c2" },
+          { name: "AutoNxt H55C2", hp: "55 HP", img: "/images/products/models/h55c2.webp", note: "High-performance choice for heavy biomass collection and industrial operations", slug: "h55c2" },
         ],
       },
       cement: {
@@ -1078,7 +1175,7 @@ export const en = {
         tagline: "Cleaner, Quieter Cement Plant Operations",
         desc: "Cement plants are dust-heavy, noise-intensive, and fuel-dependent environments. AutoNxt electric tractors transform internal logistics — from raw material handling to clinker transportation — reducing operational emissions and dramatically cutting fuel costs at scale.",
         bg: "bg-orange-700",
-        image: "/images/cement_industry.webp",
+        image: "/images/film/real/ind-cement.webp",
         applications: [
           {
             title: "Raw Material Logistics",
@@ -1109,7 +1206,7 @@ export const en = {
         tagline: "Sustainable Power for India's Building Boom",
         desc: "India's construction sector adds millions of square metres of floor space every year. AutoNxt electric tractors bring zero-emission, high-torque performance to site preparation, material transport, and equipment positioning — reducing a site's carbon footprint while cutting fuel costs.",
         bg: "bg-yellow-700",
-        image: "/images/construction_industry.webp",
+        image: "/images/film/real/ind-construction.webp",
         applications: [
           {
             title: "Material Haulage",
@@ -1135,7 +1232,7 @@ export const en = {
         tagline: "Silent. Rugged. Mission-Ready.",
         desc: "Defence and paramilitary operations demand equipment that is reliable under pressure, operable in austere environments, and increasingly — low acoustic and thermal signature. AutoNxt electric tractors are engineered for base logistics, airfield support, and all-terrain utility with remote operation capability on the roadmap.",
         bg: "bg-slate-700",
-        image: "/images/implements.webp",
+        image: "/images/film/real/tow.webp",
         applications: [
           {
             title: "Base Logistics",
@@ -1161,7 +1258,7 @@ export const en = {
         tagline: "Greener Ground Operations for Indian Airports",
         desc: "Airports are under intense pressure to reduce ground-level emissions. AutoNxt electric tractors are ideal for airside baggage handling, runway maintenance, cargo movement, and perimeter operations — replacing diesel vehicles that contribute to poor air quality in sensitive terminal environments.",
         bg: "bg-sky-700",
-        image: "/images/facility/garage-entry.webp",
+        image: "/images/film/real/container.webp",
         applications: [
           {
             title: "Baggage & Cargo Towing",
@@ -1187,7 +1284,7 @@ export const en = {
         tagline: "Heavy-Duty Electric Logistics for Metal Plants",
         desc: "Metal manufacturing facilities — from steel mills to aluminium smelters and metal fabrication plants — require intensive internal logistics. AutoNxt electric tractors handle heavy material haulage with high sustained torque, while eliminating diesel exhaust fumes in enclosed factory environments where worker health is paramount.",
         bg: "bg-slate-600",
-        image: "/images/videos/loaders-grabbers-thumbnail.webp",
+        image: "/images/film/real/ind-metal.webp",
         applications: [
           {
             title: "Coil & Sheet Haulage",
@@ -1212,6 +1309,7 @@ export const en = {
   // Careers Page
   careersPage: {
     texts: {
+      sendCv: "Send your CV to {email} with the role in the subject line",
       careersBadge: "Careers at AutoNxt",
       heroTitle1: "Build the ",
       heroTitleHighlight: "Future",
@@ -1234,10 +1332,10 @@ export const en = {
       sendOpenApp: "Send Open Application",
     },
     perks: [
-      { title: "Mission-Driven Work", desc: "Help decarbonise Indian agriculture — every product you build has real environmental impact.", color: "text-primary", bg: "bg-primary/10", border: "border-primary/20" },
-      { title: "Startup Velocity", desc: "Flat structure, fast decisions, and the opportunity to own significant technical and business challenges from day one.", color: "text-accent", bg: "bg-accent/10", border: "border-accent/20" },
-      { title: "Deep Field Exposure", desc: "Our engineers regularly visit farms across Maharashtra, Punjab, and Andhra Pradesh — you'll understand the problem you're solving.", color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200" },
-      { title: "Equity & Growth", desc: "Competitive compensation, ESOPs for key roles, and a clear growth path as AutoNxt scales nationally.", color: "text-rose-600", bg: "bg-rose-50", border: "border-rose-200" },
+      { title: "Mission-Driven Work", desc: "Help decarbonise Indian agriculture — every product you build has real environmental impact." },
+      { title: "Startup Velocity", desc: "Flat structure, fast decisions, and the opportunity to own significant technical and business challenges from day one." },
+      { title: "Deep Field Exposure", desc: "Our engineers regularly visit farms across Maharashtra, Punjab, and Andhra Pradesh — you'll understand the problem you're solving." },
+      { title: "Equity & Growth", desc: "Competitive compensation, ESOPs for key roles, and a clear growth path as AutoNxt scales nationally." },
     ],
     roles: [
       {
@@ -1286,59 +1384,50 @@ export const en = {
   },
   // Contribution Page
   contributionPage: {
-    metaTitle: "Environmental & ESG Contribution | AutoNxt Electric Tractors",
-    metaDescription: "Discover the ESG impact, carbon footprint reduction, and environmental contributions of AutoNxt electric tractors.",
+    metaTitle: "Our Contribution to Cleaner Work | AutoNxt Electric Tractors",
+    metaDescription: "How AutoNxt electric tractors cut diesel smoke and CO₂ in haulage and biomass work, with the assumptions behind each figure.",
     texts: {
       contribBadge: "Our Contribution",
       heroTitlePre: "Built for ",
       heroTitleHighlight: "Bharat.",
       heroTitlePost: " Built for the Planet.",
-      heroDesc: "Autonxt is more than an automaker. We are India's commitment to cleaner air, greener cities, and a sovereign electric future.",
+      heroDesc: "Our electric tractors take over work that usually burns diesel, from hauling sugarcane to loading biomass. Here is what that changes, and how we worked it out.",
       co2Label: "CO₂ Offset",
       treesLabel: "Trees Equiv.",
       initiativesLabel: "Initiatives",
-      keyInitiatives: "Key Initiatives",
+      keyInitiatives: "Where we contribute",
       ourJourney: "Our Journey",
       joinMovement: "Join the Movement",
       joinDesc: "Partner with Autonxt to accelerate India's clean energy transition. Together, we drive change.",
       partnerBtn: "Partner With Us",
     },
     impacts: [
-      { value: "1,500+", label: "Tons CO₂ Offset", desc: "Lifetime carbon emissions prevented by Autonxt EVs on Indian roads." },
-      { value: "270+", label: "Vehicles Electrified", desc: "Petrol and diesel vehicles replaced by clean Autonxt electric alternatives." },
-      { value: "70,650+", label: "Trees Equivalent", desc: "Environmental benefit equivalent in carbon sequestration per year." },
+      { value: "0", label: "Exhaust fumes", desc: "An electric tractor has no engine exhaust, so there is no diesel smoke around the driver or inside a shed." },
+      { value: "5 kg", label: "Less CO₂ for each hour of work", desc: "A 45 HP diesel tractor burns about 3.5 litres an hour, or about 9.4 kg of CO₂. An electric one uses about 5.5 kWh, or about 4 kg from India's grid. This is an estimate and varies with the load." },
+      { value: "270+", label: "Orders placed", desc: "Orders for AutoNxt tractors across farming and industry." },
     ],
     initiatives: [
       {
-        title: "Project Swachh Gati",
-        desc: "Our flagship initiative to electrify 50,000 public transit vehicles by 2028 in partnership with 15 state governments.",
-        badge: "Active",
+        title: "Taking electric tractors to Delhi",
+        desc: "In November 2024 we joined the BREATHE EV rally in Delhi, organised by the government-owned company CESL, and showed that farm and haulage work can go electric too.",
+        badge: "Cleaner air",
       },
       {
-        title: "FAME India Partnerships",
-        desc: "Aligned with India's FAME II scheme, providing subsidised EV solutions to municipalities, aggregators, and individual buyers.",
-        badge: "Govt. Backed",
+        title: "Moving straw that can become fuel",
+        desc: "Our grabbers and front loaders lift loose straw and load biomass briquettes. Straw that is collected can be used as fuel instead of being burnt in the open.",
+        badge: "Biomass",
       },
       {
-        title: "Atmanirbhar Mobility",
-        desc: "100% indigenously designed and manufactured — from motors to battery management systems — creating 5,000+ skilled jobs across India.",
-        badge: "Make in India",
+        title: "Built in Thane",
+        desc: "We build our tractors in Thane, Maharashtra, and develop the battery management and smart control systems ourselves.",
+        badge: "Made in India",
       },
     ],
     stats: [
-      { label: "Cost Saved", value: "₹30Cr" },
-      { label: "Industries", value: "8 Trusting" },
-      { label: "Initiatives", value: "3 Active" },
+      { label: "Founded in Mumbai", value: "2016" },
+      { label: "Certified", value: "iCAT" },
+      { label: "Electric Tractor of the Year", value: "2026" },
     ],
-    timeline: [
-      { year: "2019", event: "Foundation — AutoNxt Automation Pvt. Ltd. was founded in Pune, Maharashtra. The first Research & Development (R&D) laboratory was established to build the foundation for clean electric mobility." },
-      { year: "2020", event: "First Prototype — The first EV prototype was successfully completed and tested. Seed funding was secured from SIDBI (Small Industries Development Bank of India), enabling further R&D." },
-      { year: "2021", event: "Certification & Partnerships — FAME II (Faster Adoption and Manufacturing of Electric Vehicles) certification was obtained. Partnership agreements were signed with 3 state governments to advance EV adoption." },
-      { year: "2022", event: "Commercial Production — Full-scale commercial production commenced. 500 vehicles were supplied to fleet operators, marking AutoNxt's entry into the commercial EV market." },
-      { year: "2023", event: "Rapid Growth — Series B funding was successfully raised. Operations expanded to 12 cities across India. The milestone of 5,000+ vehicles on the road was achieved." },
-      { year: "2024", event: "Milestones — The solar charging network was officially launched. A defence sector contract was signed. AutoNxt crossed the landmark of 10,000+ vehicles deployed across India." },
-      { year: "2025+", event: "Global Expansion — International expansion has commenced. A solid-state battery pilot project has been launched, marking the next frontier in AutoNxt's clean energy journey." },
-    ]
   },
   // Legal App Affiliation (Google Play compliance)
   legalAppAffiliation: {
@@ -1499,7 +1588,7 @@ Google Play developer: autonxtdeveloper`,
       },
       {
         title: "2. About AutoNxt",
-        body: `AutoNxt Automation Pvt. Ltd. is a company incorporated under the Companies Act, 2013, with its registered office at:\n\n704 & 705, Amfotech IT Park, Rd 8, Wagle Estate Rd,\nPadwal Nagar, Thane West, Thane, Maharashtra 400604\nCIN: [U29301MH2016PTC XXXXXX]\nGSTIN: [27XXXXX]`,
+        body: `AutoNxt Automation Pvt. Ltd. is a company incorporated under the Companies Act, 2013, with its registered office at:\n\n704 & 705, Amfotech IT Park, Rd 8, Wagle Estate Rd,\nPadwal Nagar, Thane West, Thane, Maharashtra 400604`,
       },
       {
         title: "3. Use of the Website",
@@ -1833,292 +1922,6 @@ Google Play developer: autonxtdeveloper`,
       { title: "AutoNxt X45H2 इलेक्ट्रिक ट्रैक्टर — उत्पाद विवरण (हिंदी में)", desc: "हिंदी में AutoNxt X45H2 इलेक्ट्रिक ट्रैक्टर का पूरा उत्पाद विवरण — भारतीय किसानों के लिए।" }
     ]
   },
-  blogPage: {
-    postsLabel: "Posts",
-    postsValue: "20+",
-    authorsLabel: "Authors",
-    authorsValue: "6",
-    topicsLabel: "Topics",
-    posts: [
-      {
-        tag: "Technology",
-        title: "Revolutionizing Indian Agriculture: AutoNxt's Electric Tractors Bring Intelligence, Sustainability, and Profitability to Farmers",
-        author: "The India Wire Network",
-        date: "August 2025",
-        readTime: "4 min read",
-        image: "/images/x45h2Image2.webp",
-        summary: "In an exclusive interview with Kaustabh Dhonde, Founder and CEO of AutoNxt Automation, and Pankaj Goyal, Co-founder and COO, share how their company is pioneering the electric tractor revolution in India — from cutting farmers' diesel dependence to integrating AI, IoT, and telematics for smarter operations.",
-        externalUrl: "https://theindiawire.com/india/revolutionizing-indian-agriculture-autonxts-electric-tractors-bring-intelligence-sustainability-and-profitability-to-farmers/",
-        featured: true
-      },
-      {
-        tag: "Autonomous Technology",
-        title: "Building India's First Ever Self-Driving Tractor",
-        author: "Insiders Talk",
-        date: "December 2024",
-        readTime: "6 min read",
-        image: "/images/videos/driverless-tractor-thumbnail.webp",
-        summary: "AutoNxt is at the forefront of developing autonomous farming technology, creating India's first self-driving tractor. The development offers farmers increased efficiency, reduced labor costs, and improved precision in farming operations.",
-        externalUrl: "https://insiderstalk.in/building-indias-first-ever-self-driving-tractor/",
-        featured: false
-      },
-      {
-        tag: "Future Technology",
-        title: "Future of Farming: India's First Self-Driving Tractor",
-        author: "Tractor Junction",
-        date: "November 2024",
-        readTime: "8 min read",
-        image: "/images/blog/future-of-farming.webp",
-        summary: "AutoNxt Automation is pioneering the future of farming with India's first autonomous electric tractor, combining cutting-edge technology with sustainable agriculture and offering unprecedented control and efficiency.",
-        externalUrl: "https://www.tractorjunction.com/tractor-news/future-of-farming-india-first-self-driving-tractor/",
-        featured: false
-      },
-      {
-        tag: "Agricultural Technology",
-        title: "AutoNxt Tractor: Revolutionizing Agriculture with Electric and Autonomous Technology",
-        author: "Tractor Guru",
-        date: "October 2024",
-        readTime: "9 min read",
-        image: "/images/blog/autonxt-tractor-revolutionizing-agriculture.webp",
-        summary: "Comprehensive coverage of AutoNxt's innovative tractor solutions — electric tractors, autonomous driving capabilities, and smart farming solutions that address the evolving needs of modern agriculture in India and beyond.",
-        externalUrl: "https://tractorguru.in/blog/category/autonxt-tractor/",
-        featured: false
-      },
-      {
-        tag: "Company Profile",
-        title: "AutoNxt Automation: Pioneering Electric and Autonomous Agricultural Solutions",
-        author: "Tracxn Research Team",
-        date: "September 2024",
-        readTime: "7 min read",
-        image: "/images/blog/game-changing-electric-tractor.webp",
-        summary: "Detailed company profile and analysis of AutoNxt Automation's innovative approach to sustainable agriculture. AutoNxt has established itself as a leader in agricultural innovation, combining environmental sustainability with cutting-edge technology.",
-        externalUrl: "https://tracxn.com/d/companies/autonxt-automation/__ZSsZ4cr50wm63YgF4zOMI1CcYVW2V43yS-5Lojtdze0",
-        featured: false
-      },
-      {
-        tag: "Company Profile",
-        title: "Kaustubh Dhonde: Story of AutoNxt Automation, Pioneering Electric and Autonomous Agricultural Solutions",
-        author: "SugerMint",
-        date: "May 2024",
-        readTime: "5 min read",
-        image: "/images/blog/kaustubh-dhonde-story.webp",
-        summary: "An inspiring interview with Kaustubh Dhonde, Founder & CEO of AutoNxt Automation, sharing his personal motivations, the challenges of starting an EV brand in India, and the development of the country's first autonomous electric tractor.",
-        externalUrl: "https://sugermint.com/kaustubh-dhonde/",
-        featured: false
-      },
-      {
-        tag: "Industry News",
-        title: "AutoNxt Automation To Launch An Electric - Self Driving Tractor",
-        author: "BW Online Bureau",
-        date: "August 2022",
-        readTime: "3 min read",
-        image: "/images/blog/autonxt-bw-autoworld.webp",
-        summary: "Electric tractor venture startup AutoNxt Automation is set to launch its 20HP, 35HP, and 45HP electric tractor variants in the market, introducing production-ready high-torque electric powertrains and preparing autonomous driving features.",
-        externalUrl: "https://bwautoworld.com/article/autonxt-automation-to-launch-an-electric-self-driving-tractor-442543",
-        featured: false
-      }
-    ]
-  },
-  evBlogPage: {
-    articlesLabel: "Articles",
-    articlesValue: "7 Tech Guides",
-    topicsLabel: "Key Focus",
-    topicsValue: "5 Categories",
-    avgReadLabel: "Avg Read",
-    avgReadValue: "6 Minutes",
-    categories: ["All", "Battery Tech", "Policy & Incentives", "Market Trends", "Future Tech"],
-    articles: [
-      {
-        cat: "Sustainability",
-        title: "The Rise of Eco-Friendly Tractors in India's Push for Green Growth",
-        date: "January 2025",
-        readTime: "6 min",
-        image: "/images/blog/future-of-farming.webp",
-        summary: "India is witnessing a significant transformation in its agricultural sector with the emergence of eco-friendly electric tractors, aligning with the nation's ambitious green growth initiatives and its commitment to sustainable development and carbon neutrality.",
-        externalUrl: "https://www.theautomonitor.com/the-rise-of-eco-friendly-tractors-in-indias-push-for-green-growth/",
-        featured: true
-      },
-      {
-        cat: "Innovation",
-        title: "Bridging Sustainability and Productivity with Electric Tractor Technology",
-        date: "November 2025",
-        readTime: "7 min",
-        image: "/images/blog/bridging-sustainability.webp",
-        summary: "Electric tractor technology is revolutionizing agriculture by combining environmental sustainability with enhanced productivity, offering farmers a viable path to more efficient and profitable farming operations — proving that environmental responsibility and operational efficiency can go hand in hand.",
-        externalUrl: "https://emobilityplus.com/2025/11/17/opinion-bridging-sustainability-and-productivity-with-electric-tractor-technology/",
-        featured: true
-      },
-      {
-        cat: "Revolution",
-        title: "How Electric Tractors Are Powering a Sustainable Revolution in Indian Agriculture",
-        date: "January 2025",
-        readTime: "5 min",
-        image: "/images/blog/sustainable-revolution.webp",
-        summary: "Electric tractors are driving a sustainable agricultural revolution across India, empowering farmers with clean, efficient, and cost-effective alternatives to traditional diesel-powered machinery and addressing both environmental and economic challenges.",
-        externalUrl: "https://republicnewsindia.com/how-electric-tractors-are-powering-a-sustainable-revolution-in-indian-agriculture/",
-        featured: false
-      },
-      {
-        cat: "Future Technology",
-        title: "Farming Without Fumes: Why Electric Tractors Are the Future of Indian Agriculture",
-        date: "February 2025",
-        readTime: "8 min",
-        image: "/images/blog/farming-without-fumes.webp",
-        summary: "Electric tractors represent the future of Indian agriculture, eliminating harmful emissions while delivering superior performance and reducing operational costs for farmers nationwide — a clean, efficient path forward for the farming community.",
-        externalUrl: "https://www.thehindubusinessline.com/economy/agri-business/farming-without-fumes-why-electric-tractors-are-the-future-of-indian-agriculture/article70202273.ece",
-        featured: false
-      },
-      {
-        cat: "Battery Tech",
-        title: "Innovative Battery Technologies Powering the Next Generation of Electric Tractors",
-        date: "July 2024",
-        readTime: "6 min",
-        image: "/images/blog/innovative-battery-tech.webp",
-        summary: "Explores how electric tractors are emerging as a pivotal solution in sustainable agriculture, driven by innovative battery technologies, modular systems, and hydrogen fuel cells.",
-        externalUrl: "https://www.theautomonitor.com/innovative-battery-technologies-powering-the-next-generation-of-electric-tractors/",
-        featured: false
-      },
-      {
-        cat: "Policy & Incentives",
-        title: "Government Policies and Subsidies Driving the Adoption of Electric Tractors",
-        date: "January 2025",
-        readTime: "6 min",
-        image: "/images/blog/government-policies.webp",
-        summary: "Discusses how supportive government policies, subsidies, and global sustainability initiatives are driving the transition of the agricultural sector toward eco-friendly electric tractors.",
-        externalUrl: "https://www.theautomonitor.com/government-policies-and-subsidies-driving-the-adoption-of-electric-tractors/",
-        featured: false
-      },
-      {
-        cat: "Market Trends",
-        title: "Why 2026 Could Be the Turning Point for Electric Tractors in Indian Agriculture",
-        date: "January 2026",
-        readTime: "4 min",
-        image: "/images/blog/why-2026-turning-point.webp",
-        summary: "Highlights how upcoming policy shifts, battery cost reductions, and technical improvements could make 2026 a milestone year for electric tractor adoption in India.",
-        externalUrl: "https://www.theautomonitor.com/why-2026-could-be-the-turning-point-for-electric-tractors-in-indian-agriculture/",
-        featured: false
-      }
-    ],
-    authorRoleLabel: "Publication",
-    stats: [
-      { value: "38%", label: "Market CAGR 2024–27" },
-      { value: "₹4,000 Cr", label: "India EV Tractor TAM by 2027" },
-      { value: "70%", label: "Lower running costs vs diesel" },
-      { value: "0", label: "Direct CO₂ emissions" }
-    ]
-  },
-  newsPage: {
-    storiesLabel: "Stories",
-    storiesValue: "50+",
-    coverageLabel: "Publishers",
-    coverageValue: "National",
-    milestonesLabel: "Categories",
-    milestonesValue: "6 Key",
-    readMore: "Read More",
-    news: [
-      {
-        date: "6/18/2026",
-        tag: "Award",
-        title: "AutoNxt Automation Wins First-Ever 'Electric Tractor of the Year' Award at ITOTY 2026",
-        summary: "AutoNxt Automation has become the first-ever winner of the 'Electric Tractor of the Year' award at the Indian Tractor of the Year (ITOTY) Awards 2026, marking a historic milestone for India's electric farm machinery industry.",
-        author: "AutoNxt Team",
-        readTime: "3 min read",
-        image: "/images/linkedin/linkedin-post-1.webp",
-        externalUrl: "https://www.linkedin.com/posts/autonxt-automation_autonxt-itoty2026-electrictractoroftheyear-activity-7473003691902451712-w4BZ?utm_source=share&utm_medium=member_desktop&rcm=ACoAACrujPEBnx6l4DUGYojLDsLzMTTIYS7FTxk"
-      },
-      {
-        date: "11/10/2024",
-        tag: "Event",
-        title: "AutoNxt Showcases Electric Tractor at Delhi EV Rally 'BREATHE' Flagged off by Minister Manohar Lal Khattar",
-        summary: "AutoNxt was the sole Electric Tractor present at CESL's prestigious EV rally, BREATHE, in Delhi. Power Minister Shri Manohar Lal Khattar took a ride on our tractor and praised its smooth performance.",
-        author: "AutoNxt Team",
-        readTime: "3 min read",
-        image: "/images/events/event-1.webp",
-        externalUrl: "https://www.linkedin.com/company/autonxt-automation"
-      },
-      {
-        date: "4/10/2024",
-        tag: "Product Launch",
-        title: "AutoNxt Automation Set to Launch India's First Self-Driving Electric Tractor",
-        summary: "AutoNxt unveils India's first self-driving electric tractor, advancing sustainable farming and commercial sectors with innovative technology and funding support.",
-        author: "Robin Kumar Attri",
-        readTime: "5 min read",
-        externalUrl: "https://www.cmv360.com/tractors/news/autonxt-automation-launching-india-first-self-driving-electric-tractor"
-      },
-      {
-        date: "4/9/2024",
-        tag: "Funding",
-        title: "AutoNxt Automation secures Pre-Series A funding led by Saama",
-        summary: "AutoNxt is set to launch India's first electric tractor with self-driving options, designed for commercial use in various sectors.",
-        author: "Online Bureau",
-        readTime: "2 min read",
-        externalUrl: "https://auto.economictimes.indiatimes.com/news/automotive/autonxt-automation-secures-pre-series-a-funding-led-by-saama/109165048"
-      },
-      {
-        date: "4/10/2024",
-        tag: "Funding",
-        title: "AutoNxt Automation To Introduce India's First Self-Driving Electric Tractor, Secures Pre-Series A Funding",
-        summary: "AutoNxt Automation has successfully concluded its Pre-Series A funding round led by Saama, gearing up to introduce India's first electric tractor with self-driving capabilities.",
-        author: "Suneha Mishra",
-        readTime: "4 min read",
-        externalUrl: "https://tractornews.in/news/autonxt-automation-to-introduce-india-s-first-self-driving-electric-tractor-secures-pre-series-a-funding/"
-      },
-      {
-        date: "4/9/2024",
-        tag: "Funding",
-        title: "AutoNxt Automation Secures Pre-Series A Funding From Saama",
-        summary: "AutoNxt Automation secures significant funding to accelerate development of India's first self-driving electric tractor for commercial applications.",
-        author: "Tractor Junction",
-        readTime: "3 min read",
-        externalUrl: "https://www.tractorjunction.com/tractor-news/autonxt-automation-secures-pre-series-a-funding-from-saama/"
-      },
-      {
-        date: "4/9/2024",
-        tag: "Funding",
-        title: "AutoNxt Secures Pre-Series A Funding for Electric Autonomous Tractor Development",
-        summary: "AutoNxt Automation secures Pre-Series A funding to advance development of electric autonomous tractors for commercial and agricultural applications.",
-        author: "Mercom India",
-        readTime: "3 min read",
-        externalUrl: "https://www.mercomindia.com/autonxt-pre-series-a-funding"
-      },
-      {
-        date: "4/10/2024",
-        tag: "Innovation",
-        title: "AutoNxt's Game-Changing Electric Tractor Set to Transform Farming and Industry in India",
-        summary: "AutoNxt's revolutionary electric tractor with self-driving capabilities is set to transform farming and industrial operations across India.",
-        author: "Ahmedabad Mirror",
-        readTime: "4 min read",
-        externalUrl: "https://www.ahmedabadmirror.com/autonxts-game-changing-electric-tractor-set-to-transform-farming-and-industry-in-india/81891265.html"
-      },
-      {
-        date: "4/10/2024",
-        tag: "Agriculture",
-        title: "Revolutionizing Indian Agriculture: AutoNxt's Electric Tractors Bring Intelligence, Sustainability and Profitability to Farmers",
-        summary: "AutoNxt's electric tractors are revolutionizing Indian agriculture by bringing intelligence, sustainability and profitability to farmers across the country.",
-        author: "First India",
-        readTime: "5 min read",
-        externalUrl: "https://firstindia.co.in/news/press-releases/revolutionizing-indian-agriculture-autonxts-electric-tractors-bring-intelligence-sustainability-and-profitability-to-farmers"
-      },
-      {
-        date: "4/9/2024",
-        tag: "Funding",
-        title: "AutoNxt Automation Secures Pre-Series A Funding for Electric Autonomous Tractor",
-        summary: "AutoNxt Automation secures Pre-Series A funding to advance development of electric autonomous tractors for sustainable farming solutions.",
-        author: "EV Reporter",
-        readTime: "3 min read",
-        externalUrl: "https://evreporter.com/autonxt-automation-secures-pre-series-a-funding-for-electric-autonomous-tractor/"
-      },
-      {
-        date: "5/15/2024",
-        tag: "Milestone",
-        title: "AutoNxt Automation’s Electric Tractor Officially Registered at Thane RTO",
-        summary: "AutoNxt Automation achieves a historic milestone as its 45HP electric tractor receives its first official commercial RTO vehicle registration in Thane, Maharashtra.",
-        author: "SugerMint",
-        readTime: "3 min read",
-        externalUrl: "https://sugermint.com/autonxt-automation-electric-tractor/"
-      }
-    ]
-  },
 
   // Dealer Page (Sales Partners)
   dealerPage: {
@@ -2128,6 +1931,28 @@ Google Play developer: autonxtdeveloper`,
     title: "Become an AutoNxt",
     titleHighlight: "Sales Partner",
     subtitle: "Join India's leading electric tractor revolution. Explore our nationwide sales partner network, dealer profiles, partner achievements, and apply to become an authorized sales & service partner.",
+    network: {
+      intro: "Sell and service AutoNxt electric tractors in your area. Meet the partners already doing it, then send us your application.",
+      seePartners: "Meet our partners",
+      filmNote: "An X45H2 being handed over at Jaywant Sugar Mill, Karad",
+      call: "Call",
+      profile: "View partner profile",
+      questions: "Questions before you apply?",
+      mapLabel: "Map of AutoNxt partners in India",
+      one: {
+        name: "Abhishek Pramod Shinde",
+        role: "One AK Next, Sales Partner for Maharashtra",
+        about: "One AK Next develops the Maharashtra market for AutoNxt. The team finds and onboards dealers, sells to government bodies and institutions, and helps customers with subsidy paperwork.",
+        quote: "AutoNxt Automation is not just building electric tractors, it is building a cleaner, smarter, and more sustainable tomorrow.",
+        work: ["Dealer onboarding", "Subsidy help", "Government and institutional sales", "Market development", "Customer support"],
+      },
+      two: {
+        name: "Kisan Kalyan Enterprises",
+        role: "Dealership Partner for Bihar",
+        about: "Sales and after-sales support from Barh, Patna: demonstrations for farmers, haulage trials, charging guidance and genuine AutoNxt parts.",
+        work: ["Sales and demonstrations", "Service and maintenance", "Genuine spare parts", "Help with finance", "Charging guidance"],
+      },
+    },
     mapSection: {
       badge: "Nationwide Network",
       title: "AutoNxt Market Presence Across India",
@@ -2262,6 +2087,19 @@ Google Play developer: autonxtdeveloper`,
       software: "Software",
       manufacturing: "Plant & Manufacturing",
       advisors: "Advisory Board"
+    },
+    ourTeam: "Our team",
+    filter: "Filter by department",
+    seeTeam: "Meet the team",
+    profile: {
+      back: "All team members",
+      location: "Location",
+      languages: "Languages",
+      department: "Department",
+      qualification: "Qualification",
+      more: "More of the team",
+      notFound: "We could not find this profile",
+      notFoundDesc: "The person may have moved on, or the link may be old.",
     },
     leadershipTitle: "Executive Leadership",
     leadershipSubtitle: "Guiding AutoNxt with a bold vision for sustainable mechanization and an autonomous future.",

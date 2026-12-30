@@ -16,7 +16,7 @@ export interface FaqCategory {
 export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: "general",
-    title: "General Questions",
+    title: "About AutoNxt",
     items: [
       {
         q: "What is AutoNxt Automation?",
@@ -42,7 +42,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   },
   {
     id: "electric-tractors",
-    title: "Electric Tractor Questions",
+    title: "Electric tractors",
     items: [
       {
         q: "What is an electric tractor?",
@@ -76,11 +76,11 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   },
   {
     id: "battery-charging",
-    title: "Battery and Charging Questions",
+    title: "Battery and charging",
     items: [
       {
         q: "Which battery technology does AutoNxt use?",
-        a: "AutoNxt's published electric tractor configurations use Lithium Iron Phosphate (LFP) battery technology."
+        a: "AutoNxt tractors use Lithium Iron Phosphate (LFP) batteries: 38.4 kWh in the X45H2 and X45C2, and a 63.89 kWh liquid-cooled pack in the H55C2."
       },
       {
         q: "What is an LFP battery?",
@@ -88,25 +88,25 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         q: "How long does an electric tractor battery last?",
-        a: "Battery life depends on cell chemistry, charging cycles, operating temperature, load and charging practices. Refer to the individual model's warranty and battery specifications on its product page."
+        a: "AutoNxt's LFP packs are rated for 1,500 or more charge cycles. The X45C2 and H55C2 batteries carry a warranty of 5 years or 1,500 cycles, whichever comes first. Actual life depends on temperature, load and charging habits."
       },
       {
         q: "How long does it take to charge an electric tractor?",
-        a: "Charging time varies by battery capacity, charger power, battery temperature and initial state of charge. Refer to the model's technical specifications."
+        a: "On the X45C2, a full charge takes about 6 hours with the built-in 6.6 kW charger, and an optional 13.2 kW AC charger shortens this. The H55C2 can use optional 13.2 kW AC or 40 kW DC fast chargers. Battery temperature and the charge already left also change the time."
       },
       {
         q: "Can electric tractors be charged at farms?",
         a: "Yes, provided the farm has an appropriate electricity supply and compatible charging equipment."
       },
       {
-        q: "What affects electric tractor range?",
-        a: "Load, terrain, operating speed, implements, temperature, battery condition and driving patterns all affect range."
+        q: "How far can an electric tractor go on one charge?",
+        a: "With a rated load, the published range is 50 km for the X45H2, 60 km for the X45C2 and 80 km for the H55C2. Load, terrain, speed, implements, temperature and battery condition all affect it."
       }
     ]
   },
   {
     id: "performance",
-    title: "Performance Questions",
+    title: "Performance",
     items: [
       {
         q: "Are electric tractors powerful enough for heavy-duty applications?",
@@ -118,7 +118,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         q: "Can electric tractors operate rotavators?",
-        a: "Compatibility depends on the tractor's PTO output and the rotavator's power requirements."
+        a: "Yes, when the rotavator matches the tractor. All three AutoNxt models deliver about 33 HP at the PTO, so check the rotavator's power requirement first."
       },
       {
         q: "Can electric tractors tow trailers?",
@@ -132,7 +132,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   },
   {
     id: "autonomous",
-    title: "Autonomous Tractor Questions",
+    title: "Autonomous tractors",
     items: [
       {
         q: "What is an autonomous tractor?",
@@ -154,11 +154,11 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   },
   {
     id: "industrial",
-    title: "Industrial Questions",
+    title: "Industry and buying",
     items: [
       {
         q: "Can electric tractors be used in sugar mills?",
-        a: "They can be evaluated for compatible material transportation and internal logistics operations in sugar mills. AutoNxt's first commercial X45H2 delivery was made to Jaywant Sugars Ltd. in Karad."
+        a: "Yes, for hauling cane and moving material inside the mill. AutoNxt's first commercial X45H2 was delivered to Jaywant Sugars Ltd. in Karad."
       },
       {
         q: "Can electric tractors be used at airports?",
@@ -166,7 +166,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         q: "How can I purchase an AutoNxt electric tractor?",
-        a: "Visit https://www.autonxt.in/book/ or contact sales@autonxt.in or +91 9067404606 to request a quotation, product demonstration or technical consultation."
+        a: "Book a free demo on this website, or contact sales@autonxt.in or +91 9067404606 for a quotation, a demonstration or technical advice."
       }
     ]
   }
@@ -187,7 +187,7 @@ export interface Guide {
   faqs?: FaqItem[];
 }
 
-const CONTACT_BLOCK = `**AutoNxt Automation Private Limited** — Thane, Maharashtra, India
+const CONTACT_BLOCK = `**AutoNxt Automation Private Limited** — Thane, Maharashtra, India  
 Website: [www.autonxt.in](https://www.autonxt.in/) · Email: [sales@autonxt.in](mailto:sales@autonxt.in) · Phone: +91 9067404606`;
 
 export const GUIDES: Guide[] = [
@@ -195,93 +195,81 @@ export const GUIDES: Guide[] = [
     slug: "electric-vs-diesel-tractor",
     title: "Electric Tractor vs Diesel Tractor: Which Is Better for Indian Agriculture?",
     metaTitle: "Electric vs Diesel Tractor: Complete Comparison",
-    description: "Compare electric and diesel tractors on running costs, maintenance, emissions, performance and charging needs to decide which suits Indian farms and industry.",
+    description: "For daily work near a power supply, an electric tractor costs less to run, needs less servicing and makes no smoke. See how it compares with diesel, point by point.",
     keywords: "electric vs diesel tractor, electric tractor India, diesel tractor comparison, electric tractor running cost",
     datePublished: "2026-11-04",
-    dateModified: "2026-11-04",
-    readMinutes: 6,
-    body: `Electric tractors and diesel tractors are two different approaches to agricultural mechanisation. While diesel tractors have traditionally powered Indian agriculture, electric tractors are emerging as an alternative for suitable farming and industrial applications.
+    dateModified: "2026-12-30",
+    readMinutes: 4,
+    body: `**For regular daily work near a power supply, electric is the better tractor.** It costs far less to run each hour, has no engine to service, pulls hard from a standstill and makes no smoke. Diesel still makes sense when the work is far from any power supply.
 
-**Which one is better?** The answer depends on operating costs, power requirements, charging infrastructure, workload and total ownership cost.
+## 1. It costs less to run
 
-## What is the difference between electric and diesel tractors?
+A 45 HP electric tractor uses about ₹44 of electricity an hour. A similar diesel tractor burns about ₹350 of fuel in the same hour.
 
-A diesel tractor uses an internal combustion engine to generate mechanical power. An electric tractor uses a battery-powered electric motor to drive the vehicle. Electric tractors store energy in rechargeable batteries, while diesel tractors depend on fuel.
+Charge it in your own yard overnight or during a break, and there are no trips to the pump. To check the figure for your own work, compare **cost per hour or per finished job**, not only the price of fuel.
 
-## Electric tractor vs diesel tractor comparison
+## 2. There is less to service
+
+An electric motor has no combustion, so a whole list of engine jobs disappears:
+
+- Engine oil and oil filter changes
+- Fuel filter changes
+- Fuel injectors and pump
+- Exhaust system
+
+Tyres, brakes, transmission, hydraulics, electrical connections and the battery system still need regular care, as on any tractor.
+
+## 3. It pulls hard from the first turn
+
+A diesel engine has to build up speed before it gives its best torque. An electric motor gives strong torque from low speed, which is what you need to start a loaded trolley or climb a slope.
+
+The photo shows an AutoNxt 70 HP tractor towing a 57-tonne truck.
+
+## 4. No smoke, less noise
+
+There is no exhaust while it works, so the driver and the people nearby do not breathe diesel fumes. That matters most in sheds, dairies, warehouses and factory yards. It is also quieter, which helps on long shifts and at night.
+
+The electricity still has to be generated and the battery made and recycled, so the total footprint depends on those too.
+
+## Electric and diesel, side by side
 
 | Feature | Electric tractor | Diesel tractor |
 |---|---|---|
-| Energy source | Electricity | Diesel |
-| Powertrain | Electric motor | Diesel engine |
-| Exhaust emissions | Zero direct emissions | Produces exhaust emissions |
+| Energy cost per hour (estimate) | About ₹44 | About ₹350 |
+| Exhaust while working | None | Diesel smoke |
 | Noise | Generally quieter | Generally louder |
-| Energy replenishment | Battery charging | Fuel refilling |
-| Engine oil | No conventional engine oil | Required |
-| Low-speed torque | Strong torque from low motor speeds | Depends on engine and gearing |
-| Infrastructure | Charging equipment | Fuel supply |
+| Engine oil and fuel filters | Not needed | Regular changes |
+| Low-speed torque | Strong from low motor speed | Depends on engine and gearing |
+| Refilling | Charge in your own yard | Trips for fuel, but quick to fill |
 
-## Which tractor has lower running costs?
+## When diesel still makes sense
 
-Electric tractors may have lower energy costs because electricity can be cheaper than diesel for equivalent work. However, operating cost depends on:
+Filling a tank is quicker than charging a battery. If you work long days far from a power supply, with no break for charging, diesel can be more practical today.
 
-- Electricity price
-- Diesel price
-- Battery efficiency
-- Daily operating hours
-- Tractor workload
-- Maintenance
-- Charging losses
+## Is electric right for your work?
 
-A proper comparison should calculate **cost per operating hour or cost per completed task** rather than relying on fuel price alone.
+It is a good fit when:
 
-## Which tractor requires less maintenance?
+- You have a dependable electricity connection.
+- The tractor stands still at night or between shifts, so it can charge.
+- Your daily distance and load are within the tractor's range.
+- You work in or near sheds, yards or people.
+- You use the tractor often, so the saving each hour adds up.
 
-Electric tractors eliminate several conventional engine maintenance requirements, including engine oil and fuel filter changes. They still require maintenance of tyres, brakes, transmission, hydraulic systems, electrical connections and battery systems. Diesel tractors require regular servicing of combustion-engine components.
-
-## Which tractor is better for heavy-duty work?
-
-Both electric and diesel tractors can perform demanding operations. Electric tractor suitability depends on motor power, torque, battery capacity, transmission, PTO output and available charging infrastructure. Diesel tractors may be more convenient for continuous operations in locations where charging facilities are unavailable.
-
-## Environmental considerations
-
-Electric tractors produce no direct tailpipe emissions during operation. Their overall environmental footprint depends on electricity generation, battery production, battery lifespan and recycling. Diesel tractors produce combustion emissions while operating.
-
-## When should you choose an electric tractor?
-
-Consider an electric tractor when:
-
-- Electricity is readily available.
-- Daily operating patterns allow charging.
-- The application matches the tractor's range and power.
-- Lower noise is beneficial.
-- Reducing direct operating emissions is important.
-- Energy and maintenance savings justify the investment.
-
-## AutoNxt electric tractor range
-
-AutoNxt Automation develops electric tractors for agricultural and industrial operations:
+## AutoNxt electric tractors
 
 - [AutoNxt X45H2](/product/x45h2/) – 45 HP equivalent, 32 kW PMSM motor, 38.4 kWh LFP battery.
 - [AutoNxt X45C2](/product/x45c2/) – 45 HP equivalent, 32 kW PMSM motor, 38.4 kWh LFP battery.
 - [AutoNxt H55C2](/product/h55c2/) – 55 HP equivalent, 45 kW PMSM motor, 63.89 kWh liquid-cooled LFP battery.
 
-## Conclusion
+## See it on your own work
 
-Electric tractors offer a new approach to agricultural and industrial mechanisation. Diesel tractors continue to have advantages in applications requiring rapid refuelling and where charging infrastructure is limited. The right choice depends on operating conditions and total ownership cost.
-
-Explore the full lineup on the [AutoNxt electric tractors page](/electric-tractors/) or [book a demo](/book/).
+The best test is your own load on your own route. [Book a demo](/book/), or see all [AutoNxt electric tractors](/electric-tractors/).
 
 ${CONTACT_BLOCK}`,
     faqs: [
-      {
-        q: "Is an electric tractor cheaper to run than a diesel tractor?",
-        a: "It can be, because electricity is often cheaper than diesel for equivalent work, but the real answer depends on local tariffs, diesel prices, workload, operating hours and charging losses. Compare cost per operating hour or per completed task."
-      },
-      {
-        q: "Do electric tractors need less maintenance than diesel tractors?",
-        a: "Electric tractors do not need engine oil changes, fuel filters or other combustion-engine servicing, but tyres, brakes, transmission, hydraulics, electrical connections and battery systems still need maintenance."
-      }
+      { q: "Is an electric tractor cheaper to run than a diesel tractor?", a: "Usually, yes. A 45 HP electric tractor uses about ₹44 of electricity an hour, against about ₹350 of diesel for a similar tractor. This is an estimate at ₹8 per unit and ₹100 per litre. Your cost depends on the load, the work and your local prices." },
+      { q: "Do electric tractors need less maintenance than diesel tractors?", a: "Yes. There is no engine oil, fuel filter or other engine servicing. Tyres, brakes, transmission, hydraulics, electrical connections and the battery system still need regular care." },
     ]
   },
   {

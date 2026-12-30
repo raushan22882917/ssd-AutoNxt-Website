@@ -133,6 +133,13 @@ function ChatFallbackSkeleton() {
   );
 }
 
+/** Chat and call buttons, on every page except the brochures, where they would cover the book. */
+function ChatDock({ ready }: { ready: boolean }) {
+  const [location] = useLocation();
+  if (location.startsWith("/product/brochure/")) return null;
+  return ready ? <Suspense fallback={<ChatFallbackSkeleton />}><AiChat /></Suspense> : <ChatFallbackSkeleton />;
+}
+
 function AppShell() {
   const [loadChat, setLoadChat] = useState(false);
 
@@ -182,11 +189,7 @@ function AppShell() {
             <Router />
           </WouterRouter>
           <Toaster />
-          {loadChat ? (
-            <Suspense fallback={<ChatFallbackSkeleton />}><AiChat /></Suspense>
-          ) : (
-            <ChatFallbackSkeleton />
-          )}
+          <ChatDock ready={loadChat} />
         </TooltipProvider>
       </QueryClientProvider>
     </LanguageProvider>

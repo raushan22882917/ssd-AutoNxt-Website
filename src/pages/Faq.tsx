@@ -1,109 +1,151 @@
+import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useLang } from "@/contexts/LanguageContext";
+import FilmVideo from "@/components/home/FilmVideo";
+import { MaskText } from "@/components/home/Cinematic";
+import { ClosingScene } from "@/components/product/ProductParts";
+import FaqItem from "@/components/FaqItem";
 import SEO from "@/components/SEO";
-import Breadcrumb from "@/components/Breadcrumb";
-import {
-  getOrgSchema,
-  getWebPageSchema,
-  getBreadcrumbSchema,
-  getFAQSchema
-} from "@/lib/schema";
-import { FAQ_CATEGORIES, ALL_FAQS, GUIDES } from "@/data/knowledgeBase";
+import { getOrgSchema, getWebPageSchema, getBreadcrumbSchema, getFAQSchema } from "@/lib/schema";
+import { FAQ_CATEGORIES, GUIDES } from "@/data/knowledgeBase";
+import { localizeGuide } from "@/data/guides";
+import { FAQ_TEXT, faqCategories } from "@/data/faqTranslations";
 
-const META_TITLE = "Electric Tractor FAQ – Answers from AutoNxt";
-const META_DESC = "Answers to 30 common questions about electric tractors, LFP batteries, charging, autonomous tractors and AutoNxt's X45H2, X45C2 and H55C2 models.";
+const PHONE = "+91 9067404606";
 
 export default function Faq() {
-  const schemas = [
-    getOrgSchema(),
-    getWebPageSchema("/faq", META_TITLE, META_DESC, "WebPage", undefined, "en", undefined, "2026-11-04"),
-    getBreadcrumbSchema("/faq", [
-      { name: "Home", path: "/" },
-      { name: "FAQ", path: "/faq" }
-    ]),
-    { "@id": "https://www.autonxt.in/faq/#faq", ...getFAQSchema(ALL_FAQS, "en") }
-  ];
+  const { t, lang } = useLang();
+  const f = FAQ_TEXT[lang] ?? FAQ_TEXT.en;
+  const categories = useMemo(() => faqCategories(lang), [lang]);
+  const [query, setQuery] = useState("");
+
+  const shown = useMemo(() => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    return categories
+      .map((c, ci) => ({
+        ...c,
+        // The English text is searched too, so "battery" works in every language
+        items: c.items.filter((item, i) => {
+          const en = FAQ_CATEGORIES[ci].items[i];
+          const text = `${item.q} ${item.a} ${en.q} ${en.a}`.toLowerCase();
+          return words.every((w) => text.includes(w));
+        }),
+      }))
+      .filter((c) => c.items.length > 0);
+  }, [categories, query]);
 
   return (
-    <div className="w-full min-h-screen bg-background">
+    <div className="min-h-screen w-full bg-background">
       <SEO
-        title={META_TITLE}
-        description={META_DESC}
+        title={f.metaTitle}
+        description={f.metaDesc}
         keywords="electric tractor FAQ, electric tractor questions, LFP battery tractor, autonomous tractor India, AutoNxt"
         url="/faq"
-        schema={schemas}
-        alternates={false}
+        schema={[
+          getOrgSchema(),
+          getWebPageSchema("/faq", f.metaTitle, f.metaDesc, "WebPage", undefined, lang, undefined, "2026-12-30"),
+          getBreadcrumbSchema("/faq", [{ name: t.nav.home, path: "/" }, { name: "FAQ", path: "/faq" }]),
+          { "@id": "https://www.autonxt.in/faq/#faq", ...getFAQSchema(categories.flatMap((c) => c.items), lang) },
+        ]}
       />
 
-      <section className="pt-24 pb-10 md:pt-32 md:pb-14">
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-          <Breadcrumb className="mb-6" items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
-          <h1 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-4">
-            Electric Tractor &amp; AutoNxt FAQ
-          </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Clear answers about electric tractors, batteries and charging, autonomous technology and the AutoNxt
-            X45H2, X45C2 and H55C2 — the Indian electric tractor range built by AutoNxt Automation in Thane, Maharashtra.
-          </p>
-          <nav aria-label="FAQ sections" className="mt-6 flex flex-wrap gap-2">
-            {FAQ_CATEGORIES.map((c) => (
-              <a
-                key={c.id}
-                href={`#${c.id}`}
-                className="text-sm px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
-              >
-                {c.title}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
-
-      <section className="pb-16">
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl space-y-12">
-          {FAQ_CATEGORIES.map((category) => (
-            <div key={category.id} id={category.id} className="scroll-mt-24">
-              <h2 className="text-2xl font-bold text-foreground mb-4">{category.title}</h2>
-              <div className="divide-y divide-border border-y border-border">
-                {category.items.map((item) => (
-                  // Native <details> keeps every answer in the prerendered HTML for crawlers
-                  <details key={item.q} className="group py-4">
-                    <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-                      <h3 className="text-base md:text-lg">{item.q}</h3>
-                      <ChevronDown className="w-5 h-5 mt-1 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-                    </summary>
-                    <p className="mt-3 text-muted-foreground leading-relaxed">{item.a}</p>
-                  </details>
-                ))}
-              </div>
+      {/* ── HERO ── */}
+      <section className="pb-12 pt-24 md:pb-20 md:pt-32">
+        <div className="container mx-auto grid grid-cols-1 items-center gap-10 px-4 md:px-8 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground text-balance md:text-6xl">
+              <MaskText key={f.title} text={f.title} />
+            </h1>
+            <p className="mt-5 max-w-[50ch] text-base leading-relaxed text-muted-foreground md:text-lg">{f.desc}</p>
+            <label className="relative mt-7 block max-w-lg">
+              <span className="sr-only">{f.search}</span>
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && document.getElementById("questions")?.scrollIntoView({ behavior: "smooth" })}
+                placeholder={f.search}
+                className="h-14 w-full rounded-lg border border-input bg-white pl-12 pr-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary/30"
+              />
+            </label>
+          </div>
+          <figure>
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-muted md:rounded-3xl">
+              <FilmVideo eager name="real/briquettes" poster="real/briquettes" alt={t.home.real.clips.briquettes} />
             </div>
-          ))}
+            <figcaption className="mt-3 text-sm text-muted-foreground">{t.home.real.clips.briquettes}</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="pb-20">
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-          <h2 className="text-2xl font-bold text-foreground mb-4">Electric tractor guides</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {GUIDES.map((g) => (
-              <li key={g.slug}>
-                <Link
-                  href={`/blog/${g.slug}/`}
-                  className="flex h-full items-start justify-between gap-3 rounded-xl border border-border p-4 hover:border-primary transition-colors"
-                >
-                  <span className="font-medium text-foreground">{g.title}</span>
-                  <ArrowRight className="w-4 h-4 mt-1 shrink-0 text-primary" aria-hidden="true" />
+      {/* ── QUESTIONS ── */}
+      <section id="questions" className="scroll-mt-16 border-t border-border bg-white py-12 md:py-20">
+        <div className="container mx-auto grid grid-cols-1 gap-8 px-4 md:px-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20">
+          <nav aria-label={f.topics} className="lg:sticky lg:top-28 lg:self-start">
+            <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 lg:flex-col lg:gap-0">
+              {shown.map((c) => (
+                <li key={c.id} className="shrink-0">
+                  <a href={`#${c.id}`} className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-4 text-sm font-semibold text-foreground transition-colors hover:text-primary max-lg:bg-muted lg:px-0 lg:text-base">
+                    {c.title}
+                    <span className="font-normal tabular-nums text-muted-foreground">{c.items.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div aria-live="polite" className="space-y-14 md:space-y-20">
+            {shown.length === 0 && (
+              <div>
+                <p className="text-lg text-foreground">{f.none}</p>
+                <Button variant="outline" size="lg" className="mt-5 h-12" onClick={() => setQuery("")}>{f.reset}</Button>
+              </div>
+            )}
+            {shown.map((c) => (
+              <div key={c.id} id={c.id} className="scroll-mt-24">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-4xl">{c.title}</h2>
+                <div className="mt-5 border-b border-foreground/15 md:mt-7">
+                  {c.items.map((item) => (
+                    <FaqItem key={item.q} q={item.q} a={item.a} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── GUIDES ── */}
+      <section className="border-t border-border bg-background py-12 md:py-20">
+        <div className="container mx-auto px-4 md:px-8">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-4xl">{t.articles.guides}</h2>
+          <ul className="mt-6 grid gap-x-12 md:mt-8 md:grid-cols-2">
+            {GUIDES.map((g) => localizeGuide(g, lang)).map((g) => (
+              <li key={g.slug} className="border-t border-foreground/15">
+                <Link href={`/blog/${g.slug}/`} className="group flex items-start justify-between gap-6 py-6 text-foreground transition-colors hover:text-primary">
+                  <span className="font-display text-lg font-semibold leading-snug tracking-tight md:text-xl">{g.title}</span>
+                  <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-muted-foreground">
-            Still have a question? Email <a className="text-primary hover:underline" href="mailto:sales@autonxt.in">sales@autonxt.in</a>,
-            call <a className="text-primary hover:underline" href="tel:+919067404606">+91 9067404606</a> or{" "}
-            <Link href="/book/" className="text-primary hover:underline">book a demo</Link>.
-          </p>
         </div>
       </section>
+
+      <ClosingScene
+        film="x55s2"
+        title={f.closing}
+        desc={f.closingDesc}
+        action={
+          <>
+            <Button asChild size="lg" className="h-12 px-7 font-semibold"><Link href="/book">{t.about.bookDemo} <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
+            <Button asChild size="lg" variant="outline" className="h-12 bg-white/90 px-7 font-semibold tabular-nums"><a href={`tel:${PHONE.replace(/\s/g, "")}`}>{PHONE}</a></Button>
+          </>
+        }
+      />
     </div>
   );
 }

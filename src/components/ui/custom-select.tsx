@@ -60,8 +60,8 @@ export function CustomSelect({ value, onChange, options, className = "", onOpenC
                   }}
                   className={`w-full text-left px-5 py-2.5 text-sm transition-colors duration-150 select-none block truncate
                     ${isSelected 
-                      ? "bg-red-500/10 text-red-600 dark:bg-red-500/20 dark:text-red-400 font-bold" 
-                      : "text-foreground hover:bg-red-500/5 hover:text-red-600 dark:hover:bg-red-500/10 dark:hover:text-red-400 font-medium"
+                      ? "bg-red-500/10 text-red-600 font-bold" 
+                      : "text-foreground hover:bg-red-500/5 hover:text-red-600 font-medium"
                     }`}
                 >
                   {option.label}

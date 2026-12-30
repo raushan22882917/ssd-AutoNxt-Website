@@ -3,7 +3,8 @@
  * the old hood decal is erased and the model name is re-drawn in the same place
  * and perspective. Output: public/images/products/models/<slug>.webp (+ .png for PDFs).
  *
- *   node scripts/generate-model-images.mjs
+ *   node scripts/generate-model-images.mjs            all models
+ *   node scripts/generate-model-images.mjs H55C2      only the named ones
  */
 import sharp from "sharp";
 import fs from "node:fs";
@@ -14,7 +15,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = path.join(root, "public/images/products/h55c2.png"); // 2000×1414, transparent bg
 const OUT = path.join(root, "public/images/products/models");
 
-const MODELS = ["X45H2", "X45C2", "X55C2", "X55S2", "X55S4", "X27V4", "X42C2", "X42V2"];
+const MODELS = ["X45H2", "X45C2", "X55C2", "X55S2", "X55S4", "X27V4", "X42C2", "X42V2", "H55C2"]
+  .filter((name) => process.argv.length < 3 || process.argv.includes(name));
 
 // Region of the old "X25H4" decal on the base image.
 const BOX = { x0: 960, y0: 645, x1: 1115, y1: 730 };

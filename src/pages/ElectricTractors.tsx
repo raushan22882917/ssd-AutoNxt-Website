@@ -395,7 +395,7 @@ const CONTENT: Record<string, any> = {
       },
       {
         q: "क्या ऑटोनेक्स्ट इलेक्ट्रिक ट्रैक्टर के लिए लोन/फाइनेंस की सुविधा उपलब्ध है?",
-        a: "हाँ, ऑटोनेक्स्ट देश के प्रमुख सार्वजनिक और निजी बैंकों तथा गैर-बैंकिंग वित्तीय कंपनियों (NBFCs) के साथ मिलकर आसान फाइनेंसिंग और लोन विकल्प प्रदान करता है। किसान फसल कटाई के सीजन के अनुसार लचीली ईएमआई (EMI) योजनाएं चुन सकते हैं। इसके अलावा, ट्रैक्टर FAME-III योजना और राज्य स्तरीय ईवी सब्सिडी के तहत रोड टैक्स और रजिस्ट्रेशन छूट के लिए पात्र है, जिससे कुल लोन राशि कम हो जाती है।"
+        a: "हाँ, ऑटोनेक्स्ट देश के प्रमुख सार्वजनिक और निजी बैंकों तथा गैर-बैंकिंग वित्तीय कंपनियों (NBFCs) के साथ मिलकर आसान फाइनेंसिंग और लोन विकल्प प्रदान करता है। किसान फसल कटाई के सीजन के अनुसार लचीली ईएमआई (EMI) योजनाएं चुन सकते हैं। इसके अलावा, कुछ राज्य इलेक्ट्रिक वाहनों पर सब्सिडी या रोड टैक्स और रजिस्ट्रेशन में छूट देते हैं।"
       },
       {
         q: "मैं अपने खेत के लिए सही ऑटोनेक्स्ट मॉडल कैसे चुनूं?",
@@ -616,7 +616,7 @@ const CONTENT: Record<string, any> = {
       },
       {
         q: "लोन किंवा फायनान्सची सुविधा उपलब्ध आहे का?",
-        a: "होय, ऑटोनेक्स्टने अग्रगण्य बँका आणि कृषी कर्ज पुरवणाऱ्या NBFCs सोबत भागीदारी केली आहे. ग्राहक ३ ते ५ वर्षांच्या मुदतीवर कमी व्याजदरात कर्ज मिळवू शकतात. तसेच, FAME-III आणि राज्यस्तरीय सबसिडीमुळे नोंदणी शुल्क आणि रोड टॅक्समध्ये सूट मिळते, ज्यामुळे सुरुवातीचा खर्च अजून कमी होतो."
+        a: "होय, ऑटोनेक्स्टने अग्रगण्य बँका आणि कृषी कर्ज पुरवणाऱ्या NBFCs सोबत भागीदारी केली आहे. ग्राहक ३ ते ५ वर्षांच्या मुदतीवर कमी व्याजदरात कर्ज मिळवू शकतात. तसेच, काही राज्ये इलेक्ट्रिक वाहनांवर अनुदान किंवा रोड टॅक्स आणि नोंदणी शुल्कात सूट देतात."
       },
       {
         q: "यासाठी कोणत्या प्रकारच्या देखभालीची (maintenance) गरज असते?",
@@ -841,7 +841,7 @@ const CONTENT: Record<string, any> = {
       },
       {
         q: "ఫైనాన్స్ సదుపాయం ఉందా?",
-        a: "అవును, ప్రముఖ ప్రభుత్వ మరియు ప్రైవేట్ బ్యాంకులు, అలాగే NBFCల భాగస్వామ్యంతో ఆటోనెక్స్ట్ ఫైనాన్స్ సదుపాయాలను అందిస్తోంది. పంట కోత సమయాలకు అనుగుణంగా సులభమైన ఈఎంఐ (EMI) ఆప్షన్లను ఎంచుకోవచ్చు. FAME-III మరియు రాష్ట్ర ప్రభుత్వ ఈవీ సబ్సిడీల ద్వారా పన్ను మినహాయింపులు కూడా లభిస్తాయి."
+        a: "అవును, ప్రముఖ ప్రభుత్వ మరియు ప్రైవేట్ బ్యాంకులు, అలాగే NBFCల భాగస్వామ్యంతో ఆటోనెక్స్ట్ ఫైనాన్స్ సదుపాయాలను అందిస్తోంది. పంట కోత సమయాలకు అనుగుణంగా సులభమైన ఈఎంఐ (EMI) ఆప్షన్లను ఎంచుకోవచ్చు. కొన్ని రాష్ట్రాలు ఎలక్ట్రిక్ వాహనాలపై సబ్సిడీ లేదా రోడ్డు పన్ను, రిజిస్ట్రేషన్ మినహాయింపులు ఇస్తాయి."
       },
       {
         q: "దీనికి ఎలాంటి మెయింటెనెన్స్ అవసరం?",
@@ -895,6 +895,14 @@ const CONTENT: Record<string, any> = {
     requestPriceBtn: "ధర అభ్యర్థించండి",
     bookFreeDemoBtn: "ఉచిత డెమో బుక్ చేయండి"
   }
+};
+
+/** Card beside the introduction: [title, text]. */
+const CLEAN: Record<string, [string, string]> = {
+  en: ["100% Clean Energy", "Replacing old internal combustion diesel engines with premium silent lithium cells and high-voltage PMSM drivetrains."],
+  hi: ["100% स्वच्छ ऊर्जा", "पुराने डीजल इंजनों की जगह बेहतरीन, शांत लिथियम सेल और हाई-वोल्टेज PMSM ड्राइवट्रेन।"],
+  mr: ["100% स्वच्छ ऊर्जा", "जुन्या डिझेल इंजिनांच्या जागी उत्तम, शांत लिथियम सेल आणि हाय-व्होल्टेज PMSM ड्राइव्हट्रेन."],
+  te: ["100% స్వచ్ఛ శక్తి", "పాత డీజిల్ ఇంజిన్ల స్థానంలో మేలైన, నిశ్శబ్ద లిథియం సెల్స్, హై-వోల్టేజ్ PMSM డ్రైవ్‌ట్రెయిన్లు."],
 };
 
 export default function ElectricTractors() {
@@ -977,7 +985,7 @@ export default function ElectricTractors() {
       fullName: "AutoNxt X45C2 Commercial Tractor",
       badge: t.tractorDetailPage?.tractors?.x45c2?.badge || "High Efficiency",
       badgeColor: "bg-emerald-700 text-white",
-      image: "/images/3dtractorplaceholder.webp",
+      image: "/images/products/models/x45c2.webp",
       desc: t.tractorDetailPage?.tractors?.x45c2?.desc,
       specs: [
         { label: content.labelPower || "Power", value: "32 kW (45HP Equiv)" },
@@ -993,7 +1001,7 @@ export default function ElectricTractors() {
       fullName: "AutoNxt H55C2 Electric Tractor",
       badge: t.tractorDetailPage?.tractors?.h55c2?.badge || "High Performance",
       badgeColor: "bg-accent text-white",
-      image: "/images/products/h55c2.webp",
+      image: "/images/products/models/h55c2.webp",
       desc: t.tractorDetailPage?.tractors?.h55c2?.desc,
       specs: [
         { label: content.labelPower || "Power", value: "45 kW (55HP Equiv)" },
@@ -1122,7 +1130,7 @@ export default function ElectricTractors() {
               <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-6">
                 <Sparkles className="w-4 h-4 text-primary animate-pulse" />
                 <span className="text-primary text-xs font-bold uppercase tracking-widest">
-                  Zero Emissions · High Power
+                  {content.heroBadge}
                 </span>
               </div>
               <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15] tracking-tight text-foreground mb-6">
@@ -1173,9 +1181,9 @@ export default function ElectricTractors() {
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
                   <Leaf className="w-8 h-8 text-primary" />
                 </div>
-                <h3 className="font-display font-bold text-xl mb-3 text-foreground">100% Clean Energy</h3>
+                <h3 className="font-display font-bold text-xl mb-3 text-foreground">{CLEAN[lang]?.[0] ?? CLEAN.en[0]}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Replacing old internal combustion diesel engines with premium silent lithium cells and high-voltage PMSM drivetrains.
+                  {CLEAN[lang]?.[1] ?? CLEAN.en[1]}
                 </p>
               </div>
             </div>
@@ -1679,10 +1687,10 @@ export default function ElectricTractors() {
                   {/* Electric Cost Summary */}
                   <div className="flex justify-between items-center border-b border-border/60 pb-4">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">AutoNXT Electric Cost</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 ">AutoNXT Electric Cost</p>
                       <p className="text-sm font-semibold text-foreground/80 mt-1">{preset.name}</p>
                     </div>
-                    <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                    <p className="text-lg font-bold text-emerald-600 shrink-0">
                       ₹{Math.round(electricYearlyCost).toLocaleString("en-IN")}
                       <span className="text-xs text-muted-foreground font-normal">{content.perYear}</span>
                     </p>
@@ -1693,10 +1701,10 @@ export default function ElectricTractors() {
                     {/* Pulsing light */}
                     <div className="absolute inset-0 bg-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-                    <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">
+                    <p className="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2">
                       {content.annualSavings}
                     </p>
-                    <p className="text-3xl md:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight">
+                    <p className="text-3xl md:text-4xl font-extrabold text-emerald-600 tracking-tight">
                       ₹{Math.round(yearlySavings).toLocaleString("en-IN")}
                       <span className="text-sm text-muted-foreground font-bold tracking-normal">{content.perYear}</span>
                     </p>
@@ -1704,7 +1712,7 @@ export default function ElectricTractors() {
                 </div>
 
                 <div className="pt-8">
-                  <Button asChild size="lg" className="w-full bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-700 dark:hover:bg-emerald-600 text-white font-bold h-13 rounded-xl shadow-xl shadow-emerald-600/10">
+                  <Button asChild size="lg" className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold h-13 rounded-xl shadow-xl shadow-emerald-600/10">
                     <Link href={`/book?subject=Demo%20Inquiry%20from%20Savings%20Calculator&message=I%20used%20the%20savings%20calculator%20for%20the%20${preset.name}%20and%20calculated%20annual%20savings%20of%20about%20%E2%82%B9%20${Math.round(yearlySavings).toLocaleString("en-IN")}%2Fyear.%20I%20would%20like%20to%20schedule%20a%20free%20consultation%20and%20demo.`}>
                       {content.bookDemoBtn} <ArrowRight className="ml-2 w-4.5 h-4.5" />
                     </Link>

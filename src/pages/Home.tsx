@@ -4,7 +4,7 @@
 import SectionSkeleton from "@/components/home/SectionSkeleton";
 import LazyRender from "@/components/home/LazyRender";
 
-import { lazy, Suspense, useState, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 
 const TechShowcase = lazy(
@@ -23,7 +23,13 @@ const VideoShowcase = lazy(
   () => import("@/components/home/VideoShowcase")
 );
 
-import HeroAutomationSlide, { type HeroOverlayText } from "@/components/home/HeroAutomationSlide";
+import HeroFilm from "@/components/home/HeroFilm";
+import HowItWorks from "@/components/home/HowItWorks";
+import FilmVideo from "@/components/home/FilmVideo";
+import RealFootage from "@/components/product/RealFootage";
+import SectionHeading from "@/components/home/SectionHeading";
+import { CountUp, DriveIn, EASE, MaskText, Reel, ScrollExpand, Unfold, cinematic } from "@/components/home/Cinematic";
+import Tilt3D from "@/components/ui/tilt-3d";
 import SEO from "@/components/SEO";
 import {
   getOrgSchema,
@@ -35,23 +41,13 @@ import {
   getPersonSchema
 } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { PARTNERS, partnerPath } from "@/data/partners";
 import { ArrowRight, ChevronRight, Zap, BatteryCharging, ShieldCheck, Activity, Hammer, Building2, Shield, PlaneTakeoff, Factory, Leaf, Smartphone, CheckCircle, Monitor, MapPin, Bell, Wrench, Package, Ticket, CalendarDays, QrCode, User, IndianRupee, TrendingUp } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
-type HeroOverlaySlide = {
-  key: string;
-  backgroundSrc: string;
-  content: HeroOverlayText;
-  showFloatingCard?: boolean;
-  layout?: "full" | "compact";
-  variant?: "industry" | "loader" | "automation";
-};
-const HERO_ROTATE_MS = 8000;
-
 const tractor1 = "/images/products/x45h2.webp";
-const tractor2 = "/images/products/h55c2.webp";
+const tractorLarge = "/images/products/models/x45h2.webp";
+const tractor2 = "/images/products/models/h55c2.webp";
 const trailerImg = "/images/facility/left-wall.webp";
 const baifLogo = "/images/partners/baif-sm.webp";
 const dksmLogo = "/images/partners/dksm-sm.webp";
@@ -76,7 +72,6 @@ const PRODUCTS_META = [
     height: 424,
     slug: "x45h2",
     tagColor: "bg-primary/10 text-primary border-primary/20",
-    accentBar: "bg-primary",
     specs: [
       { icon: Zap },
       { icon: BatteryCharging },
@@ -89,7 +84,6 @@ const PRODUCTS_META = [
     height: 424,
     slug: "x45c2",
     tagColor: "bg-accent/10 text-accent border-accent/20",
-    accentBar: "bg-accent",
     specs: [
       { icon: Zap },
       { icon: BatteryCharging },
@@ -102,7 +96,6 @@ const PRODUCTS_META = [
     height: 636,
     slug: "h55c2",
     tagColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    accentBar: "bg-emerald-500",
     specs: [
       { icon: Zap },
       { icon: BatteryCharging },
@@ -120,79 +113,10 @@ const INDUSTRY_ICONS_MAP: Record<string, any> = {
   metal: Factory,
 };
 
-const INDUSTRY_COLORS_MAP: Record<string, { color: string; border: string }> = {
-  biomass: { color: "text-lime-300", border: "hover:border-lime-300" },
-  cement: { color: "text-orange-300", border: "hover:border-orange-300" },
-  construction: { color: "text-yellow-300", border: "hover:border-yellow-300" },
-  defence: { color: "text-red-300", border: "hover:border-primary/40" },
-  airport: { color: "text-sky-300", border: "hover:border-accent/40" },
-  metal: { color: "text-slate-300", border: "hover:border-slate-300" },
-};
-
-const BlurDivider = () => (
-  <div className="relative w-full h-px my-0 pointer-events-none z-10">
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-border/50 to-transparent" />
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent blur-[2px]" />
-  </div>
-);
+const WHY_ICONS = [IndianRupee, Wrench, Shield, Activity, Zap];
 
 export default function Home() {
   const { t, lang } = useLang();
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const checkIsDesktop = () => setIsDesktop(window.innerWidth >= 1024);
-    checkIsDesktop();
-    window.addEventListener("resize", checkIsDesktop);
-    return () => window.removeEventListener("resize", checkIsDesktop);
-  }, []);
-  const baseOverlayContent = t.home.heroAutomation;
-  const heroSlides: HeroOverlaySlide[] = [
-    {
-      key: "image1",
-      backgroundSrc: "/images/hero/image1.webp",
-      variant: "automation",
-      content: baseOverlayContent,
-    },
-    {
-      key: "image2",
-      backgroundSrc: "/images/hero/image2.webp",
-      showFloatingCard: true,
-      layout: "compact",
-      variant: "industry",
-      content: {
-        ...baseOverlayContent,
-        titlePart1: `${t.home.heroDescs[0].titlePart1} `,
-        titleHighlight: t.home.heroDescs[0].titleHighlight,
-        subtitle: t.home.heroDescs[0].normalText,
-      },
-    },
-    {
-      key: "image3",
-      backgroundSrc: "/images/hero/image3.webp",
-      layout: "compact",
-      variant: "loader",
-      content: {
-        ...baseOverlayContent,
-        titlePart1: `${t.home.heroDescs[2].titlePart1} `,
-        titleHighlight: t.home.heroDescs[2].titleHighlight,
-        subtitle: t.home.heroDescs[2].normalText,
-      },
-    },
-  ];
-  const [heroIndex, setHeroIndex] = useState(0);
-
-  useEffect(() => {
-    setHeroIndex(0);
-  }, [lang]);
-
-  useEffect(() => {
-    if (heroSlides.length <= 1) return;
-    const timer = setInterval(() => {
-      setHeroIndex((prev) => (prev + 1) % heroSlides.length);
-    }, HERO_ROTATE_MS);
-    return () => clearInterval(timer);
-  }, [heroSlides.length]);
-
   const teaserProducts = t.home.products.map((p, i) => ({
     ...p,
     ...PRODUCTS_META[i],
@@ -222,7 +146,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="w-full flex flex-col min-h-screen pt-16">
+    <div className="w-full flex flex-col min-h-screen">
       <SEO
         title={t.home.metaTitle}
         description={t.home.heroDesc}
@@ -230,61 +154,51 @@ export default function Home() {
         url="/"
       />
 
-      {/* ── HERO ── */}
-      <section className="relative w-full overflow-hidden bg-background">
-        <div className="relative w-full leading-[0]">
-          {heroSlides.map((slide, i) => (
-            <motion.div
-              key={slide.key}
-              className={`w-full ${i === 0 ? "relative" : "absolute inset-0"}`}
-              animate={{ opacity: heroIndex === i ? 1 : 0 }}
-              transition={{ duration: 0.6 }}
-              aria-hidden={heroIndex !== i}
-            >
-              <HeroAutomationSlide
-                backgroundSrc={slide.backgroundSrc}
-                content={slide.content}
-                showFloatingCard={slide.showFloatingCard}
-                layout={slide.layout}
-                variant={slide.variant}
-                isFirstSlide={i === 0}
-              />
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <BlurDivider />
+      <HeroFilm />
 
       {/* ── STATS BAR ── */}
-      <section className="pt-3 pb-6 md:pt-5 md:pb-10 bg-muted/30">
+      <section className="relative z-10 bg-background py-14 md:py-20">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 divide-x divide-border">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-8">
             {t.home.stats.map((stat, i) => (
               <motion.div
                 key={i}
-                className="flex flex-col items-center justify-center text-center px-4"
-                initial={{ opacity: 0, y: 20 }}
+                className="relative pt-6"
+                initial={cinematic ? { opacity: 0, y: 32 } : false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ duration: 0.7, ease: EASE, delay: i * 0.1 }}
               >
-                <p className="font-display text-3xl md:text-4xl font-bold text-primary mb-1">{stat.value}</p>
-                <p className="text-sm font-semibold text-foreground mb-0.5">{stat.label}</p>
-                <p className="text-xs text-muted-foreground leading-snug">{stat.sub}</p>
+                <span className="absolute inset-x-0 top-0 h-px bg-foreground/15" />
+                <motion.span
+                  className="absolute left-0 top-0 h-px w-full origin-left bg-primary"
+                  initial={cinematic ? { scaleX: 0 } : false}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: EASE, delay: 0.2 + i * 0.15 }}
+                />
+                <p className="font-display text-4xl font-semibold leading-none tracking-tight tabular-nums sm:text-5xl lg:text-6xl">
+                  <CountUp value={stat.value} />
+                </p>
+                <p className="mt-4 text-base font-semibold">{stat.label}</p>
+                <p className="mt-1 text-sm leading-snug text-muted-foreground">{stat.sub}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <BlurDivider />
+      {/* ── PRODUCT DEMO ── */}
+      <HowItWorks />
+
+      {/* ── REAL FOOTAGE ── */}
+      <RealFootage clips={["bales", "container", "briquettes", "grabber", "tow"]} />
 
       {/* ── TRUSTED BY ── */}
-      <section id="partners" className="pt-3 pb-6 md:pt-5 md:pb-10 bg-background scroll-mt-24">
+      <section id="partners" className="bg-background pt-12 pb-4 md:pt-16 scroll-mt-24">
         <div className="container mx-auto px-4 md:px-8">
           <motion.p
-            className="text-center text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6 md:mb-10"
+            className="mb-6 text-sm font-medium text-muted-foreground"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -307,9 +221,9 @@ export default function Home() {
                           href={partnerPath(PARTNERS[i].slug)}
                           tabIndex={copy === 1 ? -1 : undefined}
                           aria-label={copy === 0 ? `${partnerName} — how AutoNxt works with them` : undefined}
-                          className="group flex w-64 items-center gap-2 bg-card border border-border hover:border-primary/40 hover:shadow-md hover:shadow-primary/5 hover:-translate-y-0.5 transition-all duration-200 rounded-xl pl-3 pr-3 py-3 cursor-pointer"
+                          className="group flex w-72 items-center gap-3 rounded-xl px-3 py-3 transition-colors duration-200 hover:bg-muted cursor-pointer"
                         >
-                        <div className={`${meta.size} rounded-lg ${meta.logoBg} flex items-center justify-center flex-shrink-0 overflow-hidden p-1.5 group-hover:scale-110 transition-transform duration-300`}>
+                        <div className={`${meta.size} rounded-lg ${meta.logoBg} flex items-center justify-center flex-shrink-0 overflow-hidden p-1.5`}>
                           <img
                             src={meta.img}
                             alt={copy === 0 ? partnerName : ""}
@@ -321,7 +235,7 @@ export default function Home() {
                         <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors leading-tight">
                           {partnerName}
                         </span>
-                          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-muted-foreground opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-primary transition-all" />
+                          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:text-primary transition-opacity" />
                         </Link>
                       </li>
                     );
@@ -333,248 +247,180 @@ export default function Home() {
         </div>
       </section>
 
-      <BlurDivider />
-
       {/* ── PRODUCT TEASER ── */}
-      <section className="pt-4 pb-8 md:pt-8 md:pb-16 bg-background relative overflow-hidden">
-
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="flex flex-row justify-between items-center gap-3 mb-8 md:mb-12">
-            <div className="flex-1 min-w-0">
-              <motion.div
-                className="flex items-center gap-2 md:gap-3 mb-1.5 md:mb-3"
-                initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-              >
-                <div className="h-px w-6 md:w-10 bg-primary rounded-full" />
-                <p className="text-primary font-bold text-[10px] md:text-sm uppercase tracking-widest">{t.home.lineupTag}</p>
-              </motion.div>
-              <motion.h2
-                className="font-display text-lg sm:text-2xl md:text-4xl lg:text-5xl font-bold text-foreground leading-[1.1]"
-                initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              >
-                {t.home.lineupTitle}
-              </motion.h2>
-            </div>
-            <Link href="/electric-tractors/" className="shrink-0 mt-3 md:mt-0">
-              <Button variant="outline" size="sm" className="text-[10px] md:text-sm h-7 md:h-10 px-2.5 md:px-4">
-                Electric Tractors <ChevronRight className="w-3.5 h-3.5 md:w-4 md:h-4 ml-0.5 md:ml-1" />
+      <section className="bg-background py-14 md:py-24">
+        <div className="container mx-auto px-4 md:px-8">
+          <SectionHeading
+            tag={t.home.lineupTag}
+            title={t.home.lineupTitle}
+            action={
+              <Button asChild variant="outline" size="lg" className="lg:ml-auto">
+                <Link href="/electric-tractors/">
+                  Electric Tractors <ChevronRight className="w-4 h-4" />
+                </Link>
               </Button>
-            </Link>
-          </div>
+            }
+          />
 
-          {/* Product cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
-            {teaserProducts.map((p, i) => (
-              <motion.div
-                key={i}
-                className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300"
-                initial={{ opacity: 0, scale: 0.95, y: 30 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12, duration: 0.5, ease: "easeOut" }}
-                whileHover={{ scale: 1.02, y: -8, transition: { type: "spring", stiffness: 280, damping: 22 } }}
-                data-testid={`card-product-${i}`}
-              >
-                {/* Top accent bar */}
-                <div className={`h-1 w-full ${p.accentBar}`} />
+          {/* The first tractor leads with its film; the other two sit beside it */}
+          <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-12 lg:grid-rows-2">
+            {teaserProducts.map((p, i) => {
+              const lead = i === 0;
+              return (
+                <Tilt3D
+                  key={i}
+                  max={lead ? 0 : 5}
+                  className={lead ? "lg:col-span-7 lg:row-span-2" : "lg:col-span-5"}
+                >
+                  <motion.article
+                    className={`tilt-3d group relative flex h-full flex-col rounded-2xl ${
+                      lead ? "border border-border bg-card" : "border border-border bg-card sm:flex-row"
+                    }`}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.08, duration: 0.45, ease: "easeOut" }}
+                    data-testid={`card-product-${i}`}
+                  >
+                    {lead && (
+                      <div className="relative flex-1">
+                        <span className="absolute left-4 top-4 z-10 rounded-md bg-primary px-2.5 py-1 text-xs font-semibold text-white">{p.tag}</span>
+                        <div className="relative aspect-[3/2] h-full w-full overflow-hidden rounded-t-2xl bg-muted"><FilmVideo name="real/film-x45h2" poster="real/film-x45h2" alt={p.name} /></div>
+                      </div>
+                    )}
+                    {!lead && (
+                    <div
+                      className={`tilt-3d relative flex items-center justify-center ${
+                        lead
+                          ? "flex-1 rounded-t-2xl bg-[radial-gradient(closest-side,hsl(214_40%_32%),transparent)] px-6 pb-2 pt-14"
+                          : "shrink-0 rounded-t-2xl bg-muted px-2 pb-4 pt-12 sm:w-[44%] sm:rounded-l-2xl sm:rounded-tr-none"
+                      }`}
+                    >
+                      <span
+                        style={{ "--z": "30px" } as React.CSSProperties}
+                        className={`tilt-layer absolute left-4 top-4 rounded-md px-2.5 py-1 text-xs font-semibold ${
+                          lead ? "bg-primary text-white" : p.tagColor
+                        }`}
+                      >
+                        {p.tag}
+                      </span>
+                      <div className="tilt-layer w-full" style={{ "--z": "70px", "--pop": 1.04 } as React.CSSProperties}>
+                        <img
+                          src={lead ? tractorLarge : p.img}
+                          alt={p.name}
+                          width={lead ? 1200 : p.width}
+                          height={lead ? 820 : p.height}
+                          className={`mx-auto h-auto object-contain ${lead ? "w-full max-w-[560px]" : "w-full max-w-[280px] sm:scale-110"}`}
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
 
-                {/* Image area */}
-                <div className="relative bg-muted/30 flex items-center justify-center px-5 pt-3 pb-3 sm:px-8 sm:pt-8 sm:pb-4 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-muted/60 to-transparent pointer-events-none" />
-                  <img
-                    src={p.img}
-                    alt={p.name}
-                    width={p.width}
-                    height={p.height}
-                    className="h-[clamp(90px,22vw,130px)] sm:h-36 object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500 relative z-10"
-                    loading="lazy"
-                  />
-                  {/* Tag badge */}
-                  <span className={`absolute top-3 left-3 sm:top-4 sm:left-4 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border ${p.tagColor}`}>
-                    {p.tag}
-                  </span>
-                </div>
+                    )}
+                    <div className={`flex min-w-0 flex-col ${lead ? "p-6 md:p-8" : "flex-1 p-5 md:p-6"}`}>
+                      <p className={`text-sm text-muted-foreground`}>{p.type}</p>
+                      <h3 className={`mt-1 font-display font-semibold tracking-tight ${lead ? "text-3xl md:text-4xl" : "text-2xl"}`}>{p.name}</h3>
+                      <p className={`mt-2 text-sm leading-relaxed ${lead ? "max-w-[52ch] text-muted-foreground md:text-base" : "text-muted-foreground"}`}>{p.desc}</p>
 
-                {/* Content */}
-                <div className="p-3 sm:p-4.5 space-y-3.5 sm:space-y-4">
-                  <div>
-                    <p className="text-[10px] sm:text-[11px] text-muted-foreground font-semibold uppercase tracking-widest mb-1">{p.type}</p>
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors">{p.name}</h3>
-                    <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed mt-1.5 sm:mt-2">{p.desc}</p>
-                  </div>
+                      <dl className={`mt-5 grid grid-cols-3 border-y divide-x divide-border border-border`}>
+                        {p.specs.map((spec, si) => (
+                          <div key={si} className="px-3 py-3 first:pl-0">
+                            <dt className={`text-xs text-muted-foreground`}>{spec.label}</dt>
+                            <dd className={`mt-0.5 font-semibold tabular-nums ${lead ? "text-lg md:text-xl" : "text-sm"}`}>{spec.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
 
-                  {/* Specs row */}
-                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2 pt-0.5 sm:pt-1">
-                    {p.specs.map((s, si) => {
-                      const Icon = s.icon;
-                      return (
-                        <div key={si} className="bg-muted/50 rounded-lg sm:rounded-xl px-2 py-1.5 sm:px-2.5 sm:py-2 text-center border border-border/60">
-                          <p className="text-[clamp(8px,2vw,10px)] sm:text-xs text-muted-foreground uppercase tracking-wide font-medium mb-0.5 sm:mb-1">{s.label}</p>
-                          <p className="text-[clamp(10px,2.5vw,13px)] sm:text-sm text-foreground font-bold">{s.value}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  <Button asChild size="sm" variant="outline" className="w-full h-8 sm:h-9 text-xs sm:text-sm mt-0.5 sm:mt-1 group-hover:border-primary group-hover:text-primary transition-colors">
-                    <Link href={`/product/${p.slug}/`} aria-label={`${t.home.viewDetails} - ${p.name}`}>
-                      {t.home.viewDetails} <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 ml-1 sm:ml-1.5" />
-                    </Link>
-                  </Button>
-                </div>
-              </motion.div>
-            ))}
+                      <div className="mt-auto pt-5">
+                        <Button asChild variant={lead ? "default" : "outline"} size="lg" className={lead ? "" : "w-full"}>
+                          <Link href={`/product/${p.slug}/`} aria-label={`${t.home.viewDetails} - ${p.name}`}>
+                            {t.home.viewDetails} <ArrowRight className="w-4 h-4" />
+                          </Link>
+                        </Button>
+                      </div>
+                    </div>
+                  </motion.article>
+                </Tilt3D>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <BlurDivider />
-
       {/* ── FEATURES ── */}
-      <section className="pt-4 pb-8 md:pt-8 md:pb-16 bg-background relative overflow-hidden">
-
+      <section className="bg-muted/60 py-14 md:py-24">
         <div className="container mx-auto px-4 md:px-8">
-          {/* Asymmetric header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
-            <div>
-              <motion.div
-                className="flex items-center gap-3 mb-4"
-                initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-              >
-                <div className="h-px w-10 bg-primary rounded-full" />
-                <p className="text-primary font-bold text-sm uppercase tracking-widest">{t.home.precisionTag}</p>
-              </motion.div>
-              <motion.h2
-                className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.08]"
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.05 }}
-              >
-                {t.home.precisionTitle}
-              </motion.h2>
-            </div>
-            <motion.p
-              className="text-muted-foreground text-lg max-w-sm lg:text-right"
-              initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.15 }}
-            >
-              {t.home.precisionDesc}
-            </motion.p>
-          </div>
-
-          {/* Feature image */}
-          <motion.div
-            className="w-full rounded-2xl overflow-hidden border border-border shadow-2xl"
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-          >
+          <SectionHeading tag={t.home.precisionTag} title={t.home.precisionTitle} desc={t.home.precisionDesc} />
+          <Unfold>
             <img
               src={t.home.featureImage}
               alt={t.home.featureImageAlt}
               width={1200}
               height={800}
-              className="w-full h-auto object-cover"
+              className="h-auto w-full rounded-2xl border border-border shadow-xl"
               loading="lazy"
             />
-          </motion.div>
+          </Unfold>
         </div>
       </section>
-
-      <BlurDivider />
 
       {/* ── INDUSTRIAL SOLUTIONS ── */}
-      <section className="pt-4 pb-8 md:pt-8 md:pb-16 bg-background">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">{t.home.industryTag}</p>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground">{t.home.industryHeading}</h2>
-            <p className="text-muted-foreground mt-4 text-lg">
-              {t.home.industryDesc}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+      <Reel
+        header={<SectionHeading tag={t.home.industryTag} title={t.home.industryHeading} desc={t.home.industryDesc} />}
+        footer={
+          <Button asChild size="lg" variant="outline" data-testid="btn-all-industries">
+            <Link href="/industry/">
+              {t.home.exploreAllIndustries} <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
+        }
+      >
             {t.industryPage.industries.map((sol, i) => {
               const IconComponent = INDUSTRY_ICONS_MAP[sol.slug] || Leaf;
-              const styleMeta = INDUSTRY_COLORS_MAP[sol.slug] || { color: "text-lime-300", border: "hover:border-lime-300" };
               return (
-                <motion.div
-                  key={i}
-                  className="group"
-                  initial={{ opacity: 0, scale: 0.95, y: 30 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.07, duration: 0.5, ease: "easeOut" }}
-                  whileHover={{ scale: 1.04, y: -8, transition: { type: "spring", stiffness: 300, damping: 22 } }}
-                  data-testid={`card-industry-${i}`}
-                >
-                  <Link href={`/industry/${sol.slug}/`} className="block h-full" aria-label={`${sol.title} - ${sol.short}`}>
-                    <Card className={`bg-card border border-border ${styleMeta.border} hover:shadow-xl transition-all duration-300 h-full overflow-hidden cursor-pointer`}>
-                      {/* Photo header */}
-                      <div className="relative w-full aspect-[8/5] overflow-hidden">
-                        {(() => {
-                          const INDUSTRY_IMG_DIMENSIONS: Record<string, { w: number; h: number }> = {
-                            biomass: { w: 1000, h: 881 },
-                            cement: { w: 1000, h: 897 },
-                            construction: { w: 1000, h: 750 },
-                            defence: { w: 1000, h: 563 },
-                            airport: { w: 1000, h: 667 },
-                            metal: { w: 1000, h: 800 },
-                          };
-                          const dim = INDUSTRY_IMG_DIMENSIONS[sol.slug] || { w: 1000, h: 800 };
-                          return (
-                            <img
-                              src={sol.img}
-                              alt={sol.title}
-                              width={dim.w}
-                              height={dim.h}
-                              className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-700"
-                              loading="lazy"
-                            />
-                          );
-                        })()}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
-                        {/* Icon + label overlay */}
-                        <div className="absolute bottom-3 left-3.5 sm:bottom-3.5 sm:left-4 flex items-center gap-2">
-                          <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg ${sol.bg} flex items-center justify-center shrink-0`}>
-                            <IconComponent className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${styleMeta.color}`} />
-                          </div>
-                          <span className="text-white text-[10.5px] sm:text-[12px] font-bold uppercase tracking-widest drop-shadow-sm">{sol.short}</span>
-                        </div>
-                        {/* Arrow hint on hover */}
-                        <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <ArrowRight className="w-3.5 h-3.5 text-white" />
-                        </div>
+                <Tilt3D key={i} max={6}>
+                  <motion.div
+                    className="group h-full"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: (i % 3) * 0.08, duration: 0.45, ease: "easeOut" }}
+                    data-testid={`card-industry-${i}`}
+                  >
+                    <Link
+                      href={`/industry/${sol.slug}/`}
+                      className="relative flex h-full min-h-[320px] flex-col justify-end overflow-hidden rounded-2xl bg-muted text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      aria-label={`${sol.title} - ${sol.short}`}
+                    >
+                      <img
+                        src={sol.img}
+                        alt={sol.title}
+                        width={1000}
+                        height={800}
+                        className="tilt-photo absolute inset-0 h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 via-45% to-transparent" />
+                      <div className="relative p-5 md:p-6">
+                        <p className="mb-2 flex items-center gap-2 text-sm font-medium text-white/85">
+                          <IconComponent className="h-4 w-4" strokeWidth={1.75} />
+                          {sol.short}
+                        </p>
+                        <h3 className="flex items-start justify-between gap-3 font-display text-xl font-semibold md:text-2xl">
+                          {sol.title}
+                          <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-white/70 transition-[transform,color] duration-200 group-hover:translate-x-1 group-hover:text-white" />
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-white/80">{sol.desc}</p>
                       </div>
-                      <CardContent className="p-4 sm:p-5">
-                        <h3 className="text-base sm:text-lg font-bold text-foreground mb-1.5 sm:mb-2 group-hover:text-primary transition-colors">{sol.title}</h3>
-                        <p className="text-muted-foreground text-[13px] sm:text-sm leading-relaxed">{sol.desc}</p>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                </motion.div>
+                    </Link>
+                  </motion.div>
+                </Tilt3D>
               );
             })}
-          </div>
-
-          <motion.div
-            className="mt-12 text-center"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <Link href="/industry/">
-              <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white font-semibold" data-testid="btn-all-industries">
-                {t.home.exploreAllIndustries} <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      <BlurDivider />
+      </Reel>
 
       {/* ── TECH SHOWCASE: Battery + Motor ── */}
-      <section className="pt-4 pb-8 md:pt-8 md:pb-16 bg-background">
+      <section className="overflow-x-clip bg-muted/60 py-14 md:py-24">
         <div className="container mx-auto px-4 md:px-8">
           <LazyRender minHeight="1200px">
             <Suspense fallback={<SectionSkeleton />}>
@@ -584,29 +430,29 @@ export default function Home() {
         </div>
       </section>
 
-      <BlurDivider />
-
       {/* ── FIELD PHOTO BANNER ── */}
-      <section className="relative w-full h-[220px] sm:h-[300px] md:h-[400px] lg:h-[450px] overflow-hidden">
-        <img
-          src={t.home.fieldBannerImage}
-          alt="From Sunrise to Sunset — Autonxt in the Fields of India"
-          className="w-full h-full object-cover block"
-        />
-        <div className="absolute inset-0 bg-gradient-to-tr from-black/65 via-black/25 to-transparent pointer-events-none" />
+      <ScrollExpand
+        className="h-[520px] bg-background md:h-[clamp(560px,92svh,900px)]"
+        media={
+          <div className="relative h-full w-full">
+            <FilmVideo name="real/sugarcane" poster="real/sugarcane" alt={t.home.real.clips.sugarcane} />
+          </div>
+        }
+      >
+        <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/30 to-transparent pointer-events-none" />
         <div className="absolute inset-x-0 bottom-0 flex items-end pointer-events-none">
-          <div className="container mx-auto px-4 md:px-6 pb-8 md:pb-12 lg:pb-14 pointer-events-auto">
+          <div className="container mx-auto px-4 md:px-8 pb-8 md:pb-12 lg:pb-14 pointer-events-auto">
             <motion.div
               className="max-w-xl text-left"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <p className="text-primary font-bold text-sm uppercase tracking-widest mb-3">
+              <p className="text-white/85 font-medium text-sm mb-3">
                 {t.home.fieldBannerTag}
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3 md:mb-4 leading-tight">
-                {t.home.fieldBannerTitle}
+              <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight text-white mb-3 md:mb-4 leading-tight">
+                <MaskText text={t.home.fieldBannerTitle} />
               </h2>
               <p className="text-white/85 text-base md:text-lg mb-5 md:mb-6 max-w-lg">
                 {t.home.fieldBannerDesc}
@@ -619,9 +465,7 @@ export default function Home() {
             </motion.div>
           </div>
         </div>
-      </section>
-
-      <BlurDivider />
+      </ScrollExpand>
 
       {/* ── VIDEOS ── */}
       <LazyRender minHeight="600px" placeholder={<SectionSkeleton />}>
@@ -630,20 +474,10 @@ export default function Home() {
         </Suspense>
       </LazyRender>
 
-      <BlurDivider />
-
       {/* ── SOFTWARE WE DELIVER ── */}
-      <section className="pt-4 pb-8 md:pt-8 md:pb-16 bg-background">
+      <section className="bg-background pt-6 pb-14 md:pt-8 md:pb-20">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center mb-6 md:mb-12">
-            <motion.p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>{t.home.softwareTag}</motion.p>
-            <motion.h2 className="font-display text-4xl md:text-5xl font-bold text-foreground" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              {t.home.softwareHeading}
-            </motion.h2>
-            <motion.p className="text-muted-foreground mt-4 max-w-xl mx-auto" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-              {t.home.softwareDesc}
-            </motion.p>
-          </div>
+          <SectionHeading tag={t.home.softwareTag} title={t.home.softwareHeading} desc={t.home.softwareDesc} />
         </div>
 
         <LazyRender minHeight="520px">
@@ -782,69 +616,44 @@ export default function Home() {
         </div>
       </section> */}
 
-      <BlurDivider />
-
       {/* ── WHY AUTONXT? ── */}
-      <section className="py-12 md:py-20 bg-neutral-50 relative overflow-hidden" id="why-autonxt">
-        {/* Decorative background gradients */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-            <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">
-              Why Switching Makes Sense
-            </p>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">
-              {t.home.whyAutoNXT.title}
-            </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed">
-              Explore the educational reasons why electric tractors are replacing conventional diesel powertrains across Indian fields.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto justify-center">
+      <section className="bg-muted/60 py-14 md:py-24" id="why-autonxt">
+        <div className="container mx-auto px-4 md:px-8">
+          <SectionHeading
+            tag={t.home.whyAutoNXT.tag}
+            title={t.home.whyAutoNXT.title}
+            desc={t.home.whyAutoNXT.desc}
+          />
+          <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-5">
             {t.home.whyAutoNXT.bullets.map((bullet, idx) => {
-              const icons = [
-                <IndianRupee className="w-8 h-8 text-primary" />,
-                <Wrench className="w-8 h-8 text-primary" />,
-                <Shield className="w-8 h-8 text-primary" />,
-                <Activity className="w-8 h-8 text-primary" />,
-                <Zap className="w-8 h-8 text-primary" />
-              ];
-              const colors = [
-                "from-red-500/10 to-transparent",
-                "from-blue-500/10 to-transparent",
-                "from-green-500/10 to-transparent",
-                "from-amber-500/10 to-transparent",
-                "from-purple-500/10 to-transparent"
-              ];
+              const Icon = WHY_ICONS[idx] ?? Zap;
               return (
-                <motion.div
+                <motion.li
                   key={idx}
-                  initial={{ opacity: 0, y: 20 }}
+                  className="relative flex gap-4 border-t border-foreground/15 py-6 lg:flex-col lg:gap-0 lg:py-8"
+                  initial={cinematic ? { opacity: 0, y: 40 } : false}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ delay: idx * 0.1, duration: 0.5 }}
-                  className={`bg-white border border-border/80 hover:border-primary/30 rounded-2xl p-6 md:p-8 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between relative overflow-hidden`}
+                  viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                  transition={{ duration: 0.7, ease: EASE, delay: idx * 0.12 }}
                 >
-                  <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl ${colors[idx]} rounded-bl-full opacity-50 group-hover:scale-110 transition-transform duration-300 pointer-events-none`} />
+                  <motion.span
+                    className="absolute -top-px left-0 h-px w-full origin-left bg-primary"
+                    initial={cinematic ? { scaleX: 0 } : false}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                    transition={{ duration: 0.9, ease: EASE, delay: 0.3 + idx * 0.25 }}
+                  />
+                  <Icon className="h-7 w-7 shrink-0 text-primary lg:mb-10" strokeWidth={1.5} />
                   <div>
-                    <div className="w-14 h-14 rounded-xl bg-primary/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 relative">
-                      <div className="absolute inset-0 bg-primary/10 rounded-xl blur opacity-0 group-hover:opacity-100 transition-opacity" />
-                      {icons[idx]}
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3 font-display">{bullet.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">{bullet.desc}</p>
+                    <h3 className="font-display text-xl font-semibold leading-snug text-foreground">{bullet.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{bullet.desc}</p>
                   </div>
-                </motion.div>
+                </motion.li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </section>
-
-      <BlurDivider />
 
       {/* ── FAQ ── */}
       <LazyRender minHeight="1200px">
@@ -853,35 +662,31 @@ export default function Home() {
         </Suspense>
       </LazyRender>
 
-      <BlurDivider />
-
       {/* ── CTA ── */}
-      <section className="pt-5 pb-10 md:pt-7 md:pb-14 bg-surface-dark text-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-primary/10 pointer-events-none" />
-        <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="max-w-xl mx-auto"
-          >
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3">{t.home.ctaTitle}</h2>
-            <p className="text-white/65 text-sm md:text-base lg:text-lg mb-6 md:mb-8 leading-relaxed">
-              {t.home.ctaDesc}
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-3">
-              <Link href="/book/">
-                <Button size="lg" className="h-11 md:h-13 px-8 md:px-10 text-sm md:text-base bg-primary text-white hover:bg-primary/90 font-semibold w-full sm:w-auto" data-testid="btn-cta-book">
-                  {t.home.bookNow}
-                </Button>
-              </Link>
-              <Link href="/about/">
-                <Button size="lg" variant="outline" className="h-11 md:h-13 px-8 md:px-10 text-sm md:text-base border-white/30 text-white hover:bg-white/10 font-semibold w-full sm:w-auto" data-testid="btn-cta-story">
-                  {t.home.ourStory}
-                </Button>
-              </Link>
+      <section className="relative overflow-hidden bg-background">
+        <div className="container mx-auto grid items-center gap-4 px-4 pt-14 md:px-8 lg:grid-cols-2 lg:gap-12 lg:py-16">
+          <div className="max-w-xl">
+            <h2 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl"><MaskText text={t.home.ctaTitle} /></h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{t.home.ctaDesc}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="min-h-12 text-base" data-testid="btn-cta-book">
+                <Link href="/book/">{t.home.bookNow}</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="min-h-12 text-base" data-testid="btn-cta-story">
+                <Link href="/about/">{t.home.ourStory}</Link>
+              </Button>
             </div>
-          </motion.div>
+          </div>
+          <DriveIn className="bg-[radial-gradient(closest-side,hsl(214_70%_90%),transparent)]">
+            <img
+              src={tractorLarge}
+              alt=""
+              width={1200}
+              height={820}
+              loading="lazy"
+              className="mx-auto h-auto w-full max-w-[620px]"
+            />
+          </DriveIn>
         </div>
       </section>
     </div>

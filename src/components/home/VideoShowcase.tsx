@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
+import SectionHeading from "@/components/home/SectionHeading";
+import Tilt3D from "@/components/ui/tilt-3d";
 import { OptimizedImg } from "@/components/ui/optimized-img";
 
 const VIDEO_IDS = [
@@ -18,23 +20,14 @@ function VideoShowcase() {
   const { t } = useLang();
 
   return (
-    <section className="pt-5 pb-10 md:pt-8 md:pb-16 bg-background">
+    <section className="bg-background py-14 md:py-24">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
-          <div>
-            <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">
-              {t.home.videoActionTag}
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
-              {t.home.videoHeading}
-            </h2>
-            <p className="text-muted-foreground mt-3 max-w-xl">{t.home.videoSub}</p>
-          </div>
+        <SectionHeading tag={t.home.videoActionTag} title={t.home.videoHeading} desc={t.home.videoSub} action={
           <a
             href="https://www.youtube.com/@autonxtautomation8368"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-shrink-0"
+            className="lg:ml-0"
           >
             <Button
               variant="outline"
@@ -46,49 +39,50 @@ function VideoShowcase() {
               {t.home.viewChannel}
             </Button>
           </a>
-        </div>
+        } />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {t.home.videos.map((title, i) => {
             const id = VIDEO_IDS[i];
             return (
+              <Tilt3D key={id} max={i === 0 ? 4 : 7} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : ""}>
               <motion.a
-                key={id}
                 href={`https://www.youtube.com/watch?v=${id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative rounded-xl overflow-hidden border border-border hover:border-primary/40 hover:shadow-lg transition-all block bg-black"
+                className="group relative flex h-full min-h-[200px] flex-col justify-end overflow-hidden rounded-2xl border border-border bg-card"
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: (i % 3) * 0.08 }}
               >
-                <div className="relative aspect-video">
+                <div className={`relative w-full flex-1 overflow-hidden ${i === 0 ? "min-h-[220px]" : "aspect-video"}`}>
                   <OptimizedImg
                     src={`/images/videos/${id}.jpg`}
                     alt={title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                    className="absolute inset-0 h-full w-full object-cover tilt-photo"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-12 h-12 bg-primary/90 group-hover:bg-primary rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-all duration-300">
+                    <div className={`flex items-center justify-center rounded-full bg-primary ${i === 0 ? "h-20 w-20" : "h-12 w-12"}`}>
                       <div className="w-0 h-0 border-t-[8px] border-b-[8px] border-l-[14px] border-transparent border-l-white ml-0.5" />
                     </div>
                   </div>
                 </div>
-                <div className="p-3 bg-card">
-                  <p className="text-xs font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
+                <div className="px-4 py-3">
+                  <p className={`font-medium leading-snug text-foreground ${i === 0 ? "text-lg" : "text-sm"}`}>
                     {title}
                   </p>
                 </div>
               </motion.a>
+              </Tilt3D>
             );
           })}
         </div>
 
-        <div className="text-center mt-10">
+        <div className="mt-8 md:mt-10">
           <Link href="/gallery">
             <Button
               variant="outline"

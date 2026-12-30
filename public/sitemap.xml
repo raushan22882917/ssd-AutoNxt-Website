@@ -72,6 +72,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/product/x55c2/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/product/x55c2/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/product/x55c2/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/product/x55c2/?lang=te" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/product/x55c2/" />
   </url>
   <url>
@@ -80,6 +83,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/product/x55s2/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/product/x55s2/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/product/x55s2/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/product/x55s2/?lang=te" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/product/x55s2/" />
   </url>
   <url>
@@ -88,6 +94,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/product/x55s4/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/product/x55s4/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/product/x55s4/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/product/x55s4/?lang=te" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/product/x55s4/" />
   </url>
   <url>
@@ -96,6 +105,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/product/x27v4/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/product/x27v4/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/product/x27v4/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/product/x27v4/?lang=te" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/product/x27v4/" />
   </url>
   <url>
@@ -104,6 +116,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/product/x42c2/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/product/x42c2/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/product/x42c2/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/product/x42c2/?lang=te" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/product/x42c2/" />
   </url>
   <url>
@@ -112,6 +127,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/product/x42v2/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/product/x42v2/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/product/x42v2/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/product/x42v2/?lang=te" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/product/x42v2/" />
   </url>
   <url>
@@ -120,6 +138,9 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/product/specs/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/product/specs/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/product/specs/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/product/specs/?lang=te" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/product/specs/" />
   </url>
   <url>
@@ -388,62 +409,112 @@
   </url>
   <url>
     <loc>https://www.autonxt.in/blog/electric-vs-diesel-tractor/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/blog/electric-vs-diesel-tractor/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/blog/electric-vs-diesel-tractor/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/blog/electric-vs-diesel-tractor/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/blog/electric-vs-diesel-tractor/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/blog/electric-vs-diesel-tractor/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/blog/electric-tractor-price-india/</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/blog/electric-tractor-price-india/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/blog/electric-tractor-price-india/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/blog/electric-tractor-price-india/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/blog/electric-tractor-price-india/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/blog/electric-tractor-price-india/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/blog/what-is-autonomous-tractor/</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/blog/what-is-autonomous-tractor/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/blog/what-is-autonomous-tractor/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/blog/what-is-autonomous-tractor/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/blog/what-is-autonomous-tractor/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/blog/what-is-autonomous-tractor/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/blog/autonxt-electric-tractor-comparison/</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/blog/autonxt-electric-tractor-comparison/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/blog/autonxt-electric-tractor-comparison/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/blog/autonxt-electric-tractor-comparison/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/blog/autonxt-electric-tractor-comparison/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/blog/autonxt-electric-tractor-comparison/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/partners/baif/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/partners/baif/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/partners/baif/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/partners/baif/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/partners/baif/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/partners/baif/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/partners/dksm/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/partners/dksm/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/partners/dksm/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/partners/dksm/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/partners/dksm/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/partners/dksm/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/partners/noida-international-airport/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/partners/noida-international-airport/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/partners/noida-international-airport/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/partners/noida-international-airport/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/partners/noida-international-airport/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/partners/noida-international-airport/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/partners/jaywant-sugars/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/partners/jaywant-sugars/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/partners/jaywant-sugars/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/partners/jaywant-sugars/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/partners/jaywant-sugars/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/partners/jaywant-sugars/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/partners/reliance-new-energy/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/partners/reliance-new-energy/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/partners/reliance-new-energy/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/partners/reliance-new-energy/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/partners/reliance-new-energy/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/partners/reliance-new-energy/" />
   </url>
   <url>
     <loc>https://www.autonxt.in/partners/thermax/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.autonxt.in/partners/thermax/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.autonxt.in/partners/thermax/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://www.autonxt.in/partners/thermax/?lang=mr" />
+    <xhtml:link rel="alternate" hreflang="te" href="https://www.autonxt.in/partners/thermax/?lang=te" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.autonxt.in/partners/thermax/" />
   </url>
 </urlset>

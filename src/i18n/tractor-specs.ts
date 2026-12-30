@@ -133,6 +133,7 @@ export const LOCALIZED_MAP: Record<string, Record<string, string>> = {
     "Warranty & Service": "वारंटी और सेवा",
 
     // Media Showcase
+    "Experience the tractor in action and explore our gallery.": "ट्रैक्टर को काम करते देखें और हमारी गैलरी देखें।",
     "Media & Action Showcase": "मीडिया और एक्शन शोकेस",
     "Experience the tractor in action, view 3D configurations, and explore our gallery.": "ट्रैक्टर को काम करते हुए देखें, 3D कॉन्फ़िगरेशन देखें और हमारी गैलरी का पता लगाएं।",
     "Working Videos": "वर्किंग वीडियो",
@@ -457,6 +458,7 @@ export const LOCALIZED_MAP: Record<string, Record<string, string>> = {
     "Transmission": "ట్రాన్స్మిషన్",
     "Warranty & Service": "వారంటీ & సర్వీస్",
     // Media Showcase
+    "Experience the tractor in action and explore our gallery.": "ట్రాక్టర్ పని చేయడం చూడండి, మా గ్యాలరీని చూడండి.",
     "Media & Action Showcase": "మీడియా & యాక్షన్ షోకేస్",
     "Experience the tractor in action, view 3D configurations, and explore our gallery.": "ట్రాక్టర్‌ను పనిలో అనుభవించండి, 3D కాన్ఫిగరేషన్‌లను చూడండి మరియు మా గ్యాలరీని అన్వేషించండి.",
     "Working Videos": "వర్కింగ్ వీడియోలు",
@@ -785,6 +787,7 @@ export const LOCALIZED_MAP: Record<string, Record<string, string>> = {
     "Warranty & Service": "वॉरण्टी आणि सर्व्हिस",
 
     // Media Showcase
+    "Experience the tractor in action and explore our gallery.": "ट्रॅक्टर काम करताना पाहा आणि आमची गॅलरी पाहा.",
     "Media & Action Showcase": "मीडिया आणि ॲक्शन शोकेस",
     "Experience the tractor in action, view 3D configurations, and explore our gallery.": "ट्रॅक्टर प्रत्यक्ष कामात अनुभवा, ३डी कॉन्फिगरेशन पहा आणि आमचे दालन एक्सप्लोर करा.",
     "Working Videos": "कामकाजाचे व्हिडिओ",

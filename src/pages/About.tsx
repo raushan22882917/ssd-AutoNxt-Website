@@ -1,817 +1,192 @@
-import { useEffect, useRef, useState } from "react"
-import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { OptimizedImg } from "@/components/ui/optimized-img"
-import { Link } from "wouter"
-import {
-  ArrowRight, Linkedin, Users, Lightbulb, Award,
-  Leaf, MapPin, Calendar, Cpu, Coins, ShieldCheck, Factory, Globe, Compass
-} from "lucide-react"
-import { useLang } from "@/contexts/LanguageContext"
+import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useLang } from "@/contexts/LanguageContext";
+import FilmVideo from "@/components/home/FilmVideo";
+import { MaskText } from "@/components/home/Cinematic";
+import { PHOTOS, pick } from "@/components/mediaHelpers";
+import { ClosingScene } from "@/components/product/ProductParts";
+import { Portrait } from "@/components/TeamCard";
+import { getLocalizedTeamMembers } from "@/data/teamData";
 import SEO from "@/components/SEO";
 import {
-  getOrgSchema,
-  getWebSiteSchema,
-  getLocalBusinessSchema,
-  getWebPageSchema,
-  getBreadcrumbSchema,
-  getPersonSchema
+  getOrgSchema, getWebSiteSchema, getLocalBusinessSchema, getWebPageSchema, getBreadcrumbSchema, getPersonSchema,
 } from "@/lib/schema";
-import { BlurDivider } from "@/components/ui/blur-divider"
 
+const FARMER = PHOTOS.find((p) => p.src.endsWith("farmer-seat.webp"))!;
+const H2 = "font-display text-3xl font-semibold leading-[1.1] tracking-tight text-foreground text-balance md:text-5xl";
+/** Headlines carry no closing full stop, in any script. */
+const line = (text: string) => text.replace(/[.।]\s*$/, "");
 
-// Facility — garage-entry WebP
-const facilityGarage = "/images/facility/garage-entry.webp"
-const facilityLeft   = "/images/facility/left-wall.webp"
-const facilityRight  = "/images/facility/right-wall.webp"
-
-// Events
-const fieldImg1 = "/images/events/event-1.webp"
-const fieldImg2 = "/images/events/event-2.webp"
-const fieldImg3 = "/images/events/AutoNxt-Launch-3.webp"
-const fieldImg4 = "/images/events/a4dfa761e10a3f20a4dfa761e10a3f20autonextelectractor2023.webp"
-const fieldImg5 = "/images/events/event-5.webp"
-const fieldImg6 = "/images/events/event-6.webp"
-const fieldImg7 = "/images/events/event-7.webp"
-
-const JOURNEY_PATH_D =
-  "M 100 220 C 200 220, 200 80, 300 80 C 400 80, 400 220, 500 220 C 600 220, 600 80, 700 80 C 800 80, 800 220, 900 220 C 1000 220, 1000 80, 1100 80"
-
-const JOURNEY_NODE_TARGETS = [
-  { x: 120, y: 220 },
-  { x: 300, y: 80 },
-  { x: 500, y: 220 },
-  { x: 700, y: 80 },
-  { x: 900, y: 220 },
-  { x: 1080, y: 80 },
-] as const
-
-const JOURNEY_ARROW_DURATION_MS = 16000
-
-function findClosestLengthFraction(path: SVGPathElement, tx: number, ty: number) {
-  const total = path.getTotalLength()
-  let bestLen = 0
-  let bestDist = Infinity
-  const steps = 250
-  for (let i = 0; i <= steps; i++) {
-    const len = (i / steps) * total
-    const pt = path.getPointAtLength(len)
-    const dist = (pt.x - tx) ** 2 + (pt.y - ty) ** 2
-    if (dist < bestDist) {
-      bestDist = dist
-      bestLen = len
-    }
-  }
-  return bestLen / total
-}
-
-function activeIndexForProgress(progress: number, fractions: number[]) {
-  let active = 0
-  let minDist = Infinity
-  for (let i = 0; i < fractions.length; i++) {
-    const raw = Math.abs(progress - fractions[i])
-    const dist = Math.min(raw, 1 - raw)
-    if (dist < minDist) {
-      minDist = dist
-      active = i
-    }
-  }
-  return active
+function Clip({ name, caption, className = "", eager }: { name: string; caption: string; className?: string; eager?: boolean }) {
+  return (
+    <figure>
+      <div className={`relative overflow-hidden rounded-2xl bg-muted md:rounded-3xl ${className}`}>
+        <FilmVideo name={`real/${name}`} poster={`real/${name}`} eager={eager} alt={caption} />
+      </div>
+      <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
+    </figure>
+  );
 }
 
 export default function About() {
-  const { t, lang } = useLang()
-  const journeyPathRef = useRef<SVGPathElement>(null)
-  const journeyHoverLockRef = useRef<number | null>(null)
-  const journeyMilestoneFractionsRef = useRef<number[]>([0, 0.17, 0.33, 0.5, 0.67, 0.83])
-  const [journeyArrow, setJourneyArrow] = useState({ x: 100, y: 220, angle: 0 })
-  const [activeJourneyIndex, setActiveJourneyIndex] = useState(0)
+  const { t, lang } = useLang();
+  const { about: a, aboutPage: ap } = t;
+  const title = line(`${a.heroTitle} ${a.heroHighlight} ${a.heroTitle2}`);
+  const team = getLocalizedTeamMembers(lang).filter((m) => m.category !== "advisors").slice(0, 6);
 
-  useEffect(() => {
-    const path = journeyPathRef.current
-    if (!path) return
+  /** Footage for the journey, in the order of its steps. Steps without footage from that time stay text only. */
+  const journeyClips: ({ name: string; caption: string } | null)[] = [
+    null,
+    { name: "about-2018-demo", caption: a.film.demo },
+    null,
+    { name: "about-2022", caption: a.film.haul },
+    { name: "handover", caption: t.dealerPage.network.filmNote },
+    { name: "tow", caption: t.home.real.clips.tow },
+  ];
 
-    journeyMilestoneFractionsRef.current = JOURNEY_NODE_TARGETS.map((target) =>
-      findClosestLengthFraction(path, target.x, target.y)
-    )
+  const facts = [
+    { label: ap.foundedLabel, value: "2016" },
+    { label: ap.headquarteredLabel, value: a.hq },
+    { label: ap.teamSizeLabel, value: "150+" },
+  ];
 
-    const start = performance.now()
-    let raf = 0
-
-    const tick = (now: number) => {
-      const elapsed = (now - start) % JOURNEY_ARROW_DURATION_MS
-      const progress = elapsed / JOURNEY_ARROW_DURATION_MS
-      const total = path.getTotalLength()
-      const len = progress * total
-      const pt = path.getPointAtLength(len)
-      const ptAhead = path.getPointAtLength(Math.min(len + 2, total))
-      const angle = (Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * 180) / Math.PI
-
-      setJourneyArrow({ x: pt.x, y: pt.y, angle })
-
-      if (journeyHoverLockRef.current === null) {
-        setActiveJourneyIndex(
-          activeIndexForProgress(progress, journeyMilestoneFractionsRef.current)
-        )
-      }
-
-      raf = requestAnimationFrame(tick)
-    }
-
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [])
-
-  const journeyFromT = t.aboutPage.journey
-  const JOURNEY = [
-    { year: "2016",    title: journeyFromT[0].title, desc: journeyFromT[0].desc },
-    { year: "2018–19", title: journeyFromT[1].title, desc: journeyFromT[1].desc },
-    { year: "2020–21", title: journeyFromT[2].title, desc: journeyFromT[2].desc },
-    { year: "2022–23", title: journeyFromT[3].title, desc: journeyFromT[3].desc },
-    { year: "2024",    title: journeyFromT[4].title, desc: journeyFromT[4].desc },
-    { year: "2025+",   title: journeyFromT[5].title, desc: journeyFromT[5].desc },
-  ]
-  const journeyIcons = [Lightbulb, Cpu, Coins, ShieldCheck, Factory, Globe]
-
-  const PROCESS = t.aboutPage.process
-
-  const valueIcons   = [Users, Lightbulb, Award, Leaf]
-  const valueColors  = ["text-primary", "text-accent", "text-amber-600", "text-emerald-600"]
-  const valueBgs     = ["bg-primary/8",  "bg-accent/8",  "bg-amber-50",   "bg-emerald-50"]
-  const valueBorders = ["border-primary/20", "border-accent/20", "border-amber-200", "border-emerald-200"]
-  const VALUES = t.aboutPage.values.map((v, i) => ({
-    title:  v.title,
-    desc:   v.desc,
-    icon:   valueIcons[i],
-    color:  valueColors[i],
-    bg:     valueBgs[i],
-    border: valueBorders[i],
-  }))
-
-  const aboutMetaTitle = t.about.metaTitle || "About AutoNxt | Electric Tractor & Automation Pioneers";
-  const aboutMetaDesc = t.about.metaDescription || t.about.heroDesc;
-
-  const aboutSchemas = [
+  const schema = [
     getOrgSchema(),
     getWebSiteSchema(),
-    getWebPageSchema("/about", aboutMetaTitle, aboutMetaDesc, "AboutPage", "https://www.autonxt.in/#organization", lang),
+    getWebPageSchema("/about", a.metaTitle, a.metaDescription, "AboutPage", "https://www.autonxt.in/#organization", lang),
     getLocalBusinessSchema(),
     getBreadcrumbSchema("/about", [
       { name: t.nav.home, path: "/" },
-      { name: t.nav.about, path: "/about" }
+      { name: t.nav.about || "About", path: "/about" },
     ]),
     getPersonSchema("Kaustubh Dhonde", "Founder & CEO", undefined, ["https://www.linkedin.com/in/kaustubh-dhonde"]),
-    getPersonSchema("Pankaj Goyal", "Co-Founder & COO", undefined, ["https://www.linkedin.com/in/pankaj-goyal"])
+    getPersonSchema("Pankaj Goyal", "Co-Founder & COO", undefined, ["https://www.linkedin.com/in/pankaj-goyal-84a8033"]),
   ];
 
   return (
-    <div className="w-full min-h-screen bg-background">
-      <SEO 
-        title={aboutMetaTitle} 
-        description={aboutMetaDesc} 
-        url="/about"
-        schema={aboutSchemas}
-      />
+    <div className="min-h-screen w-full bg-background">
+      <SEO title={a.metaTitle} description={a.metaDescription} url="/about" schema={schema} />
 
-      {/* ── HERO ── */}
-      <section className="bg-background relative overflow-hidden pt-10 pb-0 md:pt-14 lg:pt-[18px] lg:h-[93.75vh] flex items-center">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,hsl(0,72%,40%,0.12),transparent_50%)] pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_40%,hsl(214,65%,32%,0.09),transparent_50%)] pointer-events-none" />
-        <div
-          className="absolute inset-0 opacity-[0.025] pointer-events-none"
-          style={{
-            backgroundImage: "linear-gradient(hsl(0,0%,0%) 1px,transparent 1px),linear-gradient(90deg,hsl(0,0%,0%) 1px,transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[0.5cm] lg:gap-9 items-end lg:items-start">
-
-            {/* Left: text */}
-            <div className="pt-8 lg:pt-0 pb-0 lg:pb-0">
-              <div>
-                <motion.div
-                  className="inline-flex items-center gap-2 bg-primary/15 border border-primary/25 rounded-full px-4 py-1.5 mb-6"
-                  initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                  <span className="text-primary text-xs font-bold uppercase tracking-widest">{t.aboutPage.aboutAutoNxt}</span>
-                </motion.div>
-
-                <motion.h1
-                  className="font-display text-[1.55rem] sm:text-[2.1rem] md:text-[2.5rem] lg:text-[2.9rem] xl:text-[3.2rem] font-bold text-foreground mb-6 leading-[1.08] tracking-tight"
-                  initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
-                >
-                  {t.about.heroTitle}{" "}
-                  <span className="text-primary">{t.about.heroHighlight}</span>{" "}
-                  {t.about.heroTitle2}
-                </motion.h1>
-
-                <motion.p
-                  className="text-muted-foreground text-[12px] sm:text-sm md:text-base font-bold max-w-lg leading-relaxed mb-0"
-                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.18 }}
-                >
-                  {t.about.heroDesc}
-                </motion.p>
-              </div>
-              {/* Fact cards — horizontal row below description (visible only on desktop) */}
-              <motion.div 
-                className="hidden lg:flex flex-row gap-2 mt-8 w-full"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.24 }}
-              >
-                {[
-                  { icon: Calendar, label: t.aboutPage.foundedLabel,       value: "2016"      },
-                  { icon: MapPin,   label: t.aboutPage.headquarteredLabel,  value: "Thane, MH" },
-                  { icon: Users,    label: t.aboutPage.teamSizeLabel,       value: "150+"      },
-                ].map((f, i) => (
-                  <div key={i} className="flex items-center gap-2.5 flex-1 py-1">
-                    <f.icon className="w-4 h-4 text-neutral-500 flex-shrink-0" strokeWidth={2} />
-                    <div className="min-w-0">
-                      <p className="text-[10px] text-neutral-500 uppercase font-bold tracking-wider leading-none truncate">{f.label}</p>
-                      <p className="text-sm sm:text-base font-bold text-black mt-1 leading-tight truncate">{f.value}</p>
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-
-
-            {/* Right: Photo collage */}
-            <motion.div
-              className="relative pb-0 w-full z-10"
-              initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.7 }}
-            >
-              {/* Collage grid */}
-              <div className="relative w-full aspect-[1675/939] lg:aspect-auto lg:h-[420px]">
-                <div className="grid grid-cols-3 grid-rows-2 gap-2 h-full w-full">
-                  {/* LCP image — eager + high priority + sync decode */}
-                  <div className="col-span-2 row-span-2 rounded-xl lg:rounded-tl-2xl overflow-hidden relative">
-                    <OptimizedImg
-                      src={facilityGarage}
-                      alt="AutoNxt Facility"
-                      className="w-full h-full object-cover"
-                      loading="eager"
-                      decoding="sync"
-                      fetchpriority="high"
-                    />
-                  </div>
-                  {/* Secondary collage images — lazy + low priority */}
-                  <div className="rounded-tr-xl lg:rounded-tr-2xl overflow-hidden relative">
-                    <OptimizedImg
-                      src={fieldImg1}
-                      alt="AutoNxt in the field"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                    />
-                  </div>
-                  <div className="overflow-hidden relative rounded-br-xl lg:rounded-none">
-                    <OptimizedImg
-                      src={fieldImg2}
-                      alt="AutoNxt tractor"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                    />
-                  </div>
-                </div>
-                {/* Top gradient — blends image top edge into background */}
-                <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent pointer-events-none z-10" />
-              </div>
-
-              {/* Fact cards — horizontal row below the image on all screens (hidden on desktop) */}
-              <div className="flex lg:hidden flex-row gap-2 mt-3 w-full">
-                {[
-                  { icon: Calendar, label: t.aboutPage.foundedLabel,       value: "2016"      },
-                  { icon: MapPin,   label: t.aboutPage.headquarteredLabel,  value: "Thane, MH" },
-                  { icon: Users,    label: t.aboutPage.teamSizeLabel,       value: "150+"      },
-                ].map((f, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-2.5 flex-1 py-1"
-                  >
-                    <f.icon className="w-4 h-4 text-neutral-500 flex-shrink-0" strokeWidth={2} />
-                    <div className="min-w-0">
-                      <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider leading-none truncate">{f.label}</p>
-                      <p className="text-xs sm:text-sm font-bold text-foreground mt-1 leading-tight truncate">{f.value}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-          </div>
-        </div>
-      </section>
-
-      <BlurDivider />
-
-      {/* ── MISSION & VALUES ── */}
-      <section className="pt-5 pb-10 md:pt-12 md:pb-24 bg-background">
+      {/* ── HERO: 2018 beside today ── */}
+      <section className="pb-14 pt-24 md:pb-24 md:pt-32">
         <div className="container mx-auto px-4 md:px-8">
-
-          {/* Centered Mission Heading */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <motion.div
-              className="inline-flex items-center gap-2 bg-primary/15 border border-primary/25 rounded-full px-4 py-1.5 mb-5"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              <span className="text-primary text-xs font-bold uppercase tracking-widest">{t.about.missionTag}</span>
-            </motion.div>
-            <motion.h2
-              className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.06 }}
-            >
-              {t.about.missionTitle}
-            </motion.h2>
-            <motion.p
-              className="text-muted-foreground text-base md:text-lg leading-relaxed"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
-              {t.about.missionDesc}
-            </motion.p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-stretch">
-
-            {/* Left: Large facility image */}
-            <div className="lg:col-span-3 h-full">
-              <motion.div
-                className="relative rounded-3xl overflow-hidden h-full min-h-[350px] md:min-h-[450px] lg:min-h-[480px]"
-                initial={{ opacity: 0, x: -24 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <OptimizedImg
-                  src={facilityLeft}
-                  alt="AutoNxt facility"
-                  className="absolute inset-0 w-full h-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-                
-                 {/* 2016 Founding Badge */}
-                 <div className="absolute bottom-5 left-5 z-10">
-                   <p className="text-black font-black text-2xl font-display">2016</p>
-                   <p className="text-black text-xs font-semibold">{t.aboutPage.foundedInMumbai}</p>
-                 </div>
-
-                {/* Floating secondary image */}
-                <div className="absolute -bottom-5 -right-4 w-40 h-28 rounded-xl overflow-hidden border-4 border-background shadow-xl">
-                  <OptimizedImg
-                    src={facilityRight}
-                    alt="AutoNxt gate"
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
+          <h1 className="max-w-5xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground text-balance md:text-6xl xl:text-7xl">
+            <MaskText key={title} text={title} />
+          </h1>
+          <div className="mt-6 flex flex-col gap-8 md:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <p className="max-w-[58ch] text-base leading-relaxed text-muted-foreground md:text-lg">{a.heroDesc}</p>
+            <dl className="flex shrink-0 flex-wrap gap-x-10 gap-y-4">
+              {facts.map((f) => (
+                <div key={f.label} className="flex flex-col-reverse">
+                  <dt className="text-sm text-muted-foreground">{f.label}</dt>
+                  <dd className="font-display text-xl font-semibold tabular-nums text-foreground md:text-2xl">{f.value}</dd>
                 </div>
-              </motion.div>
-            </div>
+              ))}
+            </dl>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-6 md:mt-14 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:items-end">
+            <Clip eager name="about-2018" caption={a.film.then} className="aspect-video md:aspect-[4/5]" />
+            <Clip eager name="industry" caption={a.film.now} className="aspect-video md:aspect-auto md:h-[clamp(22rem,46vw,40rem)]" />
+          </div>
+        </div>
+      </section>
 
-            {/* Right: Four value cards (2x2 grid) */}
-            <div className="lg:col-span-2 h-full">
-              <div className="grid grid-cols-2 gap-4 lg:grid-rows-2 lg:h-full">
-                {VALUES.map((v, i) => (
-                  <motion.div
-                    key={i}
-                    className={`bg-card rounded-xl border ${v.border} p-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-center`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.07 }}
-                  >
-                    <div className={`w-9 h-9 rounded-lg ${v.bg} flex items-center justify-center mb-3`}>
-                      <v.icon className={`w-[18px] h-[18px] ${v.color}`} />
-                    </div>
-                    <h3 className="font-bold text-foreground text-sm mb-1">{v.title}</h3>
-                    <p className="text-muted-foreground text-xs leading-relaxed">{v.desc}</p>
-                  </motion.div>
-                ))}
+      {/* ── MISSION AND VALUES ── */}
+      <section className="border-t border-border bg-white py-14 md:py-24">
+        <div className="container mx-auto grid grid-cols-1 gap-10 px-4 md:px-8 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className={H2}><MaskText key={a.missionTitle} text={line(a.missionTitle)} /></h2>
+            <p className="mt-5 max-w-[50ch] text-base leading-relaxed text-muted-foreground md:text-lg">{a.missionDesc}</p>
+            <figure className="mt-8 md:mt-12">
+              <img src={FARMER.src} alt="" width={FARMER.w} height={FARMER.h} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover md:rounded-3xl" />
+              <figcaption className="mt-3 text-sm text-muted-foreground">{pick(FARMER.text, lang)}</figcaption>
+            </figure>
+          </div>
+          <dl className="lg:self-end">
+            {ap.values.map((v) => (
+              <div key={v.title} className="border-t border-foreground/15 py-6 md:py-8">
+                <dt className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{v.title}</dt>
+                <dd className="mt-2 max-w-[48ch] text-base leading-relaxed text-muted-foreground md:text-lg">{v.desc}</dd>
               </div>
-            </div>
-
-          </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <BlurDivider />
-
-      {/* ── FIELD PHOTO STRIP ── */}
-      <section className="py-0 bg-background overflow-hidden">
-        <div className="flex gap-3 px-4 md:px-8 pb-16 max-w-screen-xl mx-auto overflow-x-auto scrollbar-hide snap-x snap-mandatory">
-          {[fieldImg2, fieldImg5, fieldImg7, fieldImg1].map((img, i) => (
-            <motion.div
-              key={i}
-              className="relative flex-shrink-0 w-[75vw] sm:flex-1 sm:w-auto rounded-2xl overflow-hidden h-52 snap-center group"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
-            >
-              <OptimizedImg
-                src={img}
-                alt={`AutoNxt operations ${i + 3}`}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <BlurDivider />
-
-      {/* ── JOURNEY TIMELINE ── */}
-      <section className="pt-5 pb-10 md:pt-12 md:pb-24 bg-gradient-to-b from-white via-red-50/15 to-white border-y border-neutral-100 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.03)_0%,transparent_65%)] pointer-events-none" />
-        
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <motion.div
-              className="flex items-center justify-center gap-3.5 mb-4"
-              initial={{ opacity: 0, y: -10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <Compass className="w-7 h-7 md:w-8 md:h-8 text-primary animate-[spin_12s_linear_infinite]" />
-              <h2 className="font-display text-4xl md:text-5xl font-black text-neutral-900 tracking-tight">
-                {t.aboutPage.ourJourney}
-              </h2>
-            </motion.div>
-            <motion.p
-              className="text-neutral-600 text-sm md:text-base max-w-md mx-auto leading-relaxed"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
-              {t.aboutPage.fromConcept}
-            </motion.p>
-          </div>
-
-          {/* Desktop Timeline Layout (Visible on lg and up) */}
-          <div className="hidden lg:block relative w-full max-w-6xl mx-auto h-[560px]">
-            {/* SVG Background Winding Line */}
-            <div className="absolute left-0 right-0 h-[300px] pointer-events-none" style={{ top: "130px" }}>
-              <svg className="w-full h-full" viewBox="0 0 1200 300" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="journey-grad-desktop" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#dc2626" />
-                    <stop offset="25%" stopColor="#991b1b" />
-                    <stop offset="50%" stopColor="#171717" />
-                    <stop offset="75%" stopColor="#dc2626" />
-                    <stop offset="100%" stopColor="#171717" />
-                  </linearGradient>
-                  <linearGradient id="glow-grad-desktop" x1="-30%" y1="0%" x2="70%" y2="0%">
-                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-                    <stop offset="50%" stopColor="#ffffff" stopOpacity="0.6" />
-                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-                    <animate attributeName="x1" from="-30%" to="100%" dur="3s" repeatCount="indefinite" />
-                    <animate attributeName="x2" from="70%" to="200%" dur="3s" repeatCount="indefinite" />
-                  </linearGradient>
-                </defs>
-                {/* Background static curve */}
-                <path
-                  ref={journeyPathRef}
-                  id="journey-path-desktop"
-                  d={JOURNEY_PATH_D}
-                  fill="none"
-                  stroke="url(#journey-grad-desktop)"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-                {/* Glowing moving highlight curve */}
-                <path
-                  d={JOURNEY_PATH_D}
-                  fill="none"
-                  stroke="url(#glow-grad-desktop)"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-                {/* Animated Arrowhead */}
-                <polygon
-                  points="-10,-8 10,0 -10,8 -5,0"
-                  fill="#dc2626"
-                  stroke="#ffffff"
-                  strokeWidth="1.5"
-                  transform={`translate(${journeyArrow.x}, ${journeyArrow.y}) rotate(${journeyArrow.angle})`}
-                />
-              </svg>
-            </div>
-
-            {/* Nodes and Labels */}
-            {JOURNEY.map((item, i) => {
-              const isEven = i % 2 === 0;
-              const isActive = activeJourneyIndex === i;
-              const Icon = journeyIcons[i];
-              const nodeColor = [
-                "bg-[#dc2626] border-red-500 shadow-red-100",
-                "bg-[#171717] border-neutral-700 shadow-neutral-100",
-                "bg-[#dc2626] border-red-500 shadow-red-100",
-                "bg-[#171717] border-neutral-700 shadow-neutral-100",
-                "bg-[#dc2626] border-red-500 shadow-red-100",
-                "bg-[#171717] border-neutral-700 shadow-neutral-100",
-              ][i];
-
-              const textColor = [
-                "text-red-600",
-                "text-neutral-800",
-                "text-red-600",
-                "text-neutral-800",
-                "text-red-600",
-                "text-neutral-800",
-              ][i];
-
-              const hoverBorder = [
-                "hover:border-red-300 hover:shadow-md",
-                "hover:border-neutral-400 hover:shadow-md",
-                "hover:border-red-300 hover:shadow-md",
-                "hover:border-neutral-400 hover:shadow-md",
-                "hover:border-red-300 hover:shadow-md",
-                "hover:border-neutral-400 hover:shadow-md",
-              ][i];
-
-              const activeCardClass = isActive
-                ? "border-primary bg-white/95 shadow-lg shadow-primary/15 scale-[1.03]"
-                : "border-neutral-200/80 bg-transparent";
-              const activeConnectorClass = isActive
-                ? "border-primary border-solid"
-                : "border-neutral-300/80 border-dashed group-hover:border-primary/70";
-              const activeNodeClass = isActive
-                ? "scale-125 ring-4 ring-primary/25"
-                : "hover:scale-115";
-
-              const xPos = `${(i * 16.66) + 8.33}%`;
-              const nodeY = isEven ? "350px" : "210px";
-
+      {/* ── JOURNEY ── */}
+      <section className="border-t border-border bg-background py-14 md:py-24">
+        <div className="container mx-auto px-4 md:px-8">
+          <h2 className={H2}><MaskText key={a.journeyTag} text={a.journeyTag} /></h2>
+          <ol className="mt-8 md:mt-14">
+            {ap.journey.map((step, i) => {
+              const clip = journeyClips[i];
               return (
-                <div
-                  key={i}
-                  className="absolute group"
-                  style={{
-                    left: `calc(${xPos} - 70px)`,
-                    width: "140px",
-                    height: "100%",
-                    top: 0,
-                  }}
-                  onMouseEnter={() => {
-                    journeyHoverLockRef.current = i;
-                    setActiveJourneyIndex(i);
-                  }}
-                  onMouseLeave={() => {
-                    journeyHoverLockRef.current = null;
-                  }}
-                >
-                  {/* Circular Node */}
-                  <div
-                    className={`absolute w-12 h-12 rounded-full border-2 ${nodeColor} flex items-center justify-center shadow-lg transition-transform duration-300 z-20 cursor-pointer ${activeNodeClass}`}
-                    style={{
-                      left: "50%",
-                      top: nodeY,
-                      transform: "translate(-50%, -50%)",
-                    }}
-                  >
-                    <Icon className="w-5 h-5 text-white" />
+                <li key={step.year} className="grid grid-cols-1 gap-x-12 gap-y-6 border-t border-foreground/15 py-8 md:grid-cols-2 md:py-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,5fr)]">
+                  <p className={`whitespace-nowrap font-display text-5xl font-semibold leading-none tracking-tight tabular-nums text-foreground md:text-6xl lg:text-5xl xl:text-6xl ${clip ? "md:max-lg:col-span-2" : ""}`}>{step.year}</p>
+                  <div className={clip ? "" : "lg:col-span-2"}>
+                    <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight text-foreground md:text-3xl">{step.title}</h3>
+                    <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-muted-foreground">{step.desc}</p>
                   </div>
-
-                  {/* Dotted Connector and Label Block */}
-                  {isEven ? (
-                    <>
-                      {/* Dotted Connector line going UP from node to label */}
-                      <div
-                        className={`absolute w-0 border-l transition-colors duration-300 ${activeConnectorClass}`}
-                        style={{
-                          left: "50%",
-                          top: "274px",
-                          height: "52px",
-                        }}
-                      />
-                      <ArrowRight
-                        className={`absolute left-1/2 -translate-x-1/2 transition-all duration-300 w-3.5 h-3.5 -rotate-90 ${
-                          isActive ? "opacity-100 text-primary" : "opacity-0 text-primary/70 group-hover:opacity-100 group-hover:text-primary"
-                        }`}
-                        style={{ top: "268px" }}
-                      />
-                      {/* Label Block ABOVE */}
-                      <motion.div
-                        className={`absolute left-1/2 -translate-x-1/2 w-full border rounded-2xl p-3 text-center backdrop-blur-[2px] transition-all duration-300 group ${activeCardClass} ${hoverBorder}`}
-                        style={{
-                          bottom: "calc(100% - 286px)",
-                        }}
-                        initial={{ opacity: 0, y: -15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: i * 0.08 }}
-                      >
-                        <span className={`font-bold text-[10px] uppercase tracking-widest ${textColor}`}>{item.year}</span>
-                        <h3 className="font-display font-bold text-neutral-900 text-xs mt-1 leading-snug">{item.title}</h3>
-                        <p className="text-neutral-500 text-[10px] leading-relaxed mt-1.5">{item.desc}</p>
-                      </motion.div>
-                    </>
-                  ) : (
-                    <>
-                      {/* Dotted Connector line going DOWN from node to label */}
-                      <div
-                        className={`absolute w-0 border-l transition-colors duration-300 ${activeConnectorClass}`}
-                        style={{
-                          left: "50%",
-                          top: "234px",
-                          height: "40px",
-                        }}
-                      />
-                      <ArrowRight
-                        className={`absolute left-1/2 -translate-x-1/2 transition-all duration-300 w-3.5 h-3.5 rotate-90 ${
-                          isActive ? "opacity-100 text-primary" : "opacity-0 text-primary/70 group-hover:opacity-100 group-hover:text-primary"
-                        }`}
-                        style={{ top: "268px" }}
-                      />
-                      {/* Label Block BELOW */}
-                      <motion.div
-                        className={`absolute left-1/2 -translate-x-1/2 w-full border rounded-2xl p-3 text-center backdrop-blur-[2px] transition-all duration-300 group ${activeCardClass} ${hoverBorder}`}
-                        style={{
-                          top: "274px",
-                        }}
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: i * 0.08 }}
-                      >
-                        <span className={`font-bold text-[10px] uppercase tracking-widest ${textColor}`}>{item.year}</span>
-                        <h3 className="font-display font-bold text-neutral-900 text-xs mt-1 leading-snug">{item.title}</h3>
-                        <p className="text-neutral-500 text-[10px] leading-relaxed mt-1.5">{item.desc}</p>
-                      </motion.div>
-                    </>
-                  )}
-                </div>
+                  {clip && <Clip {...clip} className="aspect-video" />}
+                </li>
               );
             })}
-          </div>
-
-          {/* Mobile Timeline Layout — clean vertical list (< lg) */}
-          <div className="block lg:hidden relative mx-auto max-w-sm">
-            {/* Vertical line down the left */}
-            <div className="absolute left-4 sm:left-5 top-0 bottom-0 w-px bg-gradient-to-b from-red-600 via-neutral-800 to-red-600 opacity-40" />
-
-            <div className="space-y-6 pl-10 sm:pl-14 relative">
-              {JOURNEY.map((item, i) => {
-                const Icon = journeyIcons[i];
-                const isRed = i % 2 === 0;
-                const nodeColor = isRed
-                  ? "bg-[#dc2626] border-red-500"
-                  : "bg-[#171717] border-neutral-700";
-                const yearColor = isRed ? "text-red-600" : "text-neutral-700";
-
-                return (
-                  <motion.div
-                    key={i}
-                    className="relative"
-                    initial={{ opacity: 0, x: -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.08 }}
-                  >
-                    {/* Node icon — positioned on the left line */}
-                    <div
-                      className={`absolute -left-6 sm:-left-9 top-1 w-8 h-8 rounded-full border-2 ${nodeColor} flex items-center justify-center shadow-md z-10`}
-                    >
-                      <Icon className="w-3.5 h-3.5 text-white" />
-                    </div>
-
-                    {/* Card */}
-                    <div className="bg-white border border-neutral-200 rounded-2xl p-4 shadow-sm">
-                      <span className={`font-bold text-[10px] uppercase tracking-widest ${yearColor}`}>{item.year}</span>
-                      <h3 className="font-display font-bold text-neutral-900 text-sm mt-0.5 leading-snug">{item.title}</h3>
-                      <p className="text-neutral-500 text-xs leading-relaxed mt-1.5">{item.desc}</p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-
+          </ol>
         </div>
       </section>
-
-      <BlurDivider />
 
       {/* ── ENGINEERING PROCESS ── */}
-      <section className="pt-5 pb-10 md:pt-12 md:pb-24 bg-background">
-        <div className="container mx-auto px-4 md:px-8 max-w-5xl">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <motion.div
-              className="flex items-center justify-center gap-3 mb-4"
-              initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-            >
-              <div className="h-px w-10 bg-primary rounded-full" />
-              <p className="text-primary font-bold text-sm uppercase tracking-widest">{t.about.processTag}</p>
-              <div className="h-px w-10 bg-primary rounded-full" />
-            </motion.div>
-            <motion.h2
-              className="font-display text-3xl md:text-4xl font-bold text-foreground"
-              initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            >
-              {t.about.processTitle}
-            </motion.h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PROCESS.map((p, i) => (
-              <motion.div
-                key={i}
-                className="bg-card border border-border rounded-2xl p-5 hover:border-primary/30 hover:shadow-lg transition-all"
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-              >
-                <div className="font-display text-3xl font-black text-primary/20 mb-3">{p.step}</div>
-                <h3 className="font-bold text-foreground text-base mb-2">{p.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{p.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <BlurDivider />
-
-      {/* ── OUR TEAM DISCOVERY BANNER ── */}
-      <section className="pt-5 pb-10 md:pt-12 md:pb-20 bg-muted/20 relative">
+      <section className="border-t border-border bg-white py-14 md:py-24">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="bg-card border border-border rounded-3xl p-8 md:p-12 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
-            <div className="space-y-3 text-center md:text-left max-w-xl">
-              <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-3.5 py-1 text-primary text-xs font-bold uppercase tracking-widest">
-                <Users className="w-3.5 h-3.5" />
-                <span>AutoNxt Innovators</span>
-              </div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
-                Meet Our Leadership & Engineering Team
-              </h2>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                Discover the visionary founders, powertrain innovators, robotics specialists, and advisory leaders driving the future of electric agricultural mobility.
-              </p>
-            </div>
-            <div className="flex-shrink-0">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-xl px-7 h-12 shadow-lg shadow-primary/20">
-                <Link href="/team/">
-                  <span>Explore Team</span>
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-              </Button>
-            </div>
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-20">
+            <h2 className={`${H2} lg:self-center`}><MaskText key={a.processTag} text={a.processTag} /></h2>
+            {/* 480p source, so it stays small */}
+            <div className="max-w-[30rem]"><Clip name="about-2023" caption={a.film.selfDriving} className="aspect-video" /></div>
           </div>
+          <ol className="mt-10 grid gap-x-12 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+            {ap.process.map((p, i) => (
+              <li key={p.title} className="border-t border-foreground/15 py-6 md:py-8">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-foreground md:text-2xl"><span className="mr-3 tabular-nums text-primary">{i + 1}</span>{p.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-muted-foreground">{p.desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <BlurDivider />
-
-      {/* ── CTA ── */}
-      <section className="pt-5 pb-10 md:pt-12 md:pb-24 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(0,72%,30%,0.5),transparent_65%)] pointer-events-none" />
-        <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
-          <motion.div
-            className="max-w-xl mx-auto"
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          >
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">{t.about.ctaTitle}</h2>
-            <p className="text-white/75 text-lg mb-10">{t.about.ctaDesc}</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/book">
-                <Button
-                  size="lg"
-                  className="bg-white text-primary hover:bg-white/90 font-semibold px-8 h-12"
-                  data-testid="btn-about-cta"
-                >
-                  {t.about.bookDemo} <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </Link>
-              <Link href="/contribution">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-white/40 text-white hover:bg-white/10 font-semibold px-8 h-12"
-                >
-                  {t.about.ourImpact}
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
+      {/* ── TEAM ── */}
+      <section className="border-t border-border bg-background py-14 md:py-24">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <h2 className={H2}><MaskText key={a.teamTitle} text={a.teamTitle} /></h2>
+            <Button asChild size="lg" variant="outline" className="h-12 px-6 font-semibold"><Link href="/team/">{t.teamPage.profile.back} <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
+          </div>
+          <ul className="mt-8 grid grid-cols-3 gap-3 md:mt-12 md:gap-6 lg:grid-cols-6">
+            {team.map((m) => (
+              <li key={m.slug}>
+                <Link href={`/team/${m.slug}/`} className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                  <div className="aspect-[4/5] overflow-hidden rounded-xl bg-muted md:rounded-2xl"><Portrait member={m} /></div>
+                  <p className="mt-3 text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary md:text-base">{m.name}</p>
+                  <p className="mt-0.5 text-sm leading-snug text-muted-foreground max-md:hidden">{m.role}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
+      <ClosingScene
+        film="x55s2"
+        title={a.ctaTitle}
+        desc={line(a.ctaDesc)}
+        action={
+          <>
+            <Button asChild size="lg" className="h-12 px-7 font-semibold"><Link href="/book">{a.bookDemo} <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
+            <Button asChild size="lg" variant="outline" className="h-12 bg-white/90 px-7 font-semibold"><Link href="/contribution">{a.ourImpact}</Link></Button>
+          </>
+        }
+      />
     </div>
-  )
+  );
 }
