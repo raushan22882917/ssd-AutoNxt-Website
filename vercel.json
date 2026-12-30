@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "sh scripts/vercel-build.sh",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/((?!assets/|images/|videos/|brochures/|.*\\.[a-z0-9]+$).*)", "destination": "/app.html" }
+  ]
+}
